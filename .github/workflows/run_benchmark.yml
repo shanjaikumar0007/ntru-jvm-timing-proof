@@ -170,7 +170,13 @@ jobs:
             done
           done
 
-      - name: Step 4c - Strict Cross-JDK C2 mod3 Sweep (OpenJDK 17 & OpenJDK 25)
+      - name: Set up OpenJDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Step 4c-1 - OpenJDK 17 C2 mod3 Sweep
         run: |
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             K_MAX=10
@@ -180,30 +186,45 @@ jobs:
             S_MAX=500
           fi
 
-          curl -s "https://get.sdkman.io" | bash
-          source "$HOME/.sdkman/bin/sdkman-init.sh"
+          java -version 2> "logs/jdk17_version.txt"
+          for VER in 1.85 1.86; do
+            BIN="bin${VER/./}"
+            JAR="lib/bcprov-${VER}.jar"
+            for K in $(seq 1 $K_MAX); do
+              java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
+                -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
+              awk -v jdk="17" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/17_${VER}_C2_mod3.csv"
+              rm -f /tmp/tmp.csv
+            done
+          done
 
-          JDK17_ID=$(sdk list java | grep -oE '17\.[0-9]+\.[0-9]+-tem' | head -n 1)
-          JDK25_ID=$(sdk list java | grep -oE '25(\.[0-9]+\.[0-9]+)?-(tem|open)' | head -n 1)
-          test -n "$JDK17_ID"
-          test -n "$JDK25_ID"
+      - name: Set up OpenJDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '25'
 
-          for JDKVER in "$JDK17_ID" "$JDK25_ID"; do
-            sdk install java "$JDKVER" < /dev/null
-            sdk use java "$JDKVER"
-            TAG="${JDKVER%%.*}"
-            TAG="${TAG%%-*}"
-            java -version 2> "logs/jdk${TAG}_version.txt"
-            for VER in 1.85 1.86; do
-              BIN="bin${VER/./}"
-              JAR="lib/bcprov-${VER}.jar"
-              for K in $(seq 1 $K_MAX); do
-                java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
-                  -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
-                  NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
-                awk -v jdk="$TAG" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/${TAG}_${VER}_C2_mod3.csv"
-                rm -f /tmp/tmp.csv
-              done
+      - name: Step 4c-2 - OpenJDK 25 C2 mod3 Sweep & Statistical Analysis
+        run: |
+          if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
+            K_MAX=10
+            S_MAX=5000
+          else
+            K_MAX=3
+            S_MAX=500
+          fi
+
+          java -version 2> "logs/jdk25_version.txt"
+          for VER in 1.85 1.86; do
+            BIN="bin${VER/./}"
+            JAR="lib/bcprov-${VER}.jar"
+            for K in $(seq 1 $K_MAX); do
+              java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
+                -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
+              awk -v jdk="25" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/25_${VER}_C2_mod3.csv"
+              rm -f /tmp/tmp.csv
             done
           done
 
