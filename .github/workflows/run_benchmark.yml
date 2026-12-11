@@ -52,16 +52,15 @@ jobs:
 
       - name: Step 1b - Bytecode Isolation Audit & Signature-Safe Helpers-Only JAR
         run: |
-          javap -c -p -cp lib/bcprov-1.85.jar org.bouncycastle.pqc.math.ntru.Polynomial org.bouncycastle.pqc.math.ntru.HPSPolynomial org.bouncycastle.pqc.math.ntru.NTRUSampling > logs/javap_185.txt
-          javap -c -p -cp lib/bcprov-1.86.jar org.bouncycastle.pqc.math.ntru.Polynomial org.bouncycastle.pqc.math.ntru.HPSPolynomial org.bouncycastle.pqc.math.ntru.NTRUSampling > logs/javap_186.txt
+          NTRU_CLASSES=$(jar tf lib/bcprov-1.85.jar | grep -E '^org/bouncycastle/pqc/(math|crypto)/ntru/.*\.class$' | sed 's/\.class$//; s/\//./g' | sort)
+          echo "$NTRU_CLASSES" > logs/ntru_classes_185.txt
+          javap -c -p -cp lib/bcprov-1.85.jar $NTRU_CLASSES > logs/javap_185.txt
+          javap -c -p -cp lib/bcprov-1.86.jar $NTRU_CLASSES > logs/javap_186.txt
           diff -u logs/javap_185.txt logs/javap_186.txt > logs/bytecode_diff.txt || true
 
           cp lib/bcprov-1.85.jar lib/bcprov-1.85-helpers-only.jar
           zip -d lib/bcprov-1.85-helpers-only.jar "META-INF/*.SF" "META-INF/*.RSA" "META-INF/*.DSA" || true
-          unzip -q lib/bcprov-1.86.jar \
-            "org/bouncycastle/pqc/math/ntru/Polynomial*.class" \
-            "org/bouncycastle/pqc/math/ntru/HPSPolynomial*.class" \
-            "org/bouncycastle/pqc/math/ntru/NTRUSampling*.class" -d patch_tmp
+          unzip -q lib/bcprov-1.86.jar "org/bouncycastle/pqc/math/ntru/*.class" -d patch_tmp
           (cd patch_tmp && jar uf ../lib/bcprov-1.85-helpers-only.jar org/)
 
       - name: Step 1c & 2 - Compile with --release 17 & Verify Functional KAT + Cross-Version Interop
