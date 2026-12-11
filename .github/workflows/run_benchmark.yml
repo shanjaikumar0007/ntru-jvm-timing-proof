@@ -91,22 +91,22 @@ jobs:
           export LD_LIBRARY_PATH=$PWD/lib:$LD_LIBRARY_PATH
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly \
             -XX:CompileCommand=dontinline,*Polynomial.* \
-            -XX:CompileCommand=print,*Polynomial.mod3 \
-            -XX:CompileCommand=print,*Polynomial.modQ \
+            -XX:CompileCommand=print,*Polynomial.mod3* \
+            -XX:CompileCommand=print,*Polynomial.modQ* \
             -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
             -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 printasm 0 0 /tmp/unused > logs/asm_v185_c2.txt 2>&1
 
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly \
             -XX:CompileCommand=dontinline,*Polynomial.* \
-            -XX:CompileCommand=print,*Polynomial.mod3 \
-            -XX:CompileCommand=print,*Polynomial.modQ \
+            -XX:CompileCommand=print,*Polynomial.mod3* \
+            -XX:CompileCommand=print,*Polynomial.modQ* \
             -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
             -cp bin186:lib/bcprov-1.86.jar NtruTimingHarness 1.86 C2 printasm 0 0 /tmp/unused > logs/asm_v186_c2.txt 2>&1
 
-          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::modQ/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_modQ_block.txt
-          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::mod3/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_mod3_block.txt
-          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::modQ/,/^\[/ {print}' logs/asm_v186_c2.txt > logs/asm_v186_modQ_block.txt
-          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::mod3/,/^\[/ {print}' logs/asm_v186_c2.txt > logs/asm_v186_mod3_block.txt
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.(HPS)?Polynomial::modQ/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_modQ_block.txt
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.(HPS)?Polynomial::mod3/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_mod3_block.txt
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.(HPS)?Polynomial::modQ/,/^\[/ {print}' logs/asm_v186_c2.txt > logs/asm_v186_modQ_block.txt
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.(HPS)?Polynomial::mod3/,/^\[/ {print}' logs/asm_v186_c2.txt > logs/asm_v186_mod3_block.txt
 
           test -s logs/asm_v185_modQ_block.txt
           test -s logs/asm_v185_mod3_block.txt
