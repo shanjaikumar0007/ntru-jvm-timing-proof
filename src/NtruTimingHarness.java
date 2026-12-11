@@ -5,7 +5,6 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -31,6 +30,16 @@ public class NtruTimingHarness {
     private static final int BATCH = 64;
     private static volatile long sink = 0L;
 
+    private static final class ResolvedMethod {
+        final MethodHandle handle;
+        final String signatureDesc;
+
+        ResolvedMethod(MethodHandle handle, String signatureDesc) {
+            this.handle = handle;
+            this.signatureDesc = signatureDesc;
+        }
+    }
+
     public static void main(String[] args) throws Throwable {
         String bcVersion = args[0];
         String jitMode = args[1];
@@ -39,25 +48,11 @@ public class NtruTimingHarness {
         int samples = Integer.parseInt(args[4]);
         String outFile = args[5];
 
-        // Visibility-safe MethodHandle resolution for package-private Polynomial methods
-        Method mMod3 = Polynomial.class.getDeclaredMethod("mod3");
-        mMod3.setAccessible(true);
-        MethodHandle mhMod3 = MethodHandles.lookup().unreflect(mMod3)
-            .asType(MethodType.methodType(void.class, Polynomial.class));
-
-        Method mModQ = null;
-        for (Method m : Polynomial.class.getDeclaredMethods()) {
-            if (m.getName().equals("modQ") && m.getParameterCount() == 1) {
-                mModQ = m;
-                break;
-            }
-        }
-        if (mModQ == null) {
-            throw new NoSuchMethodException("Polynomial.modQ(1-arg) not found");
-        }
-        mModQ.setAccessible(true);
-        MethodHandle mhModQ = MethodHandles.lookup().unreflect(mModQ)
-            .asType(MethodType.methodType(void.class, Polynomial.class, int.class));
+        // Signature-adaptive resolution across Polynomial and HPSPolynomial (0-arg or 1-arg)
+        ResolvedMethod rmMod3 = resolvePolyMethod("mod3");
+        ResolvedMethod rmModQ = resolvePolyMethod("modQ");
+        MethodHandle mhMod3 = rmMod3.handle;
+        MethodHandle mhModQ = rmModQ.handle;
 
         // 1. Fixed-seed KEM keypair & deterministic secret key extraction for KAT verification
         NTRUParameters params = NTRUParameters.ntruhps4096821;
@@ -97,12 +92,14 @@ public class NtruTimingHarness {
                 testPoly.coeffs[i] = (short) ((i * 37 - 4096) % 16384);
             }
             mhModQ.invokeExact((Polynomial) testPoly, Q);
-            mhMod3.invokeExact((Polynomial) testPoly);
+            mhMod3.invokeExact((Polynomial) testPoly, Q);
 
             Files.write(Paths.get(outFile), validCapsule);
             String katHash = sha256Hex(expectedSharedSecret) + "_" + sha256Hex(decapsInvalid);
             System.out.println("VERSION=" + bcVersion + " MATCH_VALID=" + matchValid
-                + " REJECT_INVALID=" + rejectInvalid + " MODQ_SIGNATURE=" + mModQ.getParameterTypes()[0].getName()
+                + " REJECT_INVALID=" + rejectInvalid
+                + " MODQ_SIG=" + rmModQ.signatureDesc
+                + " MOD3_SIG=" + rmMod3.signatureDesc
                 + " KAT_SHA256=" + katHash);
             if (!matchValid || !rejectInvalid) {
                 System.exit(2);
@@ -129,13 +126,13 @@ public class NtruTimingHarness {
             Arrays.fill(pB.coeffs, (short) (Q - 1));
             long t0 = System.nanoTime();
             for (int i = 0; i < 20000; i++) {
-                mhMod3.invokeExact((Polynomial) pA);
+                mhMod3.invokeExact((Polynomial) pA, Q);
                 sink ^= pA.coeffs[0];
             }
             long tA = System.nanoTime() - t0;
             long t1 = System.nanoTime();
             for (int i = 0; i < 20000; i++) {
-                mhMod3.invokeExact((Polynomial) pB);
+                mhMod3.invokeExact((Polynomial) pB, Q);
                 sink ^= pB.coeffs[0];
             }
             long tB = System.nanoTime() - t1;
@@ -148,7 +145,7 @@ public class NtruTimingHarness {
             for (int i = 0; i < 60000; i++) {
                 p.coeffs[i % N] = (short) ((i % 2 == 0) ? 1 : (Q - 1));
                 mhModQ.invokeExact((Polynomial) p, Q);
-                mhMod3.invokeExact((Polynomial) p);
+                mhMod3.invokeExact((Polynomial) p, Q);
                 sink ^= p.coeffs[i % N];
             }
             System.out.println("PRINTASM_DONE sink=" + sink);
@@ -186,7 +183,7 @@ public class NtruTimingHarness {
             int idx = w & (BATCH - 1);
             System.arraycopy(poolA[idx].coeffs, 0, work[idx].coeffs, 0, N);
             mhModQ.invokeExact((Polynomial) work[idx], Q);
-            mhMod3.invokeExact((Polynomial) work[idx]);
+            mhMod3.invokeExact((Polynomial) work[idx], Q);
             if ((w & 15) == 0) {
                 byte[] s = extA.extractSecret((w & 32) == 0 ? validCapsule : invalidCapsule);
                 sink ^= s[0];
@@ -197,12 +194,10 @@ public class NtruTimingHarness {
         // Interleaved Class A / Class B batch measurements
         try (PrintWriter pw = new PrintWriter(new BufferedOutputStream(new FileOutputStream(outFile)))) {
             for (int s = 0; s < samples; s++) {
-                // Class A
                 long t0A = System.nanoTime();
                 runBatch(target, mhModQ, mhMod3, poolA, work, bufA, extA, validCapsule);
                 long dtA = System.nanoTime() - t0A;
 
-                // Class B
                 long t0B = System.nanoTime();
                 runBatch(target, mhModQ, mhMod3, poolB, work, bufB,
                     "keyvar".equals(target) ? extB : extA,
@@ -213,6 +208,31 @@ public class NtruTimingHarness {
                 pw.println(bcVersion + "," + jitMode + "," + target + "," + launchId + "," + s + ",B," + dtB);
             }
         }
+    }
+
+    private static ResolvedMethod resolvePolyMethod(String name) throws Throwable {
+        Class<?>[] candidates = new Class<?>[]{Polynomial.class, HPSPolynomial.class};
+        for (Class<?> cls : candidates) {
+            for (Method m : cls.getDeclaredMethods()) {
+                if (m.getName().equals(name) && m.getReturnType() == void.class) {
+                    int pc = m.getParameterCount();
+                    if (pc == 0 || pc == 1) {
+                        m.setAccessible(true);
+                        MethodHandle mh = MethodHandles.lookup().unreflect(m);
+                        if (pc == 0) {
+                            mh = mh.asType(MethodType.methodType(void.class, Polynomial.class));
+                            mh = MethodHandles.dropArguments(mh, 1, int.class);
+                        } else {
+                            mh = mh.asType(MethodType.methodType(void.class, Polynomial.class, int.class));
+                        }
+                        String desc = cls.getSimpleName() + "." + name + "("
+                            + (pc == 0 ? "" : m.getParameterTypes()[0].getSimpleName()) + ")";
+                        return new ResolvedMethod(mh, desc);
+                    }
+                }
+            }
+        }
+        throw new NoSuchMethodException("Method " + name + " not found on Polynomial or HPSPolynomial");
     }
 
     private static void runBatch(
@@ -233,7 +253,7 @@ public class NtruTimingHarness {
         } else if ("mod3".equals(target)) {
             for (int b = 0; b < BATCH; b++) {
                 System.arraycopy(pool[b].coeffs, 0, work[b].coeffs, 0, N);
-                mhMod3.invokeExact((Polynomial) work[b]);
+                mhMod3.invokeExact((Polynomial) work[b], Q);
                 sink ^= work[b].coeffs[0];
             }
         } else if ("decaps".equals(target) || "keyvar".equals(target)) {
@@ -269,7 +289,6 @@ public class NtruTimingHarness {
                 return (HPSPolynomial) c.newInstance(N);
             }
         }
-        // Fallback: construct via NTRUParameters if constructor expects NTRUParameters
         for (Constructor<?> c : HPSPolynomial.class.getDeclaredConstructors()) {
             c.setAccessible(true);
             Class<?>[] pt = c.getParameterTypes();
