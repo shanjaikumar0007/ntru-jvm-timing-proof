@@ -47,6 +47,7 @@ jobs:
           wget -q https://raw.githubusercontent.com/openjdk/jdk/master/src/utils/hsdis/binutils/hsdis-binutils.c -O /tmp/hsdis.c
           wget -q https://raw.githubusercontent.com/openjdk/jdk/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
           printf '#define PACKAGE "hsdis"\n#define PACKAGE_VERSION "1.0"\n' > /tmp/config.h
+          sed -i 's/init_disassemble_info(dinfo, stream, fprintf_func);/init_disassemble_info(dinfo, stream, fprintf_func, (fprintf_styled_ftype)fprintf_func);/' /tmp/hsdis.c
           gcc -fPIC -shared -O2 -I/tmp -I/usr/include/libiberty -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
 
       - name: Step 1b - Bytecode Isolation Audit & Signature-Safe Helpers-Only JAR
