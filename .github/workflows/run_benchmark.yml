@@ -1,0 +1,222 @@
+name: NTRU JVM Timing Validation & Benchmark Suite
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_full_matrix:
+        description: 'false = Preliminary validation + smoke test (results/preliminary); true = full K=10 matrix (results/full)'
+        required: true
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  validate_and_run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up OpenJDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Step 1 - Clean Workspace, Download Dependencies & Build hsdis
+        run: |
+          sudo apt-get update && sudo apt-get install -y binutils-dev build-essential wget unzip zip
+          pip install pandas numpy scipy matplotlib
+
+          if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
+            OUT_DIR="results/full"
+          else
+            OUT_DIR="results/preliminary"
+          fi
+          echo "OUT_DIR=$OUT_DIR" >> $GITHUB_ENV
+
+          rm -rf "$OUT_DIR" lib bin185 bin186 bin185patch patch_tmp
+          mkdir -p lib "$OUT_DIR/raw" logs bin185 bin186 bin185patch patch_tmp
+
+          wget -q https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.jar -O lib/bcprov-1.85.jar
+          wget -q https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar -O lib/bcprov-1.86.jar
+          lscpu > logs/cpu_info.txt
+          uname -a > logs/kernel_info.txt
+          java -version 2> logs/jdk21_version.txt
+
+          wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/binutils/hsdis-binutils.c -O /tmp/hsdis.c
+          wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
+          gcc -fPIC -shared -O2 -I/tmp /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
+
+      - name: Step 1b - Bytecode Isolation Audit & Signature-Safe Helpers-Only JAR
+        run: |
+          javap -c -p -cp lib/bcprov-1.85.jar org.bouncycastle.pqc.math.ntru.Polynomial org.bouncycastle.pqc.math.ntru.HPSPolynomial org.bouncycastle.pqc.math.ntru.NTRUSampling > logs/javap_185.txt
+          javap -c -p -cp lib/bcprov-1.86.jar org.bouncycastle.pqc.math.ntru.Polynomial org.bouncycastle.pqc.math.ntru.HPSPolynomial org.bouncycastle.pqc.math.ntru.NTRUSampling > logs/javap_186.txt
+          diff -u logs/javap_185.txt logs/javap_186.txt > logs/bytecode_diff.txt || true
+
+          cp lib/bcprov-1.85.jar lib/bcprov-1.85-helpers-only.jar
+          zip -d lib/bcprov-1.85-helpers-only.jar "META-INF/*.SF" "META-INF/*.RSA" "META-INF/*.DSA" || true
+          unzip -q lib/bcprov-1.86.jar \
+            "org/bouncycastle/pqc/math/ntru/Polynomial*.class" \
+            "org/bouncycastle/pqc/math/ntru/HPSPolynomial*.class" \
+            "org/bouncycastle/pqc/math/ntru/NTRUSampling*.class" -d patch_tmp
+          (cd patch_tmp && jar uf ../lib/bcprov-1.85-helpers-only.jar org/)
+
+      - name: Step 1c & 2 - Compile with --release 17 & Verify Functional KAT + Cross-Version Interop
+        run: |
+          javac --release 17 -cp lib/bcprov-1.85.jar -d bin185 src/NtruTimingHarness.java
+          javac --release 17 -cp lib/bcprov-1.86.jar -d bin186 src/NtruTimingHarness.java
+          javac --release 17 -cp lib/bcprov-1.85-helpers-only.jar -d bin185patch src/NtruTimingHarness.java
+
+          java -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 verify 0 0 /tmp/capsule_185.bin > logs/verify_185.txt
+          java -cp bin186:lib/bcprov-1.86.jar NtruTimingHarness 1.86 C2 verify 0 0 /tmp/capsule_186.bin > logs/verify_186.txt
+          java -cp bin185patch:lib/bcprov-1.85-helpers-only.jar NtruTimingHarness 1.85-helpers-only C2 verify 0 0 /tmp/capsule_patch.bin > logs/verify_patch.txt
+
+          java -cp bin186:lib/bcprov-1.86.jar NtruTimingHarness 1.86 C2 verify_interop 0 0 /tmp/capsule_185.bin >> logs/verify_186.txt
+          java -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 verify_interop 0 0 /tmp/capsule_186.bin >> logs/verify_185.txt
+
+          H185=$(grep -o 'KAT_SHA256=[a-f0-9]*' logs/verify_185.txt)
+          H186=$(grep -o 'KAT_SHA256=[a-f0-9]*' logs/verify_186.txt)
+          HPATCH=$(grep -o 'KAT_SHA256=[a-f0-9]*' logs/verify_patch.txt)
+          test "$H185" = "$H186" && test "$H185" = "$HPATCH"
+
+          java -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 macro_probe 0 0 /tmp/unused > logs/macro_probe.txt
+
+      - name: Step 3 - Validate Statistical Script Self-Test
+        run: python3 scripts/analyze_and_plot.py --selftest > logs/stats_selftest.txt
+
+      - name: Step 4 - Capture & Verify Target Method PrintAssembly Blocks (v1.85 vs v1.86)
+        run: |
+          export LD_LIBRARY_PATH=$PWD/lib:$LD_LIBRARY_PATH
+          java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly \
+            -XX:CompileCommand=dontinline,*Polynomial.* \
+            -XX:CompileCommand=print,*Polynomial.mod3 \
+            -XX:CompileCommand=print,*Polynomial.modQ \
+            -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+            -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 printasm 0 0 /tmp/unused > logs/asm_v185_c2.txt 2>&1
+
+          java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly \
+            -XX:CompileCommand=dontinline,*Polynomial.* \
+            -XX:CompileCommand=print,*Polynomial.mod3 \
+            -XX:CompileCommand=print,*Polynomial.modQ \
+            -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+            -cp bin186:lib/bcprov-1.86.jar NtruTimingHarness 1.86 C2 printasm 0 0 /tmp/unused > logs/asm_v186_c2.txt 2>&1
+
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::modQ/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_modQ_block.txt
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::mod3/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_mod3_block.txt
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::modQ/,/^\[/ {print}' logs/asm_v186_c2.txt > logs/asm_v186_modQ_block.txt
+          awk '/org\.bouncycastle\.pqc\.math\.ntru\.Polynomial::mod3/,/^\[/ {print}' logs/asm_v186_c2.txt > logs/asm_v186_mod3_block.txt
+
+          test -s logs/asm_v185_modQ_block.txt
+          test -s logs/asm_v185_mod3_block.txt
+          test -s logs/asm_v186_modQ_block.txt
+          test -s logs/asm_v186_mod3_block.txt
+
+      - name: Step 4b - OpenJDK 21 Benchmark Matrix
+        run: |
+          if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
+            K_MAX=10
+            S_MAX=5000
+          else
+            K_MAX=3
+            S_MAX=500
+          fi
+
+          for CTRL in ctrl_neg ctrl_pos; do
+            for MODE in INT TIERED; do
+              FLAGS=$([ "$MODE" = "INT" ] && echo "-Xint" || echo "")
+              for K in $(seq 1 $K_MAX); do
+                java $FLAGS -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                  -cp bin185:lib/bcprov-1.85.jar \
+                  NtruTimingHarness 1.85 "$MODE" "$CTRL" "$K" "$S_MAX" /tmp/tmp.csv
+                awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85_${MODE}_${CTRL}.csv"
+                rm -f /tmp/tmp.csv
+              done
+            done
+          done
+
+          for VER in 1.85 1.86; do
+            BIN="bin${VER/./}"
+            JAR="lib/bcprov-${VER}.jar"
+            for TGT in modQ mod3 decaps keyvar; do
+              for MODE in INT C1 TIERED C2; do
+                FLAGS=""
+                if [ "$MODE" = "INT" ]; then FLAGS="-Xint"; fi
+                if [ "$MODE" = "C1" ]; then FLAGS="-XX:TieredStopAtLevel=1"; fi
+                if [ "$MODE" = "C2" ]; then FLAGS="-XX:-TieredCompilation"; fi
+                DONTINLINE=""
+                if [ "$TGT" = "modQ" ] || [ "$TGT" = "mod3" ]; then
+                  DONTINLINE="-XX:CompileCommand=dontinline,*Polynomial.*"
+                fi
+                for K in $(seq 1 $K_MAX); do
+                  java $FLAGS $DONTINLINE -XX:+PrintCompilation \
+                    -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                    NtruTimingHarness "$VER" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_${VER}_${MODE}_${TGT}_k${K}.txt"
+                  awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_${VER}_${MODE}_${TGT}.csv"
+                  rm -f /tmp/tmp.csv
+                done
+              done
+            done
+          done
+
+          for TGT in decaps keyvar; do
+            for K in $(seq 1 $K_MAX); do
+              java -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                -cp "bin185patch:lib/bcprov-1.85-helpers-only.jar" \
+                NtruTimingHarness "1.85-helpers-only" "C2" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv
+              awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85-helpers-only_C2_${TGT}.csv"
+              rm -f /tmp/tmp.csv
+            done
+          done
+
+      - name: Step 4c - Strict Cross-JDK C2 mod3 Sweep (OpenJDK 17 & OpenJDK 25)
+        run: |
+          if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
+            K_MAX=10
+            S_MAX=5000
+          else
+            K_MAX=3
+            S_MAX=500
+          fi
+
+          curl -s "https://get.sdkman.io" | bash
+          source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+          JDK17_ID=$(sdk list java | grep -oE '17\.[0-9]+\.[0-9]+-tem' | head -n 1)
+          JDK25_ID=$(sdk list java | grep -oE '25(\.[0-9]+\.[0-9]+)?-(tem|open)' | head -n 1)
+          test -n "$JDK17_ID"
+          test -n "$JDK25_ID"
+
+          for JDKVER in "$JDK17_ID" "$JDK25_ID"; do
+            sdk install java "$JDKVER" < /dev/null
+            sdk use java "$JDKVER"
+            TAG="${JDKVER%%.*}"
+            TAG="${TAG%%-*}"
+            java -version 2> "logs/jdk${TAG}_version.txt"
+            for VER in 1.85 1.86; do
+              BIN="bin${VER/./}"
+              JAR="lib/bcprov-${VER}.jar"
+              for K in $(seq 1 $K_MAX); do
+                java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
+                  -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                  NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
+                awk -v jdk="$TAG" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/${TAG}_${VER}_C2_mod3.csv"
+                rm -f /tmp/tmp.csv
+              done
+            done
+          done
+
+          test -s "$OUT_DIR/raw/17_1.85_C2_mod3.csv"
+          test -s "$OUT_DIR/raw/21_1.85_C2_mod3.csv"
+          test -s "$OUT_DIR/raw/25_1.85_C2_mod3.csv"
+
+          python3 scripts/analyze_and_plot.py "$K_MAX" "$S_MAX" "$OUT_DIR"
+
+      - name: Commit Validation Logs & Isolated Results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$OUT_DIR" logs/
+          git commit -m "Add $OUT_DIR logs, target PrintAssembly blocks, and benchmark results" || exit 0
+          git push
