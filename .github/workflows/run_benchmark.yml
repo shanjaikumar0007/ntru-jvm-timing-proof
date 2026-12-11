@@ -93,14 +93,14 @@ jobs:
             -XX:CompileCommand=dontinline,*Polynomial.* \
             -XX:CompileCommand=print,*Polynomial.mod3* \
             -XX:CompileCommand=print,*Polynomial.modQ* \
-            -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+            -XX:-TieredCompilation -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
             -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 printasm 0 0 /tmp/unused > logs/asm_v185_c2.txt 2>&1
 
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly \
             -XX:CompileCommand=dontinline,*Polynomial.* \
             -XX:CompileCommand=print,*Polynomial.mod3* \
             -XX:CompileCommand=print,*Polynomial.modQ* \
-            -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+            -XX:-TieredCompilation -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
             -cp bin186:lib/bcprov-1.86.jar NtruTimingHarness 1.86 C2 printasm 0 0 /tmp/unused > logs/asm_v186_c2.txt 2>&1
 
           awk '/org\.bouncycastle\.pqc\.math\.ntru\.(HPS)?Polynomial::modQ/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_modQ_block.txt
@@ -127,7 +127,7 @@ jobs:
             for MODE in INT TIERED; do
               FLAGS=$([ "$MODE" = "INT" ] && echo "-Xint" || echo "")
               for K in $(seq 1 $K_MAX); do
-                java $FLAGS -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                java $FLAGS -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
                   -cp bin185:lib/bcprov-1.85.jar \
                   NtruTimingHarness 1.85 "$MODE" "$CTRL" "$K" "$S_MAX" /tmp/tmp.csv
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85_${MODE}_${CTRL}.csv"
@@ -151,7 +151,7 @@ jobs:
                 fi
                 for K in $(seq 1 $K_MAX); do
                   java $FLAGS $DONTINLINE -XX:+PrintCompilation \
-                    -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                    -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
                     NtruTimingHarness "$VER" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_${VER}_${MODE}_${TGT}_k${K}.txt"
                   awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_${VER}_${MODE}_${TGT}.csv"
                   rm -f /tmp/tmp.csv
@@ -162,7 +162,7 @@ jobs:
 
           for TGT in decaps keyvar; do
             for K in $(seq 1 $K_MAX); do
-              java -XX:-TieredCompilation -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+              java -XX:-TieredCompilation -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
                 -cp "bin185patch:lib/bcprov-1.85-helpers-only.jar" \
                 NtruTimingHarness "1.85-helpers-only" "C2" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85-helpers-only_C2_${TGT}.csv"
@@ -192,7 +192,7 @@ jobs:
             JAR="lib/bcprov-${VER}.jar"
             for K in $(seq 1 $K_MAX); do
               java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
-                -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
                 NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="17" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/17_${VER}_C2_mod3.csv"
               rm -f /tmp/tmp.csv
@@ -221,7 +221,7 @@ jobs:
             JAR="lib/bcprov-${VER}.jar"
             for K in $(seq 1 $K_MAX); do
               java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
-                -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
                 NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="25" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/25_${VER}_C2_mod3.csv"
               rm -f /tmp/tmp.csv
