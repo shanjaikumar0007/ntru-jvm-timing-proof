@@ -10,7 +10,9 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
 import org.bouncycastle.crypto.SecretWithEncapsulation;
 import org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor;
@@ -48,7 +50,7 @@ public class NtruTimingHarness {
         int samples = Integer.parseInt(args[4]);
         String outFile = args[5];
 
-        // Signature-adaptive resolution across Polynomial and HPSPolynomial (0-arg or 1-arg)
+        // Prefix-based resolution across Polynomial and HPSPolynomial (handles mod3 / mod3PhiN / modQ / modQPhiN)
         ResolvedMethod rmMod3 = resolvePolyMethod("mod3");
         ResolvedMethod rmModQ = resolvePolyMethod("modQ");
         MethodHandle mhMod3 = rmMod3.handle;
@@ -210,11 +212,13 @@ public class NtruTimingHarness {
         }
     }
 
-    private static ResolvedMethod resolvePolyMethod(String name) throws Throwable {
+    private static ResolvedMethod resolvePolyMethod(String prefix) throws Throwable {
         Class<?>[] candidates = new Class<?>[]{Polynomial.class, HPSPolynomial.class};
+        List<String> available = new ArrayList<>();
         for (Class<?> cls : candidates) {
             for (Method m : cls.getDeclaredMethods()) {
-                if (m.getName().equals(name) && m.getReturnType() == void.class) {
+                available.add(cls.getSimpleName() + "." + m.getName() + "(" + m.getParameterCount() + ")");
+                if (m.getName().startsWith(prefix) && m.getReturnType() == void.class) {
                     int pc = m.getParameterCount();
                     if (pc == 0 || pc == 1) {
                         m.setAccessible(true);
@@ -225,14 +229,14 @@ public class NtruTimingHarness {
                         } else {
                             mh = mh.asType(MethodType.methodType(void.class, Polynomial.class, int.class));
                         }
-                        String desc = cls.getSimpleName() + "." + name + "("
+                        String desc = cls.getSimpleName() + "." + m.getName() + "("
                             + (pc == 0 ? "" : m.getParameterTypes()[0].getSimpleName()) + ")";
                         return new ResolvedMethod(mh, desc);
                     }
                 }
             }
         }
-        throw new NoSuchMethodException("Method " + name + " not found on Polynomial or HPSPolynomial");
+        throw new NoSuchMethodException("Method starting with '" + prefix + "' not found. Available: " + available);
     }
 
     private static void runBatch(
