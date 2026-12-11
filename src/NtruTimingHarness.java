@@ -201,11 +201,11 @@ public class NtruTimingHarness {
         try (PrintWriter pw = new PrintWriter(new BufferedOutputStream(new FileOutputStream(outFile)))) {
             for (int s = 0; s < samples; s++) {
                 long t0A = System.nanoTime();
-                runBatch(target, mhModQ, mhMod3, poolA, work, polyLen, bufA, extA, validCapsule);
+                runBatch(jitMode, target, mhModQ, mhMod3, poolA, work, polyLen, bufA, extA, validCapsule);
                 long dtA = System.nanoTime() - t0A;
 
                 long t0B = System.nanoTime();
-                runBatch(target, mhModQ, mhMod3, poolB, work, polyLen, bufB,
+                runBatch(jitMode, target, mhModQ, mhMod3, poolB, work, polyLen, bufB,
                     "keyvar".equals(target) ? extB : extA,
                     "decaps".equals(target) ? invalidCapsule : validCapsule);
                 long dtB = System.nanoTime() - t0B;
@@ -243,6 +243,7 @@ public class NtruTimingHarness {
     }
 
     private static void runBatch(
+            String jitMode,
             String target,
             MethodHandle mhModQ,
             MethodHandle mhMod3,
@@ -265,7 +266,8 @@ public class NtruTimingHarness {
                 sink ^= work[b].coeffs[0];
             }
         } else if ("decaps".equals(target) || "keyvar".equals(target)) {
-            for (int b = 0; b < 8; b++) {
+            int kemBatch = "INT".equals(jitMode) ? 1 : 8;
+            for (int b = 0; b < kemBatch; b++) {
                 byte[] ss = ext.extractSecret(capsule);
                 sink ^= ss[0];
             }
