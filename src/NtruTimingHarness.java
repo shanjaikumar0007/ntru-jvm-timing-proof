@@ -184,7 +184,8 @@ public class NtruTimingHarness {
         NTRUKEMExtractor extB = new NTRUKEMExtractor(privKeyAlt);
 
         // Warmup loop to stabilize C1/C2 compilation before timed measurements
-        for (int w = 0; w < WARMUP; w++) {
+        int effectiveWarmup = "INT".equals(jitMode) ? 250 : WARMUP;
+        for (int w = 0; w < effectiveWarmup; w++) {
             int idx = w & (BATCH - 1);
             System.arraycopy(poolA[idx].coeffs, 0, work[idx].coeffs, 0, polyLen);
             mhModQ.invokeExact((Polynomial) work[idx], Q);
