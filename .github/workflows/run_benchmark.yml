@@ -26,7 +26,7 @@ jobs:
 
       - name: Step 1 - Clean Workspace, Download Dependencies & Build hsdis
         run: |
-          sudo apt-get update && sudo apt-get install -y binutils-dev build-essential wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
+          sudo apt-get update && sudo apt-get install -y binutils-dev libiberty-dev build-essential wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
 
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"
@@ -47,7 +47,7 @@ jobs:
           wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/binutils/hsdis-binutils.c -O /tmp/hsdis.c
           wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
           printf '#define PACKAGE "hsdis"\n#define PACKAGE_VERSION "1.0"\n' > /tmp/config.h
-          gcc -fPIC -shared -O2 -I/tmp /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
+          gcc -fPIC -shared -O2 -I/tmp -I/usr/include/libiberty /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
 
       - name: Step 1b - Bytecode Isolation Audit & Signature-Safe Helpers-Only JAR
         run: |
