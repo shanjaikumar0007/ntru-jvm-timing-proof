@@ -26,8 +26,7 @@ jobs:
 
       - name: Step 1 - Clean Workspace, Download Dependencies & Build hsdis
         run: |
-          sudo apt-get update && sudo apt-get install -y binutils-dev build-essential wget unzip zip
-          pip install --break-system-packages pandas numpy scipy matplotlib
+          sudo apt-get update && sudo apt-get install -y binutils-dev build-essential wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
 
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"
@@ -48,7 +47,6 @@ jobs:
           wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/binutils/hsdis-binutils.c -O /tmp/hsdis.c
           wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
           gcc -fPIC -shared -O2 -I/tmp /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
-
       - name: Step 1b - Bytecode Isolation Audit & Signature-Safe Helpers-Only JAR
         run: |
           javap -c -p -cp lib/bcprov-1.85.jar org.bouncycastle.pqc.math.ntru.Polynomial org.bouncycastle.pqc.math.ntru.HPSPolynomial org.bouncycastle.pqc.math.ntru.NTRUSampling > logs/javap_185.txt
