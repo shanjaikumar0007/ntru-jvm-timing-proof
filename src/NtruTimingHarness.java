@@ -210,8 +210,7 @@ public class NtruTimingHarness {
                     "decaps".equals(target) ? invalidCapsule : validCapsule);
                 long dtB = System.nanoTime() - t0B;
 
-                pw.println(bcVersion + "," + jitMode + "," + target + "," + launchId + "," + s + ",A," + dtA);
-                pw.println(bcVersion + "," + jitMode + "," + target + "," + launchId + "," + s + ",B," + dtB);
+                pw.println(bcVersion + "," + jitMode + "," + target + "," + launchId + "," + s + "," + dtA + "," + dtB);
             }
         }
     }
