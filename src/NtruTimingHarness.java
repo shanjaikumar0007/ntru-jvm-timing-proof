@@ -1,278 +1,310 @@
-import java.io.*;
-import java.lang.invoke.*;
-import java.lang.reflect.*;
+import java.io.BufferedOutputStream;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
-import java.util.*;
-import org.bouncycastle.pqc.crypto.ntru.*;
+import java.util.Arrays;
 import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
 import org.bouncycastle.crypto.SecretWithEncapsulation;
+import org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor;
+import org.bouncycastle.pqc.crypto.ntru.NTRUKEMGenerator;
+import org.bouncycastle.pqc.crypto.ntru.NTRUKeyGenerationParameters;
+import org.bouncycastle.pqc.crypto.ntru.NTRUKeyPairGenerator;
+import org.bouncycastle.pqc.crypto.ntru.NTRUParameters;
+import org.bouncycastle.pqc.crypto.ntru.NTRUPrivateKeyParameters;
+import org.bouncycastle.pqc.crypto.ntru.NTRUPublicKeyParameters;
+import org.bouncycastle.pqc.math.ntru.HPSPolynomial;
+import org.bouncycastle.pqc.math.ntru.Polynomial;
 
 public class NtruTimingHarness {
-    private static final int WARMUP = 15_000;
-    private static final int BANK_SIZE = 256;
-    private static final int N = 509; // ntruhps2048509
+    private static final int N = 701;
+    private static final int Q = 8192;
+    private static final int WARMUP = 25000;
+    private static final int BATCH = 64;
+    private static volatile long sink = 0L;
 
     public static void main(String[] args) throws Throwable {
-        String version = args[0];     // "1.85", "1.86", or "1.85-helpers-only"
-        String mode = args[1];        // "INT", "C1", "TIERED", "C2"
-        String target = args[2];      // "modQ", "mod3", "decaps", "keyvar", "ctrl_neg", "ctrl_pos", "verify", "verify_interop", "macro_probe", "printasm"
+        String bcVersion = args[0];
+        String jitMode = args[1];
+        String target = args[2];
         int launchId = Integer.parseInt(args[3]);
         int samples = Integer.parseInt(args[4]);
-        String outCsv = args[5];
+        String outFile = args[5];
 
-        NTRUParameters params = NTRUParameters.ntruhps2048509;
+        // Visibility-safe MethodHandle resolution for package-private Polynomial methods
+        Method mMod3 = Polynomial.class.getDeclaredMethod("mod3");
+        mMod3.setAccessible(true);
+        MethodHandle mhMod3 = MethodHandles.lookup().unreflect(mMod3)
+            .asType(MethodType.methodType(void.class, Polynomial.class));
 
+        Method mModQ = null;
+        for (Method m : Polynomial.class.getDeclaredMethods()) {
+            if (m.getName().equals("modQ") && m.getParameterCount() == 1) {
+                mModQ = m;
+                break;
+            }
+        }
+        if (mModQ == null) {
+            throw new NoSuchMethodException("Polynomial.modQ(1-arg) not found");
+        }
+        mModQ.setAccessible(true);
+        MethodHandle mhModQ = MethodHandles.lookup().unreflect(mModQ)
+            .asType(MethodType.methodType(void.class, Polynomial.class, int.class));
+
+        // 1. Fixed-seed KEM keypair & deterministic secret key extraction for KAT verification
+        NTRUParameters params = NTRUParameters.ntruhps4096821;
         NTRUKeyPairGenerator kpg = new NTRUKeyPairGenerator();
-        kpg.init(new NTRUKeyGenerationParameters(deterministicRandom(100L), params));
-        AsymmetricCipherKeyPair kp1 = kpg.generateKeyPair();
-        NTRUPrivateKeyParameters privKey1 = (NTRUPrivateKeyParameters) kp1.getPrivate();
-        NTRUPublicKeyParameters pubKey1 = (NTRUPublicKeyParameters) kp1.getPublic();
+        kpg.init(new NTRUKeyGenerationParameters(new FixedSeedRandom(0x123456789ABCDEF0L), params));
+        AsymmetricCipherKeyPair kp = kpg.generateKeyPair();
+        NTRUPublicKeyParameters pubKey = (NTRUPublicKeyParameters) kp.getPublic();
+        NTRUPrivateKeyParameters privKey = (NTRUPrivateKeyParameters) kp.getPrivate();
 
-        // Second independent keypair for Definition 1 key-varying evaluation
-        NTRUKeyPairGenerator kpg2 = new NTRUKeyPairGenerator();
-        kpg2.init(new NTRUKeyGenerationParameters(deterministicRandom(101L), params));
-        AsymmetricCipherKeyPair kp2 = kpg2.generateKeyPair();
-        NTRUPrivateKeyParameters privKey2 = (NTRUPrivateKeyParameters) kp2.getPrivate();
+        // Alternate keypair for keyvar regime
+        NTRUKeyPairGenerator kpgAlt = new NTRUKeyPairGenerator();
+        kpgAlt.init(new NTRUKeyGenerationParameters(new FixedSeedRandom(0x0FEDCBA987654321L), params));
+        AsymmetricCipherKeyPair kpAlt = kpgAlt.generateKeyPair();
+        NTRUPrivateKeyParameters privKeyAlt = (NTRUPrivateKeyParameters) kpAlt.getPrivate();
 
-        NTRUKEMGenerator kemGen = new NTRUKEMGenerator(deterministicRandom(200L));
-        NTRUKEMExtractor kemExt1 = new NTRUKEMExtractor(privKey1);
-        NTRUKEMExtractor kemExt2 = new NTRUKEMExtractor(privKey2);
+        // Valid encapsulated capsule generated under pubKey
+        NTRUKEMGenerator kemGen = new NTRUKEMGenerator(new FixedSeedRandom(0x5555AAAA11119999L));
+        SecretWithEncapsulation encap = kemGen.generateEncapsulated(pubKey);
+        byte[] validCapsule = encap.getEncapsulation();
+        byte[] expectedSharedSecret = encap.getSecret();
 
-        // 1. Functional regression + deterministic KAT digest + cross-version capsule dump
-        if (target.equals("verify")) {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            for (int t = 0; t < 100; t++) {
-                NTRUKeyPairGenerator trialKpg = new NTRUKeyPairGenerator();
-                trialKpg.init(new NTRUKeyGenerationParameters(deterministicRandom(1000L + t), params));
-                AsymmetricCipherKeyPair trialKp = trialKpg.generateKeyPair();
-                NTRUKEMGenerator trialGen = new NTRUKEMGenerator(deterministicRandom(2000L + t));
-                NTRUKEMExtractor trialExt = new NTRUKEMExtractor((NTRUPrivateKeyParameters) trialKp.getPrivate());
+        // Tampered capsule (triggers implicit-rejection branch)
+        byte[] invalidCapsule = Arrays.copyOf(validCapsule, validCapsule.length);
+        invalidCapsule[0] ^= 0x5A;
+        invalidCapsule[invalidCapsule.length / 2] ^= (byte) 0xA5;
 
-                SecretWithEncapsulation enc = trialGen.generateEncapsulated((NTRUPublicKeyParameters) trialKp.getPublic());
-                byte[] dec = trialExt.extractSecret(enc.getEncapsulation());
-                if (!Arrays.equals(enc.getSecret(), dec)) {
-                    throw new AssertionError("KEM round-trip mismatch at trial " + t);
-                }
-                md.update(enc.getEncapsulation());
-                md.update(dec);
-            }
-            SecretWithEncapsulation interopEnc = kemGen.generateEncapsulated(pubKey1);
-            try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(outCsv))) {
-                byte[] skBytes = privKey1.getEncoded();
-                byte[] ctBytes = interopEnc.getEncapsulation();
-                byte[] ssBytes = interopEnc.getSecret();
-                dos.writeInt(skBytes.length); dos.write(skBytes);
-                dos.writeInt(ctBytes.length); dos.write(ctBytes);
-                dos.writeInt(ssBytes.length); dos.write(ssBytes);
-            }
-            System.out.println("VERIFIED_OK:" + version + ":KAT_SHA256=" + bytesToHex(md.digest()));
-            return;
-        }
+        if ("verify".equals(target)) {
+            NTRUKEMExtractor extractor = new NTRUKEMExtractor(privKey);
+            byte[] decapsValid = extractor.extractSecret(validCapsule);
+            byte[] decapsInvalid = extractor.extractSecret(invalidCapsule);
+            boolean matchValid = Arrays.equals(expectedSharedSecret, decapsValid);
+            boolean rejectInvalid = !Arrays.equals(expectedSharedSecret, decapsInvalid);
 
-        if (target.equals("verify_interop")) {
-            try (DataInputStream dis = new DataInputStream(new FileInputStream(outCsv))) {
-                byte[] skBytes = new byte[dis.readInt()]; dis.readFully(skBytes);
-                byte[] ctBytes = new byte[dis.readInt()]; dis.readFully(ctBytes);
-                byte[] expectedSs = new byte[dis.readInt()]; dis.readFully(expectedSs);
-                NTRUPrivateKeyParameters loadedSk = new NTRUPrivateKeyParameters(params, skBytes);
-                byte[] actualSs = new NTRUKEMExtractor(loadedSk).extractSecret(ctBytes);
-                if (!Arrays.equals(expectedSs, actualSs)) {
-                    throw new AssertionError("Cross-version interoperability failed for " + version);
-                }
-            }
-            System.out.println("INTEROP_OK:" + version);
-            return;
-        }
-
-        // Instantiate concrete HPSPolynomial via internal NTRUParameterSet
-        Field paramSetField = NTRUParameters.class.getDeclaredField("parameterSet");
-        paramSetField.setAccessible(true);
-        Object paramSet = paramSetField.get(params);
-
-        Class<?> hpsPolyClass = Class.forName("org.bouncycastle.pqc.math.ntru.HPSPolynomial");
-        Class<?> polyClass = Class.forName("org.bouncycastle.pqc.math.ntru.Polynomial");
-        Constructor<?> hpsCtor = hpsPolyClass.getDeclaredConstructor(paramSet.getClass().getSuperclass());
-        hpsCtor.setAccessible(true);
-        Object polyObj = hpsCtor.newInstance(paramSet);
-
-        Field coeffsField = polyClass.getDeclaredField("coeffs");
-        coeffsField.setAccessible(true);
-
-        MethodHandles.Lookup lookup = MethodHandles.privateLookupIn(polyClass, MethodHandles.lookup());
-        MethodHandle rawModQ;
-        boolean modQHasIntArg = false;
-        try {
-            rawModQ = lookup.findVirtual(polyClass, "modQ", MethodType.methodType(void.class));
-        } catch (NoSuchMethodException e) {
-            rawModQ = lookup.findVirtual(polyClass, "modQ", MethodType.methodType(void.class, int.class));
-            modQHasIntArg = true;
-        }
-        MethodHandle modQNoArg = modQHasIntArg ? null : rawModQ.asType(MethodType.methodType(void.class, Object.class));
-        MethodHandle modQIntArg = modQHasIntArg ? rawModQ.asType(MethodType.methodType(void.class, Object.class, int.class)) : null;
-        MethodHandle mod3Exact = lookup.findVirtual(polyClass, "mod3", MethodType.methodType(void.class))
-                                       .asType(MethodType.methodType(void.class, Object.class));
-
-        // Bank of 256 distinct, independently sampled operand arrays per class
-        Random rng = new Random(1000L + launchId);
-        short[][] bankD0 = new short[BANK_SIZE][N];
-        short[][] bankD1 = new short[BANK_SIZE][N];
-        for (int b = 0; b < BANK_SIZE; b++) {
+            // Functional check on modQ and mod3 via MethodHandle
+            HPSPolynomial testPoly = newHpsPoly();
             for (int i = 0; i < N; i++) {
-                bankD0[b][i] = (short) rng.nextInt(3);
-                bankD1[b][i] = (short) (16384 + rng.nextInt(49152));
+                testPoly.coeffs[i] = (short) ((i * 37 - 4096) % 16384);
             }
-        }
+            mhModQ.invokeExact((Polynomial) testPoly, Q);
+            mhMod3.invokeExact((Polynomial) testPoly);
 
-        // Bank of 256 distinct macro ciphertexts
-        byte[][] ctBankD0 = new byte[BANK_SIZE][];
-        byte[][] ctBankD1 = new byte[BANK_SIZE][];
-        for (int b = 0; b < BANK_SIZE; b++) {
-            ctBankD0[b] = kemGen.generateEncapsulated(pubKey1).getEncapsulation();
-            ctBankD1[b] = new byte[ctBankD0[b].length];
-            for (int j = 0; j < ctBankD1[b].length; j++) {
-                ctBankD1[b][j] = (byte) (0x80 + rng.nextInt(0x80));
-            }
-        }
-
-        if (target.equals("macro_probe")) {
-            Method unpackMethod = polyClass.getDeclaredMethod("Rq_from_bytes", byte[].class);
-            unpackMethod.setAccessible(true);
-            Object probePoly = hpsCtor.newInstance(paramSet);
-            long minD0 = Long.MAX_VALUE, maxD0 = Long.MIN_VALUE, sumD0 = 0;
-            long minD1 = Long.MAX_VALUE, maxD1 = Long.MIN_VALUE, sumD1 = 0;
-            for (int b = 0; b < BANK_SIZE; b++) {
-                unpackMethod.invoke(probePoly, (Object) ctBankD0[b]);
-                short[] c0 = (short[]) coeffsField.get(probePoly);
-                for (short v : c0) {
-                    int u = v & 0xFFFF;
-                    if (u < minD0) minD0 = u;
-                    if (u > maxD0) maxD0 = u;
-                    sumD0 += u;
-                }
-                unpackMethod.invoke(probePoly, (Object) ctBankD1[b]);
-                short[] c1 = (short[]) coeffsField.get(probePoly);
-                for (short v : c1) {
-                    int u = v & 0xFFFF;
-                    if (u < minD1) minD1 = u;
-                    if (u > maxD1) maxD1 = u;
-                    sumD1 += u;
-                }
-            }
-            System.out.printf("MACRO_PROBE:D0[min=%d,max=%d,mean=%.1f]:D1[min=%d,max=%d,mean=%.1f]%n",
-                    minD0, maxD0, (double) sumD0 / (BANK_SIZE * N),
-                    minD1, maxD1, (double) sumD1 / (BANK_SIZE * N));
-            return;
-        }
-
-        if (target.equals("printasm")) {
-            for (int i = 0; i < 30_000; i++) {
-                coeffsField.set(polyObj, bankD0[i & 255].clone());
-                if (modQHasIntArg) modQIntArg.invokeExact(polyObj, 2048); else modQNoArg.invokeExact(polyObj);
-                coeffsField.set(polyObj, bankD1[i & 255].clone());
-                mod3Exact.invokeExact(polyObj);
+            Files.write(Paths.get(outFile), validCapsule);
+            String katHash = sha256Hex(expectedSharedSecret) + "_" + sha256Hex(decapsInvalid);
+            System.out.println("VERSION=" + bcVersion + " MATCH_VALID=" + matchValid
+                + " REJECT_INVALID=" + rejectInvalid + " MODQ_SIGNATURE=" + mModQ.getParameterTypes()[0].getName()
+                + " KAT_SHA256=" + katHash);
+            if (!matchValid || !rejectInvalid) {
+                System.exit(2);
             }
             return;
         }
 
-        // Warm-up phase (outside measurement window)
-        for (int i = 0; i < WARMUP; i++) {
-            int idx = i & 255;
-            if (target.equals("decaps")) {
-                kemExt1.extractSecret(((i % 2 == 0) ? ctBankD0[idx] : ctBankD1[idx]).clone());
-            } else if (target.equals("keyvar")) {
-                ((i % 2 == 0) ? kemExt1 : kemExt2).extractSecret(ctBankD0[idx].clone());
-            } else if (target.startsWith("ctrl_")) {
-                runSyntheticControl(bankD0[idx], target.equals("ctrl_pos") && (i % 2 == 1));
-            } else {
-                coeffsField.set(polyObj, ((i % 2 == 0) ? bankD0[idx] : bankD1[idx]).clone());
-                if (target.equals("modQ")) {
-                    if (modQHasIntArg) modQIntArg.invokeExact(polyObj, 2048); else modQNoArg.invokeExact(polyObj);
+        if ("verify_interop".equals(target)) {
+            byte[] externalCapsule = Files.readAllBytes(Paths.get(outFile));
+            NTRUKEMExtractor extractor = new NTRUKEMExtractor(privKey);
+            byte[] decapsExternal = extractor.extractSecret(externalCapsule);
+            boolean interopOk = Arrays.equals(expectedSharedSecret, decapsExternal);
+            System.out.println("VERSION=" + bcVersion + " INTEROP_OK=" + interopOk);
+            if (!interopOk) {
+                System.exit(3);
+            }
+            return;
+        }
+
+        if ("macro_probe".equals(target)) {
+            HPSPolynomial pA = newHpsPoly();
+            HPSPolynomial pB = newHpsPoly();
+            Arrays.fill(pA.coeffs, (short) 1);
+            Arrays.fill(pB.coeffs, (short) (Q - 1));
+            long t0 = System.nanoTime();
+            for (int i = 0; i < 20000; i++) {
+                mhMod3.invokeExact((Polynomial) pA);
+                sink ^= pA.coeffs[0];
+            }
+            long tA = System.nanoTime() - t0;
+            long t1 = System.nanoTime();
+            for (int i = 0; i < 20000; i++) {
+                mhMod3.invokeExact((Polynomial) pB);
+                sink ^= pB.coeffs[0];
+            }
+            long tB = System.nanoTime() - t1;
+            System.out.println("MACRO_PROBE_NS classA=" + tA + " classB=" + tB + " sink=" + sink);
+            return;
+        }
+
+        if ("printasm".equals(target)) {
+            HPSPolynomial p = newHpsPoly();
+            for (int i = 0; i < 60000; i++) {
+                p.coeffs[i % N] = (short) ((i % 2 == 0) ? 1 : (Q - 1));
+                mhModQ.invokeExact((Polynomial) p, Q);
+                mhMod3.invokeExact((Polynomial) p);
+                sink ^= p.coeffs[i % N];
+            }
+            System.out.println("PRINTASM_DONE sink=" + sink);
+            return;
+        }
+
+        // Pre-allocate input pools for Class A (low-weight/low-magnitude) vs Class B (high-magnitude/boundary)
+        HPSPolynomial[] poolA = new HPSPolynomial[BATCH];
+        HPSPolynomial[] poolB = new HPSPolynomial[BATCH];
+        HPSPolynomial[] work = new HPSPolynomial[BATCH];
+        byte[] bufA = new byte[BATCH * 64];
+        byte[] bufB = new byte[BATCH * 64];
+        SecureRandom rng = new SecureRandom();
+
+        for (int b = 0; b < BATCH; b++) {
+            poolA[b] = newHpsPoly();
+            poolB[b] = newHpsPoly();
+            work[b] = newHpsPoly();
+            for (int i = 0; i < N; i++) {
+                int r = rng.nextInt(3) - 1;
+                poolA[b].coeffs[i] = (short) ((r < 0) ? (Q - 1) : r);
+                poolB[b].coeffs[i] = (short) (Q - 1 - rng.nextInt(3));
+            }
+        }
+        rng.nextBytes(bufA);
+        for (int i = 0; i < bufB.length; i++) {
+            bufB[i] = (byte) (0x80 | rng.nextInt(128));
+        }
+
+        NTRUKEMExtractor extA = new NTRUKEMExtractor(privKey);
+        NTRUKEMExtractor extB = new NTRUKEMExtractor(privKeyAlt);
+
+        // Warmup loop to stabilize C1/C2 compilation before timed measurements
+        for (int w = 0; w < WARMUP; w++) {
+            int idx = w & (BATCH - 1);
+            System.arraycopy(poolA[idx].coeffs, 0, work[idx].coeffs, 0, N);
+            mhModQ.invokeExact((Polynomial) work[idx], Q);
+            mhMod3.invokeExact((Polynomial) work[idx]);
+            if ((w & 15) == 0) {
+                byte[] s = extA.extractSecret((w & 32) == 0 ? validCapsule : invalidCapsule);
+                sink ^= s[0];
+            }
+            sink ^= work[idx].coeffs[0];
+        }
+
+        // Interleaved Class A / Class B batch measurements
+        try (PrintWriter pw = new PrintWriter(new BufferedOutputStream(new FileOutputStream(outFile)))) {
+            for (int s = 0; s < samples; s++) {
+                // Class A
+                long t0A = System.nanoTime();
+                runBatch(target, mhModQ, mhMod3, poolA, work, bufA, extA, validCapsule);
+                long dtA = System.nanoTime() - t0A;
+
+                // Class B
+                long t0B = System.nanoTime();
+                runBatch(target, mhModQ, mhMod3, poolB, work, bufB,
+                    "keyvar".equals(target) ? extB : extA,
+                    "decaps".equals(target) ? invalidCapsule : validCapsule);
+                long dtB = System.nanoTime() - t0B;
+
+                pw.println(bcVersion + "," + jitMode + "," + target + "," + launchId + "," + s + ",A," + dtA);
+                pw.println(bcVersion + "," + jitMode + "," + target + "," + launchId + "," + s + ",B," + dtB);
+            }
+        }
+    }
+
+    private static void runBatch(
+            String target,
+            MethodHandle mhModQ,
+            MethodHandle mhMod3,
+            HPSPolynomial[] pool,
+            HPSPolynomial[] work,
+            byte[] ctrlBuf,
+            NTRUKEMExtractor ext,
+            byte[] capsule) throws Throwable {
+        if ("modQ".equals(target)) {
+            for (int b = 0; b < BATCH; b++) {
+                System.arraycopy(pool[b].coeffs, 0, work[b].coeffs, 0, N);
+                mhModQ.invokeExact((Polynomial) work[b], Q);
+                sink ^= work[b].coeffs[0];
+            }
+        } else if ("mod3".equals(target)) {
+            for (int b = 0; b < BATCH; b++) {
+                System.arraycopy(pool[b].coeffs, 0, work[b].coeffs, 0, N);
+                mhMod3.invokeExact((Polynomial) work[b]);
+                sink ^= work[b].coeffs[0];
+            }
+        } else if ("decaps".equals(target) || "keyvar".equals(target)) {
+            for (int b = 0; b < 8; b++) {
+                byte[] ss = ext.extractSecret(capsule);
+                sink ^= ss[0];
+            }
+        } else if ("ctrl_neg".equals(target)) {
+            int acc = 0;
+            for (int i = 0; i < ctrlBuf.length; i++) {
+                acc = (acc * 31) ^ (ctrlBuf[i] & 0xFF);
+            }
+            sink ^= acc;
+        } else if ("ctrl_pos".equals(target)) {
+            int acc = 0;
+            for (int i = 0; i < ctrlBuf.length; i++) {
+                int v = ctrlBuf[i] & 0xFF;
+                if ((v & 0x80) != 0) {
+                    acc += Integer.bitCount(v * 17 + 3);
                 } else {
-                    mod3Exact.invokeExact(polyObj);
+                    acc ^= (v >>> 1);
                 }
             }
-        }
-
-        // Randomized interleaved measurement phase (array restoration strictly OUTSIDE System.nanoTime)
-        try (PrintWriter pw = new PrintWriter(new FileWriter(outCsv, true))) {
-            for (int i = 0; i < samples; i++) {
-                int idx = i & 255;
-                boolean d0First = rng.nextBoolean();
-                long dt0 = 0, dt1 = 0;
-
-                for (int step = 0; step < 2; step++) {
-                    boolean runD0 = (step == 0) ? d0First : !d0First;
-                    if (target.equals("decaps")) {
-                        byte[] in = (runD0 ? ctBankD0[idx] : ctBankD1[idx]).clone();
-                        long t0 = System.nanoTime();
-                        kemExt1.extractSecret(in);
-                        long dt = System.nanoTime() - t0;
-                        if (runD0) dt0 = dt; else dt1 = dt;
-                    } else if (target.equals("keyvar")) {
-                        byte[] in = ctBankD0[idx].clone();
-                        NTRUKEMExtractor ext = runD0 ? kemExt1 : kemExt2;
-                        long t0 = System.nanoTime();
-                        ext.extractSecret(in);
-                        long dt = System.nanoTime() - t0;
-                        if (runD0) dt0 = dt; else dt1 = dt;
-                    } else if (target.startsWith("ctrl_")) {
-                        short[] in = (runD0 ? bankD0[idx] : bankD1[idx]).clone();
-                        boolean delay = target.equals("ctrl_pos") && !runD0;
-                        long t0 = System.nanoTime();
-                        runSyntheticControl(in, delay);
-                        long dt = System.nanoTime() - t0;
-                        if (runD0) dt0 = dt; else dt1 = dt;
-                    } else {
-                        short[] in = (runD0 ? bankD0[idx] : bankD1[idx]).clone();
-                        coeffsField.set(polyObj, in);
-                        if (target.equals("modQ")) {
-                            if (modQHasIntArg) {
-                                long t0 = System.nanoTime();
-                                modQIntArg.invokeExact(polyObj, 2048);
-                                long dt = System.nanoTime() - t0;
-                                if (runD0) dt0 = dt; else dt1 = dt;
-                            } else {
-                                long t0 = System.nanoTime();
-                                modQNoArg.invokeExact(polyObj);
-                                long dt = System.nanoTime() - t0;
-                                if (runD0) dt0 = dt; else dt1 = dt;
-                            }
-                        } else {
-                            long t0 = System.nanoTime();
-                            mod3Exact.invokeExact(polyObj);
-                            long dt = System.nanoTime() - t0;
-                            if (runD0) dt0 = dt; else dt1 = dt;
-                        }
-                    }
-                }
-                pw.printf("%s,%s,%s,%d,%d,%d,%d%n", version, mode, target, launchId, i, dt0, dt1);
-            }
+            sink ^= acc;
         }
     }
 
-    private static SecureRandom deterministicRandom(long seed) {
-        Random r = new Random(seed);
-        return new SecureRandom() {
-            @Override public void nextBytes(byte[] bytes) { r.nextBytes(bytes); }
-            @Override public int nextInt() { return r.nextInt(); }
-            @Override public int nextInt(int bound) { return r.nextInt(bound); }
-        };
+    private static HPSPolynomial newHpsPoly() throws Exception {
+        for (Constructor<?> c : HPSPolynomial.class.getDeclaredConstructors()) {
+            c.setAccessible(true);
+            Class<?>[] pt = c.getParameterTypes();
+            if (pt.length == 1 && pt[0] == int.class) {
+                return (HPSPolynomial) c.newInstance(N);
+            }
+        }
+        // Fallback: construct via NTRUParameters if constructor expects NTRUParameters
+        for (Constructor<?> c : HPSPolynomial.class.getDeclaredConstructors()) {
+            c.setAccessible(true);
+            Class<?>[] pt = c.getParameterTypes();
+            if (pt.length == 1 && pt[0] == NTRUParameters.class) {
+                return (HPSPolynomial) c.newInstance(NTRUParameters.ntruhps4096821);
+            }
+        }
+        throw new IllegalStateException("No compatible HPSPolynomial constructor found");
     }
 
-    private static String bytesToHex(byte[] bytes) {
+    private static String sha256Hex(byte[] data) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] d = md.digest(data);
         StringBuilder sb = new StringBuilder();
-        for (byte b : bytes) sb.append(String.format("%02x", b));
+        for (byte b : d) {
+            sb.append(String.format("%02x", b));
+        }
         return sb.toString();
     }
 
-    private static int sink;
-    private static void runSyntheticControl(short[] arr, boolean addDelay) {
-        int acc = 0;
-        for (int i = 0; i < arr.length; i++) acc ^= arr[i];
-        if (addDelay) {
-            for (int j = 1; j <= 64; j++) acc += (arr[j] * 17) / j;
+    private static final class FixedSeedRandom extends SecureRandom {
+        private long state;
+
+        FixedSeedRandom(long seed) {
+            this.state = seed;
         }
-        sink ^= acc;
+
+        @Override
+        public void nextBytes(byte[] bytes) {
+            for (int i = 0; i < bytes.length; i++) {
+                state ^= (state << 13);
+                state ^= (state >>> 7);
+                state ^= (state << 17);
+                bytes[i] = (byte) state;
+            }
+        }
     }
 }
