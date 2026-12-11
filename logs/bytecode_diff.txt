@@ -1,0 +1,149 @@
+--- logs/javap_185.txt	2026-12-11 18:30:22.334817546 +0000
++++ logs/javap_186.txt	2026-12-11 18:30:23.185808943 +0000
+@@ -1976,9 +1976,55 @@
+   private static int mod3(int);
+     Code:
+        0: iload_0
+-       1: iconst_3
+-       2: irem
+-       3: ireturn
++       1: bipush        8
++       3: iushr
++       4: iload_0
++       5: sipush        255
++       8: iand
++       9: iadd
++      10: istore_1
++      11: iload_1
++      12: iconst_4
++      13: iushr
++      14: iload_1
++      15: bipush        15
++      17: iand
++      18: iadd
++      19: istore_1
++      20: iload_1
++      21: iconst_2
++      22: iushr
++      23: iload_1
++      24: iconst_3
++      25: iand
++      26: iadd
++      27: istore_1
++      28: iload_1
++      29: iconst_2
++      30: iushr
++      31: iload_1
++      32: iconst_3
++      33: iand
++      34: iadd
++      35: istore_1
++      36: iload_1
++      37: iconst_3
++      38: isub
++      39: istore_2
++      40: iload_2
++      41: bipush        31
++      43: ishr
++      44: istore_3
++      45: iload_3
++      46: iload_1
++      47: iand
++      48: iload_3
++      49: iconst_m1
++      50: ixor
++      51: iload_2
++      52: iand
++      53: ixor
++      54: ireturn
+ }
+ class org.bouncycastle.pqc.crypto.ntru.OWCPADecryptResult {
+   final byte[] rm;
+@@ -5329,27 +5375,77 @@
+        0: iload_0
+        1: ldc           #1                  // int 65535
+        3: iand
+-       4: iconst_3
+-       5: irem
+-       6: i2s
+-       7: ireturn
++       4: istore_1
++       5: iload_1
++       6: bipush        8
++       8: iushr
++       9: iload_1
++      10: sipush        255
++      13: iand
++      14: iadd
++      15: istore_1
++      16: iload_1
++      17: iconst_4
++      18: iushr
++      19: iload_1
++      20: bipush        15
++      22: iand
++      23: iadd
++      24: istore_1
++      25: iload_1
++      26: iconst_2
++      27: iushr
++      28: iload_1
++      29: iconst_3
++      30: iand
++      31: iadd
++      32: istore_1
++      33: iload_1
++      34: iconst_2
++      35: iushr
++      36: iload_1
++      37: iconst_3
++      38: iand
++      39: iadd
++      40: istore_1
++      41: iload_1
++      42: iconst_3
++      43: isub
++      44: istore_2
++      45: iload_2
++      46: bipush        31
++      48: ishr
++      49: istore_3
++      50: iload_3
++      51: iload_1
++      52: iand
++      53: iload_3
++      54: iconst_m1
++      55: ixor
++      56: iload_2
++      57: iand
++      58: ixor
++      59: i2s
++      60: ireturn
+ 
+   static byte mod3(byte);
+     Code:
+        0: iload_0
+        1: sipush        255
+        4: iand
+-       5: iconst_3
+-       6: irem
+-       7: i2b
+-       8: ireturn
++       5: i2s
++       6: invokestatic  #94                 // Method mod3:(S)S
++       9: i2b
++      10: ireturn
+ 
+   static int modQ(int, int);
+     Code:
+        0: iload_0
+        1: iload_1
+-       2: irem
+-       3: ireturn
++       2: iconst_1
++       3: isub
++       4: iand
++       5: ireturn
+ 
+   public void mod3PhiN();
+     Code:

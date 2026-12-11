@@ -1,0 +1,3 @@
+SELFTEST_OK: ncp80=5.588467, ncp90=6.246197
+Check SD=0.79ns -> MDE80=1.396 ns, MDE90=1.560 ns
+Check SD=9.49ns -> MDE80=16.771 ns, MDE90=18.745 ns
