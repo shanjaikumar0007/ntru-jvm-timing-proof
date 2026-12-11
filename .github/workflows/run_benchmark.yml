@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   validate_and_run:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
       - name: Step 1 - Clean Workspace, Download Dependencies & Build hsdis
         run: |
           sudo apt-get update && sudo apt-get install -y binutils-dev build-essential wget unzip zip
-          pip install pandas numpy scipy matplotlib
+          pip install --break-system-packages pandas numpy scipy matplotlib
 
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"
