@@ -26,8 +26,7 @@ import org.bouncycastle.pqc.math.ntru.HPSPolynomial;
 import org.bouncycastle.pqc.math.ntru.Polynomial;
 
 public class NtruTimingHarness {
-    private static final int N = 701;
-    private static final int Q = 8192;
+    private static final int Q = 4096;
     private static final int WARMUP = 25000;
     private static final int BATCH = 64;
     private static volatile long sink = 0L;
@@ -55,6 +54,9 @@ public class NtruTimingHarness {
         ResolvedMethod rmModQ = resolvePolyMethod("modQ");
         MethodHandle mhMod3 = rmMod3.handle;
         MethodHandle mhModQ = rmModQ.handle;
+
+        HPSPolynomial probePoly = newHpsPoly();
+        final int polyLen = probePoly.coeffs.length;
 
         // 1. Fixed-seed KEM keypair & deterministic secret key extraction for KAT verification
         NTRUParameters params = NTRUParameters.ntruhps4096821;
@@ -90,7 +92,7 @@ public class NtruTimingHarness {
 
             // Functional check on modQ and mod3 via MethodHandle
             HPSPolynomial testPoly = newHpsPoly();
-            for (int i = 0; i < N; i++) {
+            for (int i = 0; i < polyLen; i++) {
                 testPoly.coeffs[i] = (short) ((i * 37 - 4096) % 16384);
             }
             mhModQ.invokeExact((Polynomial) testPoly, Q);
@@ -100,6 +102,7 @@ public class NtruTimingHarness {
             String katHash = sha256Hex(expectedSharedSecret) + "_" + sha256Hex(decapsInvalid);
             System.out.println("VERSION=" + bcVersion + " MATCH_VALID=" + matchValid
                 + " REJECT_INVALID=" + rejectInvalid
+                + " POLY_N=" + polyLen
                 + " MODQ_SIG=" + rmModQ.signatureDesc
                 + " MOD3_SIG=" + rmMod3.signatureDesc
                 + " KAT_SHA256=" + katHash);
@@ -145,10 +148,10 @@ public class NtruTimingHarness {
         if ("printasm".equals(target)) {
             HPSPolynomial p = newHpsPoly();
             for (int i = 0; i < 60000; i++) {
-                p.coeffs[i % N] = (short) ((i % 2 == 0) ? 1 : (Q - 1));
+                p.coeffs[i % polyLen] = (short) ((i % 2 == 0) ? 1 : (Q - 1));
                 mhModQ.invokeExact((Polynomial) p, Q);
                 mhMod3.invokeExact((Polynomial) p, Q);
-                sink ^= p.coeffs[i % N];
+                sink ^= p.coeffs[i % polyLen];
             }
             System.out.println("PRINTASM_DONE sink=" + sink);
             return;
@@ -166,7 +169,7 @@ public class NtruTimingHarness {
             poolA[b] = newHpsPoly();
             poolB[b] = newHpsPoly();
             work[b] = newHpsPoly();
-            for (int i = 0; i < N; i++) {
+            for (int i = 0; i < polyLen; i++) {
                 int r = rng.nextInt(3) - 1;
                 poolA[b].coeffs[i] = (short) ((r < 0) ? (Q - 1) : r);
                 poolB[b].coeffs[i] = (short) (Q - 1 - rng.nextInt(3));
@@ -183,7 +186,7 @@ public class NtruTimingHarness {
         // Warmup loop to stabilize C1/C2 compilation before timed measurements
         for (int w = 0; w < WARMUP; w++) {
             int idx = w & (BATCH - 1);
-            System.arraycopy(poolA[idx].coeffs, 0, work[idx].coeffs, 0, N);
+            System.arraycopy(poolA[idx].coeffs, 0, work[idx].coeffs, 0, polyLen);
             mhModQ.invokeExact((Polynomial) work[idx], Q);
             mhMod3.invokeExact((Polynomial) work[idx], Q);
             if ((w & 15) == 0) {
@@ -197,11 +200,11 @@ public class NtruTimingHarness {
         try (PrintWriter pw = new PrintWriter(new BufferedOutputStream(new FileOutputStream(outFile)))) {
             for (int s = 0; s < samples; s++) {
                 long t0A = System.nanoTime();
-                runBatch(target, mhModQ, mhMod3, poolA, work, bufA, extA, validCapsule);
+                runBatch(target, mhModQ, mhMod3, poolA, work, polyLen, bufA, extA, validCapsule);
                 long dtA = System.nanoTime() - t0A;
 
                 long t0B = System.nanoTime();
-                runBatch(target, mhModQ, mhMod3, poolB, work, bufB,
+                runBatch(target, mhModQ, mhMod3, poolB, work, polyLen, bufB,
                     "keyvar".equals(target) ? extB : extA,
                     "decaps".equals(target) ? invalidCapsule : validCapsule);
                 long dtB = System.nanoTime() - t0B;
@@ -245,18 +248,19 @@ public class NtruTimingHarness {
             MethodHandle mhMod3,
             HPSPolynomial[] pool,
             HPSPolynomial[] work,
+            int polyLen,
             byte[] ctrlBuf,
             NTRUKEMExtractor ext,
             byte[] capsule) throws Throwable {
         if ("modQ".equals(target)) {
             for (int b = 0; b < BATCH; b++) {
-                System.arraycopy(pool[b].coeffs, 0, work[b].coeffs, 0, N);
+                System.arraycopy(pool[b].coeffs, 0, work[b].coeffs, 0, polyLen);
                 mhModQ.invokeExact((Polynomial) work[b], Q);
                 sink ^= work[b].coeffs[0];
             }
         } else if ("mod3".equals(target)) {
             for (int b = 0; b < BATCH; b++) {
-                System.arraycopy(pool[b].coeffs, 0, work[b].coeffs, 0, N);
+                System.arraycopy(pool[b].coeffs, 0, work[b].coeffs, 0, polyLen);
                 mhMod3.invokeExact((Polynomial) work[b], Q);
                 sink ^= work[b].coeffs[0];
             }
@@ -286,21 +290,13 @@ public class NtruTimingHarness {
     }
 
     private static HPSPolynomial newHpsPoly() throws Exception {
-        for (Constructor<?> c : HPSPolynomial.class.getDeclaredConstructors()) {
-            c.setAccessible(true);
-            Class<?>[] pt = c.getParameterTypes();
-            if (pt.length == 1 && pt[0] == int.class) {
-                return (HPSPolynomial) c.newInstance(N);
-            }
-        }
-        for (Constructor<?> c : HPSPolynomial.class.getDeclaredConstructors()) {
-            c.setAccessible(true);
-            Class<?>[] pt = c.getParameterTypes();
-            if (pt.length == 1 && pt[0] == NTRUParameters.class) {
-                return (HPSPolynomial) c.newInstance(NTRUParameters.ntruhps4096821);
-            }
-        }
-        throw new IllegalStateException("No compatible HPSPolynomial constructor found");
+        Class<?> paramSetCls = Class.forName("org.bouncycastle.pqc.math.ntru.parameters.NTRUHPS4096821");
+        Constructor<?> paramCtor = paramSetCls.getDeclaredConstructor();
+        paramCtor.setAccessible(true);
+        Object paramSet = paramCtor.newInstance();
+        Method createPoly = paramSetCls.getMethod("createPolynomial");
+        createPoly.setAccessible(true);
+        return (HPSPolynomial) createPoly.invoke(paramSet);
     }
 
     private static String sha256Hex(byte[] data) throws Exception {
