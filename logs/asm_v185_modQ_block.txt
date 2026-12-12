@@ -1,559 +1,559 @@
-Compiled method (c2) 1641  305 %           org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN @ 10 (44 bytes)
- total in heap  [0x00007efc70955210,0x00007efc70955a98] = 2184
- relocation     [0x00007efc70955368,0x00007efc70955398] = 48
- main code      [0x00007efc709553a0,0x00007efc70955850] = 1200
- stub code      [0x00007efc70955850,0x00007efc70955868] = 24
- oops           [0x00007efc70955868,0x00007efc70955870] = 8
- metadata       [0x00007efc70955870,0x00007efc70955878] = 8
- scopes data    [0x00007efc70955878,0x00007efc709558e0] = 104
- scopes pcs     [0x00007efc709558e0,0x00007efc70955a80] = 416
- dependencies   [0x00007efc70955a80,0x00007efc70955a88] = 8
- nul chk table  [0x00007efc70955a88,0x00007efc70955a98] = 16
+Compiled method (c2) 1612  312 %           org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN @ 10 (44 bytes)
+ total in heap  [0x00007f8b98760390,0x00007f8b98760c18] = 2184
+ relocation     [0x00007f8b987604e8,0x00007f8b98760518] = 48
+ main code      [0x00007f8b98760520,0x00007f8b987609d0] = 1200
+ stub code      [0x00007f8b987609d0,0x00007f8b987609e8] = 24
+ oops           [0x00007f8b987609e8,0x00007f8b987609f0] = 8
+ metadata       [0x00007f8b987609f0,0x00007f8b987609f8] = 8
+ scopes data    [0x00007f8b987609f8,0x00007f8b98760a60] = 104
+ scopes pcs     [0x00007f8b98760a60,0x00007f8b98760c00] = 416
+ dependencies   [0x00007f8b98760c00,0x00007f8b98760c08] = 8
+ nul chk table  [0x00007f8b98760c08,0x00007f8b98760c18] = 16
 
 [Disassembly]
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@10
-  0x00007efc7095541d:   	movl	0xc(%r14), %ebp     ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9876059d:   	movl	0xc(%r14), %ebp     ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@16
-  0x00007efc70955421:   	movl	0xc(%r12,%rbp,8), %r9d; implicit exception: dispatches to 0x00007efc709557f3
+  0x00007f8b987605a1:   	movl	0xc(%r12,%rbp,8), %r9d; implicit exception: dispatches to 0x00007f8b98760973
                                                             ;*saload {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@25
-  0x00007efc70955426:   	leal	-0x1(%r13), %r10d
-  0x00007efc7095542a:   	cmpl	%r9d, %r10d
-  0x00007efc7095542d:   	jae	0x3c0
-  0x00007efc70955433:   	cmpl	%r13d, %ebx
-  0x00007efc70955436:   	jge	0x37d               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987605a6:   	leal	-0x1(%r13), %r10d
+  0x00007f8b987605aa:   	cmpl	%r9d, %r10d
+  0x00007f8b987605ad:   	jae	0x3c0
+  0x00007f8b987605b3:   	cmpl	%r13d, %ebx
+  0x00007f8b987605b6:   	jge	0x37d               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
-  0x00007efc7095543c:   	leaq	(%r12,%rbp,8), %r11
-  0x00007efc70955440:   	leal	0x1(%rbx), %r8d
-  0x00007efc70955444:   	movslq	%r8d, %r10
-  0x00007efc70955447:   	xorl	%ecx, %ecx
-  0x00007efc70955449:   	testl	%r8d, %r8d
-  0x00007efc7095544c:   	cmovlq	%rcx, %r10
-  0x00007efc70955450:   	movl	%r10d, %r8d
-  0x00007efc70955453:   	cmpl	%r13d, %r8d
-  0x00007efc70955456:   	cmovgl	%r13d, %r8d         ;*saload {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987605bc:   	leaq	(%r12,%rbp,8), %r11
+  0x00007f8b987605c0:   	leal	0x1(%rbx), %r8d
+  0x00007f8b987605c4:   	movslq	%r8d, %r10
+  0x00007f8b987605c7:   	xorl	%ecx, %ecx
+  0x00007f8b987605c9:   	testl	%r8d, %r8d
+  0x00007f8b987605cc:   	cmovlq	%rcx, %r10
+  0x00007f8b987605d0:   	movl	%r10d, %r8d
+  0x00007f8b987605d3:   	cmpl	%r13d, %r8d
+  0x00007f8b987605d6:   	cmovgl	%r13d, %r8d         ;*saload {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@25
-  0x00007efc7095545a:   	cmpl	%r9d, %ebx
-  0x00007efc7095545d:   	jae	0x369
-  0x00007efc70955463:   	movswl	0x10(%r11,%rbx,2), %r10d
-  0x00007efc70955469:   	movswl	0xe(%r11,%r13,2), %edi
-  0x00007efc7095546f:   	subl	%edi, %r10d
-  0x00007efc70955472:   	movw	%r10w, 0x10(%r11,%rbx,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987605da:   	cmpl	%r9d, %ebx
+  0x00007f8b987605dd:   	jae	0x369
+  0x00007f8b987605e3:   	movswl	0x10(%r11,%rbx,2), %r10d
+  0x00007f8b987605e9:   	movswl	0xe(%r11,%r13,2), %edi
+  0x00007f8b987605ef:   	subl	%edi, %r10d
+  0x00007f8b987605f2:   	movw	%r10w, 0x10(%r11,%rbx,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@36
-  0x00007efc70955478:   	incl	%ebx                ;*iinc {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987605f8:   	incl	%ebx                ;*iinc {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@37
-  0x00007efc7095547a:   	cmpl	%r8d, %ebx
-  0x00007efc7095547d:   	jl	-0x25               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987605fa:   	cmpl	%r8d, %ebx
+  0x00007f8b987605fd:   	jl	-0x25               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
-  0x00007efc7095547f:   	movslq	%r9d, %r10
-  0x00007efc70955482:   	movslq	%r13d, %r8
-  0x00007efc70955485:   	cmpq	%r10, %r8
-  0x00007efc70955488:   	cmovlq	%r8, %r10
-  0x00007efc7095548c:   	addq	$-0x1f, %r10
-  0x00007efc70955490:   	movq	$-0x80000000, %r8
-  0x00007efc70955497:   	cmpq	$-0x80000000, %r10
-  0x00007efc7095549e:   	cmovlq	%r8, %r10
-  0x00007efc709554a2:   	movl	%r10d, %edi
-  0x00007efc709554a5:   	cmpl	%edi, %ebx
-  0x00007efc709554a7:   	jge	0x2e3               ;*goto {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987605ff:   	movslq	%r9d, %r10
+  0x00007f8b98760602:   	movslq	%r13d, %r8
+  0x00007f8b98760605:   	cmpq	%r10, %r8
+  0x00007f8b98760608:   	cmovlq	%r8, %r10
+  0x00007f8b9876060c:   	addq	$-0x1f, %r10
+  0x00007f8b98760610:   	movq	$-0x80000000, %r8
+  0x00007f8b98760617:   	cmpq	$-0x80000000, %r10
+  0x00007f8b9876061e:   	cmovlq	%r8, %r10
+  0x00007f8b98760622:   	movl	%r10d, %edi
+  0x00007f8b98760625:   	cmpl	%edi, %ebx
+  0x00007f8b98760627:   	jge	0x2e3               ;*goto {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
-  0x00007efc709554ad:   	xorl	%ecx, %ecx
-  0x00007efc709554af:   	movl	$0x7d00, %esi
-  0x00007efc709554b4:   	movl	%edi, %edx
-  0x00007efc709554b6:   	subl	%ebx, %edx
-  0x00007efc709554b8:   	cmpl	%ebx, %edi
-  0x00007efc709554ba:   	cmovll	%ecx, %edx
-  0x00007efc709554bd:   	cmpl	$0x7d00, %edx
-  0x00007efc709554c3:   	cmoval	%esi, %edx
-  0x00007efc709554c6:   	addl	%ebx, %edx
-  0x00007efc709554c8:   	nopl	(%rax,%rax)         ;*saload {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9876062d:   	xorl	%ecx, %ecx
+  0x00007f8b9876062f:   	movl	$0x7d00, %esi
+  0x00007f8b98760634:   	movl	%edi, %edx
+  0x00007f8b98760636:   	subl	%ebx, %edx
+  0x00007f8b98760638:   	cmpl	%ebx, %edi
+  0x00007f8b9876063a:   	cmovll	%ecx, %edx
+  0x00007f8b9876063d:   	cmpl	$0x7d00, %edx
+  0x00007f8b98760643:   	cmoval	%esi, %edx
+  0x00007f8b98760646:   	addl	%ebx, %edx
+  0x00007f8b98760648:   	nopl	(%rax,%rax)         ;*saload {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@25
-  0x00007efc709554d0:   	movswl	0xe(%r11,%r13,2), %r10d
-  0x00007efc709554d6:   	movswl	0x10(%r11,%rbx,2), %r8d
-  0x00007efc709554dc:   	subl	%r10d, %r8d
-  0x00007efc709554df:   	movw	%r8w, 0x10(%r11,%rbx,2)
-  0x00007efc709554e5:   	movswl	0xe(%r11,%r13,2), %r10d
-  0x00007efc709554eb:   	movslq	%ebx, %rax
-  0x00007efc709554ee:   	movswl	0x12(%r11,%rax,2), %r8d
-  0x00007efc709554f4:   	subl	%r10d, %r8d
-  0x00007efc709554f7:   	movw	%r8w, 0x12(%r11,%rax,2);   {no_reloc}
-  0x00007efc709554fd:   	movswl	0x14(%r11,%rax,2), %r10d
-  0x00007efc70955503:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955509:   	subl	%r8d, %r10d
-  0x00007efc7095550c:   	movw	%r10w, 0x14(%r11,%rax,2)
-  0x00007efc70955512:   	movswl	0x16(%r11,%rax,2), %r10d
-  0x00007efc70955518:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095551e:   	subl	%r8d, %r10d
-  0x00007efc70955521:   	movw	%r10w, 0x16(%r11,%rax,2)
-  0x00007efc70955527:   	movswl	0x18(%r11,%rax,2), %r10d
-  0x00007efc7095552d:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955533:   	subl	%r8d, %r10d
-  0x00007efc70955536:   	movw	%r10w, 0x18(%r11,%rax,2)
-  0x00007efc7095553c:   	movswl	0x1a(%r11,%rax,2), %r10d
-  0x00007efc70955542:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955548:   	subl	%r8d, %r10d
-  0x00007efc7095554b:   	movw	%r10w, 0x1a(%r11,%rax,2)
-  0x00007efc70955551:   	movswl	0x1c(%r11,%rax,2), %r10d
-  0x00007efc70955557:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095555d:   	subl	%r8d, %r10d
-  0x00007efc70955560:   	movw	%r10w, 0x1c(%r11,%rax,2)
-  0x00007efc70955566:   	movswl	0x1e(%r11,%rax,2), %r10d
-  0x00007efc7095556c:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955572:   	subl	%r8d, %r10d
-  0x00007efc70955575:   	movw	%r10w, 0x1e(%r11,%rax,2)
-  0x00007efc7095557b:   	movswl	0x20(%r11,%rax,2), %r10d
-  0x00007efc70955581:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955587:   	subl	%r8d, %r10d
-  0x00007efc7095558a:   	movw	%r10w, 0x20(%r11,%rax,2)
-  0x00007efc70955590:   	movswl	0x22(%r11,%rax,2), %r10d
-  0x00007efc70955596:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095559c:   	subl	%r8d, %r10d
-  0x00007efc7095559f:   	movw	%r10w, 0x22(%r11,%rax,2)
-  0x00007efc709555a5:   	movswl	0x24(%r11,%rax,2), %r10d
-  0x00007efc709555ab:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709555b1:   	subl	%r8d, %r10d
-  0x00007efc709555b4:   	movw	%r10w, 0x24(%r11,%rax,2)
-  0x00007efc709555ba:   	movswl	0x26(%r11,%rax,2), %r10d
-  0x00007efc709555c0:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709555c6:   	subl	%r8d, %r10d
-  0x00007efc709555c9:   	movw	%r10w, 0x26(%r11,%rax,2)
-  0x00007efc709555cf:   	movswl	0x28(%r11,%rax,2), %r10d
-  0x00007efc709555d5:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709555db:   	subl	%r8d, %r10d
-  0x00007efc709555de:   	movw	%r10w, 0x28(%r11,%rax,2)
-  0x00007efc709555e4:   	movswl	0x2a(%r11,%rax,2), %r10d
-  0x00007efc709555ea:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709555f0:   	subl	%r8d, %r10d
-  0x00007efc709555f3:   	movw	%r10w, 0x2a(%r11,%rax,2);   {no_reloc}
-  0x00007efc709555f9:   	movswl	0x2c(%r11,%rax,2), %r10d
-  0x00007efc709555ff:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955605:   	subl	%r8d, %r10d
-  0x00007efc70955608:   	movw	%r10w, 0x2c(%r11,%rax,2)
-  0x00007efc7095560e:   	movswl	0x2e(%r11,%rax,2), %r10d
-  0x00007efc70955614:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095561a:   	subl	%r8d, %r10d
-  0x00007efc7095561d:   	movw	%r10w, 0x2e(%r11,%rax,2)
-  0x00007efc70955623:   	movswl	0x30(%r11,%rax,2), %r10d
-  0x00007efc70955629:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095562f:   	subl	%r8d, %r10d
-  0x00007efc70955632:   	movw	%r10w, 0x30(%r11,%rax,2)
-  0x00007efc70955638:   	movswl	0x32(%r11,%rax,2), %r10d
-  0x00007efc7095563e:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955644:   	subl	%r8d, %r10d
-  0x00007efc70955647:   	movw	%r10w, 0x32(%r11,%rax,2)
-  0x00007efc7095564d:   	movswl	0x34(%r11,%rax,2), %r10d
-  0x00007efc70955653:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955659:   	subl	%r8d, %r10d
-  0x00007efc7095565c:   	movw	%r10w, 0x34(%r11,%rax,2)
-  0x00007efc70955662:   	movswl	0x36(%r11,%rax,2), %r10d
-  0x00007efc70955668:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095566e:   	subl	%r8d, %r10d
-  0x00007efc70955671:   	movw	%r10w, 0x36(%r11,%rax,2)
-  0x00007efc70955677:   	movswl	0x38(%r11,%rax,2), %r10d
-  0x00007efc7095567d:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955683:   	subl	%r8d, %r10d
-  0x00007efc70955686:   	movw	%r10w, 0x38(%r11,%rax,2)
-  0x00007efc7095568c:   	movswl	0x3a(%r11,%rax,2), %r10d
-  0x00007efc70955692:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955698:   	subl	%r8d, %r10d
-  0x00007efc7095569b:   	movw	%r10w, 0x3a(%r11,%rax,2)
-  0x00007efc709556a1:   	movswl	0x3c(%r11,%rax,2), %r10d
-  0x00007efc709556a7:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709556ad:   	subl	%r8d, %r10d
-  0x00007efc709556b0:   	movw	%r10w, 0x3c(%r11,%rax,2)
-  0x00007efc709556b6:   	movswl	0x3e(%r11,%rax,2), %r10d
-  0x00007efc709556bc:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709556c2:   	subl	%r8d, %r10d
-  0x00007efc709556c5:   	movw	%r10w, 0x3e(%r11,%rax,2)
-  0x00007efc709556cb:   	movswl	0x40(%r11,%rax,2), %r10d
-  0x00007efc709556d1:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709556d7:   	subl	%r8d, %r10d
-  0x00007efc709556da:   	movw	%r10w, 0x40(%r11,%rax,2)
-  0x00007efc709556e0:   	movswl	0x42(%r11,%rax,2), %r10d
-  0x00007efc709556e6:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc709556ec:   	subl	%r8d, %r10d
-  0x00007efc709556ef:   	movw	%r10w, 0x42(%r11,%rax,2)
-  0x00007efc709556f5:   	movswl	0x44(%r11,%rax,2), %r10d;   {no_reloc}
-  0x00007efc709556fb:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955701:   	subl	%r8d, %r10d
-  0x00007efc70955704:   	movw	%r10w, 0x44(%r11,%rax,2)
-  0x00007efc7095570a:   	movswl	0x46(%r11,%rax,2), %r10d
-  0x00007efc70955710:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955716:   	subl	%r8d, %r10d
-  0x00007efc70955719:   	movw	%r10w, 0x46(%r11,%rax,2)
-  0x00007efc7095571f:   	movswl	0x48(%r11,%rax,2), %r10d
-  0x00007efc70955725:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095572b:   	subl	%r8d, %r10d
-  0x00007efc7095572e:   	movw	%r10w, 0x48(%r11,%rax,2)
-  0x00007efc70955734:   	movswl	0x4a(%r11,%rax,2), %r10d
-  0x00007efc7095573a:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955740:   	subl	%r8d, %r10d
-  0x00007efc70955743:   	movw	%r10w, 0x4a(%r11,%rax,2)
-  0x00007efc70955749:   	movswl	0x4c(%r11,%rax,2), %r10d
-  0x00007efc7095574f:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc70955755:   	subl	%r8d, %r10d
-  0x00007efc70955758:   	movw	%r10w, 0x4c(%r11,%rax,2)
-  0x00007efc7095575e:   	movswl	0x4e(%r11,%rax,2), %r10d
-  0x00007efc70955764:   	movswl	0xe(%r11,%r13,2), %r8d
-  0x00007efc7095576a:   	subl	%r8d, %r10d
-  0x00007efc7095576d:   	movw	%r10w, 0x4e(%r11,%rax,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760650:   	movswl	0xe(%r11,%r13,2), %r10d
+  0x00007f8b98760656:   	movswl	0x10(%r11,%rbx,2), %r8d
+  0x00007f8b9876065c:   	subl	%r10d, %r8d
+  0x00007f8b9876065f:   	movw	%r8w, 0x10(%r11,%rbx,2)
+  0x00007f8b98760665:   	movswl	0xe(%r11,%r13,2), %r10d
+  0x00007f8b9876066b:   	movslq	%ebx, %rax
+  0x00007f8b9876066e:   	movswl	0x12(%r11,%rax,2), %r8d
+  0x00007f8b98760674:   	subl	%r10d, %r8d
+  0x00007f8b98760677:   	movw	%r8w, 0x12(%r11,%rax,2);   {no_reloc}
+  0x00007f8b9876067d:   	movswl	0x14(%r11,%rax,2), %r10d
+  0x00007f8b98760683:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760689:   	subl	%r8d, %r10d
+  0x00007f8b9876068c:   	movw	%r10w, 0x14(%r11,%rax,2)
+  0x00007f8b98760692:   	movswl	0x16(%r11,%rax,2), %r10d
+  0x00007f8b98760698:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b9876069e:   	subl	%r8d, %r10d
+  0x00007f8b987606a1:   	movw	%r10w, 0x16(%r11,%rax,2)
+  0x00007f8b987606a7:   	movswl	0x18(%r11,%rax,2), %r10d
+  0x00007f8b987606ad:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987606b3:   	subl	%r8d, %r10d
+  0x00007f8b987606b6:   	movw	%r10w, 0x18(%r11,%rax,2)
+  0x00007f8b987606bc:   	movswl	0x1a(%r11,%rax,2), %r10d
+  0x00007f8b987606c2:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987606c8:   	subl	%r8d, %r10d
+  0x00007f8b987606cb:   	movw	%r10w, 0x1a(%r11,%rax,2)
+  0x00007f8b987606d1:   	movswl	0x1c(%r11,%rax,2), %r10d
+  0x00007f8b987606d7:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987606dd:   	subl	%r8d, %r10d
+  0x00007f8b987606e0:   	movw	%r10w, 0x1c(%r11,%rax,2)
+  0x00007f8b987606e6:   	movswl	0x1e(%r11,%rax,2), %r10d
+  0x00007f8b987606ec:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987606f2:   	subl	%r8d, %r10d
+  0x00007f8b987606f5:   	movw	%r10w, 0x1e(%r11,%rax,2)
+  0x00007f8b987606fb:   	movswl	0x20(%r11,%rax,2), %r10d
+  0x00007f8b98760701:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760707:   	subl	%r8d, %r10d
+  0x00007f8b9876070a:   	movw	%r10w, 0x20(%r11,%rax,2)
+  0x00007f8b98760710:   	movswl	0x22(%r11,%rax,2), %r10d
+  0x00007f8b98760716:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b9876071c:   	subl	%r8d, %r10d
+  0x00007f8b9876071f:   	movw	%r10w, 0x22(%r11,%rax,2)
+  0x00007f8b98760725:   	movswl	0x24(%r11,%rax,2), %r10d
+  0x00007f8b9876072b:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760731:   	subl	%r8d, %r10d
+  0x00007f8b98760734:   	movw	%r10w, 0x24(%r11,%rax,2)
+  0x00007f8b9876073a:   	movswl	0x26(%r11,%rax,2), %r10d
+  0x00007f8b98760740:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760746:   	subl	%r8d, %r10d
+  0x00007f8b98760749:   	movw	%r10w, 0x26(%r11,%rax,2)
+  0x00007f8b9876074f:   	movswl	0x28(%r11,%rax,2), %r10d
+  0x00007f8b98760755:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b9876075b:   	subl	%r8d, %r10d
+  0x00007f8b9876075e:   	movw	%r10w, 0x28(%r11,%rax,2)
+  0x00007f8b98760764:   	movswl	0x2a(%r11,%rax,2), %r10d
+  0x00007f8b9876076a:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760770:   	subl	%r8d, %r10d
+  0x00007f8b98760773:   	movw	%r10w, 0x2a(%r11,%rax,2);   {no_reloc}
+  0x00007f8b98760779:   	movswl	0x2c(%r11,%rax,2), %r10d
+  0x00007f8b9876077f:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760785:   	subl	%r8d, %r10d
+  0x00007f8b98760788:   	movw	%r10w, 0x2c(%r11,%rax,2)
+  0x00007f8b9876078e:   	movswl	0x2e(%r11,%rax,2), %r10d
+  0x00007f8b98760794:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b9876079a:   	subl	%r8d, %r10d
+  0x00007f8b9876079d:   	movw	%r10w, 0x2e(%r11,%rax,2)
+  0x00007f8b987607a3:   	movswl	0x30(%r11,%rax,2), %r10d
+  0x00007f8b987607a9:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987607af:   	subl	%r8d, %r10d
+  0x00007f8b987607b2:   	movw	%r10w, 0x30(%r11,%rax,2)
+  0x00007f8b987607b8:   	movswl	0x32(%r11,%rax,2), %r10d
+  0x00007f8b987607be:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987607c4:   	subl	%r8d, %r10d
+  0x00007f8b987607c7:   	movw	%r10w, 0x32(%r11,%rax,2)
+  0x00007f8b987607cd:   	movswl	0x34(%r11,%rax,2), %r10d
+  0x00007f8b987607d3:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987607d9:   	subl	%r8d, %r10d
+  0x00007f8b987607dc:   	movw	%r10w, 0x34(%r11,%rax,2)
+  0x00007f8b987607e2:   	movswl	0x36(%r11,%rax,2), %r10d
+  0x00007f8b987607e8:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987607ee:   	subl	%r8d, %r10d
+  0x00007f8b987607f1:   	movw	%r10w, 0x36(%r11,%rax,2)
+  0x00007f8b987607f7:   	movswl	0x38(%r11,%rax,2), %r10d
+  0x00007f8b987607fd:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760803:   	subl	%r8d, %r10d
+  0x00007f8b98760806:   	movw	%r10w, 0x38(%r11,%rax,2)
+  0x00007f8b9876080c:   	movswl	0x3a(%r11,%rax,2), %r10d
+  0x00007f8b98760812:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760818:   	subl	%r8d, %r10d
+  0x00007f8b9876081b:   	movw	%r10w, 0x3a(%r11,%rax,2)
+  0x00007f8b98760821:   	movswl	0x3c(%r11,%rax,2), %r10d
+  0x00007f8b98760827:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b9876082d:   	subl	%r8d, %r10d
+  0x00007f8b98760830:   	movw	%r10w, 0x3c(%r11,%rax,2)
+  0x00007f8b98760836:   	movswl	0x3e(%r11,%rax,2), %r10d
+  0x00007f8b9876083c:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760842:   	subl	%r8d, %r10d
+  0x00007f8b98760845:   	movw	%r10w, 0x3e(%r11,%rax,2)
+  0x00007f8b9876084b:   	movswl	0x40(%r11,%rax,2), %r10d
+  0x00007f8b98760851:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760857:   	subl	%r8d, %r10d
+  0x00007f8b9876085a:   	movw	%r10w, 0x40(%r11,%rax,2)
+  0x00007f8b98760860:   	movswl	0x42(%r11,%rax,2), %r10d
+  0x00007f8b98760866:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b9876086c:   	subl	%r8d, %r10d
+  0x00007f8b9876086f:   	movw	%r10w, 0x42(%r11,%rax,2)
+  0x00007f8b98760875:   	movswl	0x44(%r11,%rax,2), %r10d;   {no_reloc}
+  0x00007f8b9876087b:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760881:   	subl	%r8d, %r10d
+  0x00007f8b98760884:   	movw	%r10w, 0x44(%r11,%rax,2)
+  0x00007f8b9876088a:   	movswl	0x46(%r11,%rax,2), %r10d
+  0x00007f8b98760890:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b98760896:   	subl	%r8d, %r10d
+  0x00007f8b98760899:   	movw	%r10w, 0x46(%r11,%rax,2)
+  0x00007f8b9876089f:   	movswl	0x48(%r11,%rax,2), %r10d
+  0x00007f8b987608a5:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987608ab:   	subl	%r8d, %r10d
+  0x00007f8b987608ae:   	movw	%r10w, 0x48(%r11,%rax,2)
+  0x00007f8b987608b4:   	movswl	0x4a(%r11,%rax,2), %r10d
+  0x00007f8b987608ba:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987608c0:   	subl	%r8d, %r10d
+  0x00007f8b987608c3:   	movw	%r10w, 0x4a(%r11,%rax,2)
+  0x00007f8b987608c9:   	movswl	0x4c(%r11,%rax,2), %r10d
+  0x00007f8b987608cf:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987608d5:   	subl	%r8d, %r10d
+  0x00007f8b987608d8:   	movw	%r10w, 0x4c(%r11,%rax,2)
+  0x00007f8b987608de:   	movswl	0x4e(%r11,%rax,2), %r10d
+  0x00007f8b987608e4:   	movswl	0xe(%r11,%r13,2), %r8d
+  0x00007f8b987608ea:   	subl	%r8d, %r10d
+  0x00007f8b987608ed:   	movw	%r10w, 0x4e(%r11,%rax,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@36
-  0x00007efc70955773:   	addl	$0x20, %ebx         ;*iinc {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987608f3:   	addl	$0x20, %ebx         ;*iinc {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@37
-  0x00007efc70955776:   	cmpl	%edx, %ebx
-  0x00007efc70955778:   	jl	-0x2ae              ;*goto {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987608f6:   	cmpl	%edx, %ebx
+  0x00007f8b987608f8:   	jl	-0x2ae              ;*goto {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
-  0x00007efc7095577e:   	movq	0x458(%r15), %r10   ; ImmutableOopMap {r11=Oop rbp=NarrowOop r14=Oop }
+  0x00007f8b987608fe:   	movq	0x458(%r15), %r10   ; ImmutableOopMap {r11=Oop rbp=NarrowOop r14=Oop }
                                                             ;*goto {reexecute=1 rethrow=0 return_oop=0}
                                                             ; - (reexecute) org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
-  0x00007efc70955785:   	testl	%eax, (%r10)        ;*goto {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760905:   	testl	%eax, (%r10)        ;*goto {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
                                                             ;   {poll}
-  0x00007efc70955788:   	cmpl	%edi, %ebx
-  0x00007efc7095578a:   	jl	-0x2dc
-  0x00007efc70955790:   	cmpl	%r13d, %ebx
-  0x00007efc70955793:   	jge	0x24
-  0x00007efc70955795:   	nop                         ;*saload {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760908:   	cmpl	%edi, %ebx
+  0x00007f8b9876090a:   	jl	-0x2dc
+  0x00007f8b98760910:   	cmpl	%r13d, %ebx
+  0x00007f8b98760913:   	jge	0x24
+  0x00007f8b98760915:   	nop                         ;*saload {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@25
-  0x00007efc70955798:   	cmpl	%r9d, %ebx
-  0x00007efc7095579b:   	jae	0x2f
-  0x00007efc7095579d:   	movswl	0x10(%r11,%rbx,2), %r10d
-  0x00007efc709557a3:   	movswl	0xe(%r11,%r13,2), %ecx
-  0x00007efc709557a9:   	subl	%ecx, %r10d
-  0x00007efc709557ac:   	movw	%r10w, 0x10(%r11,%rbx,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760918:   	cmpl	%r9d, %ebx
+  0x00007f8b9876091b:   	jae	0x2f
+  0x00007f8b9876091d:   	movswl	0x10(%r11,%rbx,2), %r10d
+  0x00007f8b98760923:   	movswl	0xe(%r11,%r13,2), %ecx
+  0x00007f8b98760929:   	subl	%ecx, %r10d
+  0x00007f8b9876092c:   	movw	%r10w, 0x10(%r11,%rbx,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@36
-  0x00007efc709557b2:   	incl	%ebx                ;*iinc {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760932:   	incl	%ebx                ;*iinc {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@37
-  0x00007efc709557b4:   	cmpl	%r13d, %ebx
-  0x00007efc709557b7:   	jl	-0x21               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760934:   	cmpl	%r13d, %ebx
+  0x00007f8b98760937:   	jl	-0x21               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
-  0x00007efc709557b9:   	addq	$0x30, %rsp
-  0x00007efc709557bd:   	popq	%rbp
-  0x00007efc709557be:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
-  0x00007efc709557c5:   	ja	0x65
-  0x00007efc709557cb:   	retq
-  0x00007efc709557cc:   	movl	$0xffffffe4, %esi
-  0x00007efc709557d1:   	movq	%r14, (%rsp)
-  0x00007efc709557d5:   	movl	%r13d, 0x8(%rsp)
-  0x00007efc709557da:   	movl	%ebx, 0x10(%rsp)
-  0x00007efc709557de:   	movl	%ebx, 0x14(%rsp)
-  0x00007efc709557e2:   	nop
-  0x00007efc709557e3:   	callq	-0xfe268            ; ImmutableOopMap {rbp=NarrowOop [0]=Oop }
+  0x00007f8b98760939:   	addq	$0x30, %rsp
+  0x00007f8b9876093d:   	popq	%rbp
+  0x00007f8b9876093e:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f8b98760945:   	ja	0x65
+  0x00007f8b9876094b:   	retq
+  0x00007f8b9876094c:   	movl	$0xffffffe4, %esi
+  0x00007f8b98760951:   	movq	%r14, (%rsp)
+  0x00007f8b98760955:   	movl	%r13d, 0x8(%rsp)
+  0x00007f8b9876095a:   	movl	%ebx, 0x10(%rsp)
+  0x00007f8b9876095e:   	movl	%ebx, 0x14(%rsp)
+  0x00007f8b98760962:   	nop
+  0x00007f8b98760963:   	callq	-0x1093e8           ; ImmutableOopMap {rbp=NarrowOop [0]=Oop }
                                                             ;*saload {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@25
                                                             ;   {runtime_call UncommonTrapBlob}
-  0x00007efc709557e8:   	nopl	0x10005d8(%rax,%rax);*saload {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760968:   	nopl	0x10005d8(%rax,%rax);*saload {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@25
                                                             ;   {other}
-  0x00007efc709557f0:   	xorl	%r14d, %r14d
-  0x00007efc709557f3:   	movl	$0xffffffbe, %esi
-  0x00007efc709557f8:   	movq	%r14, %rbp
-  0x00007efc709557fb:   	movl	%r13d, (%rsp)
-  0x00007efc709557ff:   	movl	%ebx, 0x4(%rsp)
-  0x00007efc70955803:   	callq	-0xfe288            ; ImmutableOopMap {rbp=Oop }
+  0x00007f8b98760970:   	xorl	%r14d, %r14d
+  0x00007f8b98760973:   	movl	$0xffffffbe, %esi
+  0x00007f8b98760978:   	movq	%r14, %rbp
+  0x00007f8b9876097b:   	movl	%r13d, (%rsp)
+  0x00007f8b9876097f:   	movl	%ebx, 0x4(%rsp)
+  0x00007f8b98760983:   	callq	-0x109408           ; ImmutableOopMap {rbp=Oop }
                                                             ;*iload_2 {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@10
                                                             ;   {runtime_call UncommonTrapBlob}
-  0x00007efc70955808:   	nopl	0x20005f8(%rax,%rax);   {other}
-  0x00007efc70955810:   	movl	$0xffffff8d, %esi
-  0x00007efc70955815:   	movq	%r14, %rbp
-  0x00007efc70955818:   	movl	%r13d, (%rsp)
-  0x00007efc7095581c:   	movl	%ebx, 0x4(%rsp)
-  0x00007efc70955820:   	nop
-  0x00007efc70955823:   	callq	-0xfe2a8            ; ImmutableOopMap {rbp=Oop }
+  0x00007f8b98760988:   	nopl	0x20005f8(%rax,%rax);   {other}
+  0x00007f8b98760990:   	movl	$0xffffff8d, %esi
+  0x00007f8b98760995:   	movq	%r14, %rbp
+  0x00007f8b98760998:   	movl	%r13d, (%rsp)
+  0x00007f8b9876099c:   	movl	%ebx, 0x4(%rsp)
+  0x00007f8b987609a0:   	nop
+  0x00007f8b987609a3:   	callq	-0x109428           ; ImmutableOopMap {rbp=Oop }
                                                             ;*iload_2 {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@10
                                                             ;   {runtime_call UncommonTrapBlob}
-  0x00007efc70955828:   	nopl	0x3000618(%rax,%rax);*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b987609a8:   	nopl	0x3000618(%rax,%rax);*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
                                                             ;   {other}
-  0x00007efc70955830:   	movabsq	$0x7efc709557be, %r10;   {internal_word}
-  0x00007efc7095583a:   	movq	%r10, 0x468(%r15)
-  0x00007efc70955841:   	jmp	-0xff446            ;   {runtime_call SafepointBlob}
-  0x00007efc70955846:   	callq	-0x11f62b           ;   {runtime_call StubRoutines (final stubs)}
-  0x00007efc7095584b:   	jmp	-0x486
+  0x00007f8b987609b0:   	movabsq	$0x7f8b9876093e, %r10;   {internal_word}
+  0x00007f8b987609ba:   	movq	%r10, 0x468(%r15)
+  0x00007f8b987609c1:   	jmp	-0x10a5c6           ;   {runtime_call SafepointBlob}
+  0x00007f8b987609c6:   	callq	-0x12a7ab           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f8b987609cb:   	jmp	-0x486
 [Exception Handler]
-Compiled method (c2) 1668  307             org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)
- total in heap  [0x00007efc7095ff10,0x00007efc70960710] = 2048
- relocation     [0x00007efc70960068,0x00007efc70960090] = 40
- main code      [0x00007efc709600a0,0x00007efc709604b0] = 1040
- stub code      [0x00007efc709604b0,0x00007efc709604c8] = 24
- oops           [0x00007efc709604c8,0x00007efc709604d0] = 8
- metadata       [0x00007efc709604d0,0x00007efc709604e8] = 24
- scopes data    [0x00007efc709604e8,0x00007efc70960560] = 120
- scopes pcs     [0x00007efc70960560,0x00007efc709606f0] = 400
- dependencies   [0x00007efc709606f0,0x00007efc709606f8] = 8
- nul chk table  [0x00007efc709606f8,0x00007efc70960710] = 24
+Compiled method (c2) 1627  315             org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)
+ total in heap  [0x00007f8b9875fb10,0x00007f8b98760310] = 2048
+ relocation     [0x00007f8b9875fc68,0x00007f8b9875fc90] = 40
+ main code      [0x00007f8b9875fca0,0x00007f8b987600b0] = 1040
+ stub code      [0x00007f8b987600b0,0x00007f8b987600c8] = 24
+ oops           [0x00007f8b987600c8,0x00007f8b987600d0] = 8
+ metadata       [0x00007f8b987600d0,0x00007f8b987600e8] = 24
+ scopes data    [0x00007f8b987600e8,0x00007f8b98760160] = 120
+ scopes pcs     [0x00007f8b98760160,0x00007f8b987602f0] = 400
+ dependencies   [0x00007f8b987602f0,0x00007f8b987602f8] = 8
+ nul chk table  [0x00007f8b987602f8,0x00007f8b98760310] = 24
 
 [Disassembly]
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@-1
-  0x00007efc709600da:   	movq	%rsi, %r10
-  0x00007efc709600dd:   	movl	0x10(%rsi), %r11d   ;*getfield params {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9875fcda:   	movq	%rsi, %r10
+  0x00007f8b9875fcdd:   	movl	0x10(%rsi), %r11d   ;*getfield params {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@1
-  0x00007efc709600e1:   	movl	0xc(%r12,%r11,8), %ecx; implicit exception: dispatches to 0x00007efc7096047c
+  0x00007f8b9875fce1:   	movl	0xc(%r12,%r11,8), %ecx; implicit exception: dispatches to 0x00007f8b9876007c
                                                             ;*getfield n {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::n@1
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@4
-  0x00007efc709600e6:   	testl	%ecx, %ecx
-  0x00007efc709600e8:   	jle	0x361               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9875fce6:   	testl	%ecx, %ecx
+  0x00007f8b9875fce8:   	jle	0x361               ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
-  0x00007efc709600ee:   	movl	0xc(%rsi), %edi     ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9875fcee:   	movl	0xc(%rsi), %edi     ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@16
-  0x00007efc709600f1:   	movl	0xc(%r12,%rdi,8), %r11d; implicit exception: dispatches to 0x00007efc70960462
+  0x00007f8b9875fcf1:   	movl	0xc(%r12,%rdi,8), %r11d; implicit exception: dispatches to 0x00007f8b98760062
                                                             ;*saload {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@25
-  0x00007efc709600f6:   	testl	%r11d, %r11d
-  0x00007efc709600f9:   	jbe	0x363
-  0x00007efc709600ff:   	movslq	%r11d, %r8
-  0x00007efc70960102:   	movslq	%ecx, %r9
-  0x00007efc70960105:   	leaq	-0x1(%r9), %rbx
-  0x00007efc70960109:   	cmpq	%r8, %rbx
-  0x00007efc7096010c:   	jae	0x350
-  0x00007efc70960112:   	leal	-0x1(%rcx), %ebx
-  0x00007efc70960115:   	cmpl	%r11d, %ebx
-  0x00007efc70960118:   	jae	0x344
-  0x00007efc7096011e:   	movswl	0x10(%r12,%rdi,8), %r11d
-  0x00007efc70960124:   	leaq	(%r12,%rdi,8), %rdx
-  0x00007efc70960128:   	movswl	0xe(%rdx,%rcx,2), %ebx
-  0x00007efc7096012d:   	subl	%ebx, %r11d
-  0x00007efc70960130:   	movw	%r11w, 0x10(%r12,%rdi,8);*sastore {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9875fcf6:   	testl	%r11d, %r11d
+  0x00007f8b9875fcf9:   	jbe	0x363
+  0x00007f8b9875fcff:   	movslq	%r11d, %r8
+  0x00007f8b9875fd02:   	movslq	%ecx, %r9
+  0x00007f8b9875fd05:   	leaq	-0x1(%r9), %rbx
+  0x00007f8b9875fd09:   	cmpq	%r8, %rbx
+  0x00007f8b9875fd0c:   	jae	0x350
+  0x00007f8b9875fd12:   	leal	-0x1(%rcx), %ebx
+  0x00007f8b9875fd15:   	cmpl	%r11d, %ebx
+  0x00007f8b9875fd18:   	jae	0x344
+  0x00007f8b9875fd1e:   	movswl	0x10(%r12,%rdi,8), %r11d
+  0x00007f8b9875fd24:   	leaq	(%r12,%rdi,8), %rdx
+  0x00007f8b9875fd28:   	movswl	0xe(%rdx,%rcx,2), %ebx
+  0x00007f8b9875fd2d:   	subl	%ebx, %r11d
+  0x00007f8b9875fd30:   	movw	%r11w, 0x10(%r12,%rdi,8);*sastore {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@36
-  0x00007efc70960136:   	addq	$-0x1f, %r9
-  0x00007efc7096013a:   	movq	$-0x80000000, %r11
-  0x00007efc70960141:   	cmpq	$-0x80000000, %r9
-  0x00007efc70960148:   	cmovlq	%r11, %r9
-  0x00007efc7096014c:   	movl	%r9d, %r9d
-  0x00007efc7096014f:   	movl	$0x1, %edi
-  0x00007efc70960154:   	cmpl	$0x1, %r9d
-  0x00007efc70960158:   	jle	0x2d1
-  0x00007efc7096015e:   	xorl	%ebx, %ebx          ;*goto {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9875fd36:   	addq	$-0x1f, %r9
+  0x00007f8b9875fd3a:   	movq	$-0x80000000, %r11
+  0x00007f8b9875fd41:   	cmpq	$-0x80000000, %r9
+  0x00007f8b9875fd48:   	cmovlq	%r11, %r9
+  0x00007f8b9875fd4c:   	movl	%r9d, %r9d
+  0x00007f8b9875fd4f:   	movl	$0x1, %edi
+  0x00007f8b9875fd54:   	cmpl	$0x1, %r9d
+  0x00007f8b9875fd58:   	jle	0x2d1
+  0x00007f8b9875fd5e:   	xorl	%ebx, %ebx          ;*goto {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
-  0x00007efc70960160:   	movl	$0x7d00, %eax
-  0x00007efc70960165:   	movl	%r9d, %ebp
-  0x00007efc70960168:   	subl	%edi, %ebp
-  0x00007efc7096016a:   	cmpl	%edi, %r9d
-  0x00007efc7096016d:   	cmovll	%ebx, %ebp
-  0x00007efc70960170:   	cmpl	$0x7d00, %ebp
-  0x00007efc70960176:   	cmoval	%eax, %ebp
-  0x00007efc70960179:   	addl	%edi, %ebp
-  0x00007efc7096017b:   	nopl	(%rax,%rax)         ;*aload_0 {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9875fd60:   	movl	$0x7d00, %eax
+  0x00007f8b9875fd65:   	movl	%r9d, %ebp
+  0x00007f8b9875fd68:   	subl	%edi, %ebp
+  0x00007f8b9875fd6a:   	cmpl	%edi, %r9d
+  0x00007f8b9875fd6d:   	cmovll	%ebx, %ebp
+  0x00007f8b9875fd70:   	cmpl	$0x7d00, %ebp
+  0x00007f8b9875fd76:   	cmoval	%eax, %ebp
+  0x00007f8b9875fd79:   	addl	%edi, %ebp
+  0x00007f8b9875fd7b:   	nopl	(%rax,%rax)         ;*aload_0 {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@15
-  0x00007efc70960180:   	movswl	0x10(%rdx,%rdi,2), %r8d
-  0x00007efc70960186:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc7096018c:   	subl	%r11d, %r8d
-  0x00007efc7096018f:   	movw	%r8w, 0x10(%rdx,%rdi,2)
-  0x00007efc70960195:   	movswl	0x12(%rdx,%rdi,2), %r11d
-  0x00007efc7096019b:   	movswl	0xe(%rdx,%rcx,2), %r8d
-  0x00007efc709601a1:   	subl	%r8d, %r11d
-  0x00007efc709601a4:   	movw	%r11w, 0x12(%rdx,%rdi,2)
-  0x00007efc709601aa:   	movswl	0x14(%rdx,%rdi,2), %r11d
-  0x00007efc709601b0:   	movswl	0xe(%rdx,%rcx,2), %esi;   {no_reloc}
-  0x00007efc709601b5:   	subl	%esi, %r11d
-  0x00007efc709601b8:   	movw	%r11w, 0x14(%rdx,%rdi,2)
-  0x00007efc709601be:   	movswl	0x16(%rdx,%rdi,2), %r8d
-  0x00007efc709601c4:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc709601ca:   	subl	%r11d, %r8d
-  0x00007efc709601cd:   	movw	%r8w, 0x16(%rdx,%rdi,2)
-  0x00007efc709601d3:   	movswl	0x18(%rdx,%rdi,2), %r11d
-  0x00007efc709601d9:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc709601de:   	subl	%esi, %r11d
-  0x00007efc709601e1:   	movw	%r11w, 0x18(%rdx,%rdi,2)
-  0x00007efc709601e7:   	movswl	0x1a(%rdx,%rdi,2), %r8d
-  0x00007efc709601ed:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc709601f3:   	subl	%r11d, %r8d
-  0x00007efc709601f6:   	movw	%r8w, 0x1a(%rdx,%rdi,2)
-  0x00007efc709601fc:   	movswl	0x1c(%rdx,%rdi,2), %r11d
-  0x00007efc70960202:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc70960207:   	subl	%esi, %r11d
-  0x00007efc7096020a:   	movw	%r11w, 0x1c(%rdx,%rdi,2)
-  0x00007efc70960210:   	movswl	0x1e(%rdx,%rdi,2), %r8d
-  0x00007efc70960216:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc7096021c:   	subl	%r11d, %r8d
-  0x00007efc7096021f:   	movw	%r8w, 0x1e(%rdx,%rdi,2)
-  0x00007efc70960225:   	movswl	0x20(%rdx,%rdi,2), %r11d
-  0x00007efc7096022b:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc70960230:   	subl	%esi, %r11d
-  0x00007efc70960233:   	movw	%r11w, 0x20(%rdx,%rdi,2)
-  0x00007efc70960239:   	movswl	0x22(%rdx,%rdi,2), %r8d
-  0x00007efc7096023f:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc70960245:   	subl	%r11d, %r8d
-  0x00007efc70960248:   	movw	%r8w, 0x22(%rdx,%rdi,2)
-  0x00007efc7096024e:   	movswl	0x24(%rdx,%rdi,2), %r11d
-  0x00007efc70960254:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc70960259:   	subl	%esi, %r11d
-  0x00007efc7096025c:   	movw	%r11w, 0x24(%rdx,%rdi,2)
-  0x00007efc70960262:   	movswl	0x26(%rdx,%rdi,2), %r8d
-  0x00007efc70960268:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc7096026e:   	subl	%r11d, %r8d
-  0x00007efc70960271:   	movw	%r8w, 0x26(%rdx,%rdi,2)
-  0x00007efc70960277:   	movswl	0x28(%rdx,%rdi,2), %r11d
-  0x00007efc7096027d:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc70960282:   	subl	%esi, %r11d
-  0x00007efc70960285:   	movw	%r11w, 0x28(%rdx,%rdi,2)
-  0x00007efc7096028b:   	movswl	0x2a(%rdx,%rdi,2), %r8d
-  0x00007efc70960291:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc70960297:   	subl	%r11d, %r8d
-  0x00007efc7096029a:   	movw	%r8w, 0x2a(%rdx,%rdi,2)
-  0x00007efc709602a0:   	movswl	0x2c(%rdx,%rdi,2), %r11d
-  0x00007efc709602a6:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc709602ab:   	subl	%esi, %r11d
-  0x00007efc709602ae:   	movw	%r11w, 0x2c(%rdx,%rdi,2);   {no_reloc}
-  0x00007efc709602b4:   	movswl	0x2e(%rdx,%rdi,2), %r8d
-  0x00007efc709602ba:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc709602c0:   	subl	%r11d, %r8d
-  0x00007efc709602c3:   	movw	%r8w, 0x2e(%rdx,%rdi,2)
-  0x00007efc709602c9:   	movswl	0x30(%rdx,%rdi,2), %r11d
-  0x00007efc709602cf:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc709602d4:   	subl	%esi, %r11d
-  0x00007efc709602d7:   	movw	%r11w, 0x30(%rdx,%rdi,2)
-  0x00007efc709602dd:   	movswl	0x32(%rdx,%rdi,2), %r8d
-  0x00007efc709602e3:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc709602e9:   	subl	%r11d, %r8d
-  0x00007efc709602ec:   	movw	%r8w, 0x32(%rdx,%rdi,2)
-  0x00007efc709602f2:   	movswl	0x34(%rdx,%rdi,2), %r11d
-  0x00007efc709602f8:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc709602fd:   	subl	%esi, %r11d
-  0x00007efc70960300:   	movw	%r11w, 0x34(%rdx,%rdi,2)
-  0x00007efc70960306:   	movswl	0x36(%rdx,%rdi,2), %r8d
-  0x00007efc7096030c:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc70960312:   	subl	%r11d, %r8d
-  0x00007efc70960315:   	movw	%r8w, 0x36(%rdx,%rdi,2)
-  0x00007efc7096031b:   	movswl	0x38(%rdx,%rdi,2), %r11d
-  0x00007efc70960321:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc70960326:   	subl	%esi, %r11d
-  0x00007efc70960329:   	movw	%r11w, 0x38(%rdx,%rdi,2)
-  0x00007efc7096032f:   	movswl	0x3a(%rdx,%rdi,2), %r8d
-  0x00007efc70960335:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc7096033b:   	subl	%r11d, %r8d
-  0x00007efc7096033e:   	movw	%r8w, 0x3a(%rdx,%rdi,2)
-  0x00007efc70960344:   	movswl	0x3c(%rdx,%rdi,2), %r11d
-  0x00007efc7096034a:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc7096034f:   	subl	%esi, %r11d
-  0x00007efc70960352:   	movw	%r11w, 0x3c(%rdx,%rdi,2)
-  0x00007efc70960358:   	movswl	0x3e(%rdx,%rdi,2), %r8d
-  0x00007efc7096035e:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc70960364:   	subl	%r11d, %r8d
-  0x00007efc70960367:   	movw	%r8w, 0x3e(%rdx,%rdi,2)
-  0x00007efc7096036d:   	movswl	0x40(%rdx,%rdi,2), %r11d
-  0x00007efc70960373:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc70960378:   	subl	%esi, %r11d
-  0x00007efc7096037b:   	movw	%r11w, 0x40(%rdx,%rdi,2)
-  0x00007efc70960381:   	movswl	0x42(%rdx,%rdi,2), %r8d
-  0x00007efc70960387:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc7096038d:   	subl	%r11d, %r8d
-  0x00007efc70960390:   	movw	%r8w, 0x42(%rdx,%rdi,2)
-  0x00007efc70960396:   	movswl	0x44(%rdx,%rdi,2), %r11d
-  0x00007efc7096039c:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc709603a1:   	subl	%esi, %r11d
-  0x00007efc709603a4:   	movw	%r11w, 0x44(%rdx,%rdi,2)
-  0x00007efc709603aa:   	movswl	0x46(%rdx,%rdi,2), %r8d
-  0x00007efc709603b0:   	movswl	0xe(%rdx,%rcx,2), %r11d;   {no_reloc}
-  0x00007efc709603b6:   	subl	%r11d, %r8d
-  0x00007efc709603b9:   	movw	%r8w, 0x46(%rdx,%rdi,2)
-  0x00007efc709603bf:   	movswl	0x48(%rdx,%rdi,2), %r11d
-  0x00007efc709603c5:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc709603ca:   	subl	%esi, %r11d
-  0x00007efc709603cd:   	movw	%r11w, 0x48(%rdx,%rdi,2)
-  0x00007efc709603d3:   	movswl	0x4a(%rdx,%rdi,2), %r8d
-  0x00007efc709603d9:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc709603df:   	subl	%r11d, %r8d
-  0x00007efc709603e2:   	movw	%r8w, 0x4a(%rdx,%rdi,2)
-  0x00007efc709603e8:   	movswl	0x4c(%rdx,%rdi,2), %r11d
-  0x00007efc709603ee:   	movswl	0xe(%rdx,%rcx,2), %esi
-  0x00007efc709603f3:   	subl	%esi, %r11d
-  0x00007efc709603f6:   	movw	%r11w, 0x4c(%rdx,%rdi,2)
-  0x00007efc709603fc:   	movswl	0x4e(%rdx,%rdi,2), %r8d
-  0x00007efc70960402:   	movswl	0xe(%rdx,%rcx,2), %r11d
-  0x00007efc70960408:   	subl	%r11d, %r8d
-  0x00007efc7096040b:   	movw	%r8w, 0x4e(%rdx,%rdi,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9875fd80:   	movswl	0x10(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fd86:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fd8c:   	subl	%r11d, %r8d
+  0x00007f8b9875fd8f:   	movw	%r8w, 0x10(%rdx,%rdi,2)
+  0x00007f8b9875fd95:   	movswl	0x12(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fd9b:   	movswl	0xe(%rdx,%rcx,2), %r8d
+  0x00007f8b9875fda1:   	subl	%r8d, %r11d
+  0x00007f8b9875fda4:   	movw	%r11w, 0x12(%rdx,%rdi,2)
+  0x00007f8b9875fdaa:   	movswl	0x14(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fdb0:   	movswl	0xe(%rdx,%rcx,2), %esi;   {no_reloc}
+  0x00007f8b9875fdb5:   	subl	%esi, %r11d
+  0x00007f8b9875fdb8:   	movw	%r11w, 0x14(%rdx,%rdi,2)
+  0x00007f8b9875fdbe:   	movswl	0x16(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fdc4:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fdca:   	subl	%r11d, %r8d
+  0x00007f8b9875fdcd:   	movw	%r8w, 0x16(%rdx,%rdi,2)
+  0x00007f8b9875fdd3:   	movswl	0x18(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fdd9:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fdde:   	subl	%esi, %r11d
+  0x00007f8b9875fde1:   	movw	%r11w, 0x18(%rdx,%rdi,2)
+  0x00007f8b9875fde7:   	movswl	0x1a(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fded:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fdf3:   	subl	%r11d, %r8d
+  0x00007f8b9875fdf6:   	movw	%r8w, 0x1a(%rdx,%rdi,2)
+  0x00007f8b9875fdfc:   	movswl	0x1c(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fe02:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fe07:   	subl	%esi, %r11d
+  0x00007f8b9875fe0a:   	movw	%r11w, 0x1c(%rdx,%rdi,2)
+  0x00007f8b9875fe10:   	movswl	0x1e(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fe16:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fe1c:   	subl	%r11d, %r8d
+  0x00007f8b9875fe1f:   	movw	%r8w, 0x1e(%rdx,%rdi,2)
+  0x00007f8b9875fe25:   	movswl	0x20(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fe2b:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fe30:   	subl	%esi, %r11d
+  0x00007f8b9875fe33:   	movw	%r11w, 0x20(%rdx,%rdi,2)
+  0x00007f8b9875fe39:   	movswl	0x22(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fe3f:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fe45:   	subl	%r11d, %r8d
+  0x00007f8b9875fe48:   	movw	%r8w, 0x22(%rdx,%rdi,2)
+  0x00007f8b9875fe4e:   	movswl	0x24(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fe54:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fe59:   	subl	%esi, %r11d
+  0x00007f8b9875fe5c:   	movw	%r11w, 0x24(%rdx,%rdi,2)
+  0x00007f8b9875fe62:   	movswl	0x26(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fe68:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fe6e:   	subl	%r11d, %r8d
+  0x00007f8b9875fe71:   	movw	%r8w, 0x26(%rdx,%rdi,2)
+  0x00007f8b9875fe77:   	movswl	0x28(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fe7d:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fe82:   	subl	%esi, %r11d
+  0x00007f8b9875fe85:   	movw	%r11w, 0x28(%rdx,%rdi,2)
+  0x00007f8b9875fe8b:   	movswl	0x2a(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fe91:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fe97:   	subl	%r11d, %r8d
+  0x00007f8b9875fe9a:   	movw	%r8w, 0x2a(%rdx,%rdi,2)
+  0x00007f8b9875fea0:   	movswl	0x2c(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fea6:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875feab:   	subl	%esi, %r11d
+  0x00007f8b9875feae:   	movw	%r11w, 0x2c(%rdx,%rdi,2);   {no_reloc}
+  0x00007f8b9875feb4:   	movswl	0x2e(%rdx,%rdi,2), %r8d
+  0x00007f8b9875feba:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fec0:   	subl	%r11d, %r8d
+  0x00007f8b9875fec3:   	movw	%r8w, 0x2e(%rdx,%rdi,2)
+  0x00007f8b9875fec9:   	movswl	0x30(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fecf:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fed4:   	subl	%esi, %r11d
+  0x00007f8b9875fed7:   	movw	%r11w, 0x30(%rdx,%rdi,2)
+  0x00007f8b9875fedd:   	movswl	0x32(%rdx,%rdi,2), %r8d
+  0x00007f8b9875fee3:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875fee9:   	subl	%r11d, %r8d
+  0x00007f8b9875feec:   	movw	%r8w, 0x32(%rdx,%rdi,2)
+  0x00007f8b9875fef2:   	movswl	0x34(%rdx,%rdi,2), %r11d
+  0x00007f8b9875fef8:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fefd:   	subl	%esi, %r11d
+  0x00007f8b9875ff00:   	movw	%r11w, 0x34(%rdx,%rdi,2)
+  0x00007f8b9875ff06:   	movswl	0x36(%rdx,%rdi,2), %r8d
+  0x00007f8b9875ff0c:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875ff12:   	subl	%r11d, %r8d
+  0x00007f8b9875ff15:   	movw	%r8w, 0x36(%rdx,%rdi,2)
+  0x00007f8b9875ff1b:   	movswl	0x38(%rdx,%rdi,2), %r11d
+  0x00007f8b9875ff21:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875ff26:   	subl	%esi, %r11d
+  0x00007f8b9875ff29:   	movw	%r11w, 0x38(%rdx,%rdi,2)
+  0x00007f8b9875ff2f:   	movswl	0x3a(%rdx,%rdi,2), %r8d
+  0x00007f8b9875ff35:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875ff3b:   	subl	%r11d, %r8d
+  0x00007f8b9875ff3e:   	movw	%r8w, 0x3a(%rdx,%rdi,2)
+  0x00007f8b9875ff44:   	movswl	0x3c(%rdx,%rdi,2), %r11d
+  0x00007f8b9875ff4a:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875ff4f:   	subl	%esi, %r11d
+  0x00007f8b9875ff52:   	movw	%r11w, 0x3c(%rdx,%rdi,2)
+  0x00007f8b9875ff58:   	movswl	0x3e(%rdx,%rdi,2), %r8d
+  0x00007f8b9875ff5e:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875ff64:   	subl	%r11d, %r8d
+  0x00007f8b9875ff67:   	movw	%r8w, 0x3e(%rdx,%rdi,2)
+  0x00007f8b9875ff6d:   	movswl	0x40(%rdx,%rdi,2), %r11d
+  0x00007f8b9875ff73:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875ff78:   	subl	%esi, %r11d
+  0x00007f8b9875ff7b:   	movw	%r11w, 0x40(%rdx,%rdi,2)
+  0x00007f8b9875ff81:   	movswl	0x42(%rdx,%rdi,2), %r8d
+  0x00007f8b9875ff87:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875ff8d:   	subl	%r11d, %r8d
+  0x00007f8b9875ff90:   	movw	%r8w, 0x42(%rdx,%rdi,2)
+  0x00007f8b9875ff96:   	movswl	0x44(%rdx,%rdi,2), %r11d
+  0x00007f8b9875ff9c:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875ffa1:   	subl	%esi, %r11d
+  0x00007f8b9875ffa4:   	movw	%r11w, 0x44(%rdx,%rdi,2)
+  0x00007f8b9875ffaa:   	movswl	0x46(%rdx,%rdi,2), %r8d
+  0x00007f8b9875ffb0:   	movswl	0xe(%rdx,%rcx,2), %r11d;   {no_reloc}
+  0x00007f8b9875ffb6:   	subl	%r11d, %r8d
+  0x00007f8b9875ffb9:   	movw	%r8w, 0x46(%rdx,%rdi,2)
+  0x00007f8b9875ffbf:   	movswl	0x48(%rdx,%rdi,2), %r11d
+  0x00007f8b9875ffc5:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875ffca:   	subl	%esi, %r11d
+  0x00007f8b9875ffcd:   	movw	%r11w, 0x48(%rdx,%rdi,2)
+  0x00007f8b9875ffd3:   	movswl	0x4a(%rdx,%rdi,2), %r8d
+  0x00007f8b9875ffd9:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b9875ffdf:   	subl	%r11d, %r8d
+  0x00007f8b9875ffe2:   	movw	%r8w, 0x4a(%rdx,%rdi,2)
+  0x00007f8b9875ffe8:   	movswl	0x4c(%rdx,%rdi,2), %r11d
+  0x00007f8b9875ffee:   	movswl	0xe(%rdx,%rcx,2), %esi
+  0x00007f8b9875fff3:   	subl	%esi, %r11d
+  0x00007f8b9875fff6:   	movw	%r11w, 0x4c(%rdx,%rdi,2)
+  0x00007f8b9875fffc:   	movswl	0x4e(%rdx,%rdi,2), %r8d
+  0x00007f8b98760002:   	movswl	0xe(%rdx,%rcx,2), %r11d
+  0x00007f8b98760008:   	subl	%r11d, %r8d
+  0x00007f8b9876000b:   	movw	%r8w, 0x4e(%rdx,%rdi,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@36
-  0x00007efc70960411:   	addl	$0x20, %edi         ;*iinc {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760011:   	addl	$0x20, %edi         ;*iinc {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@37
-  0x00007efc70960414:   	cmpl	%ebp, %edi
-  0x00007efc70960416:   	jl	-0x29c              ;*goto {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760014:   	cmpl	%ebp, %edi
+  0x00007f8b98760016:   	jl	-0x29c              ;*goto {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
-  0x00007efc7096041c:   	movq	0x458(%r15), %r11   ; ImmutableOopMap {r10=Oop rdx=Oop }
+  0x00007f8b9876001c:   	movq	0x458(%r15), %r11   ; ImmutableOopMap {r10=Oop rdx=Oop }
                                                             ;*goto {reexecute=1 rethrow=0 return_oop=0}
                                                             ; - (reexecute) org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
-  0x00007efc70960423:   	testl	%eax, (%r11)        ;*goto {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760023:   	testl	%eax, (%r11)        ;*goto {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@40
                                                             ;   {poll}
-  0x00007efc70960426:   	cmpl	%r9d, %edi
-  0x00007efc70960429:   	jl	-0x2ca
-  0x00007efc7096042f:   	cmpl	%ecx, %edi
-  0x00007efc70960431:   	jge	0x1c
-  0x00007efc70960433:   	nop                         ;*aload_0 {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760026:   	cmpl	%r9d, %edi
+  0x00007f8b98760029:   	jl	-0x2ca
+  0x00007f8b9876002f:   	cmpl	%ecx, %edi
+  0x00007f8b98760031:   	jge	0x1c
+  0x00007f8b98760033:   	nop                         ;*aload_0 {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@15
-  0x00007efc70960434:   	movswl	0x10(%rdx,%rdi,2), %r11d
-  0x00007efc7096043a:   	movswl	0xe(%rdx,%rcx,2), %r10d
-  0x00007efc70960440:   	subl	%r10d, %r11d
-  0x00007efc70960443:   	movw	%r11w, 0x10(%rdx,%rdi,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760034:   	movswl	0x10(%rdx,%rdi,2), %r11d
+  0x00007f8b9876003a:   	movswl	0xe(%rdx,%rcx,2), %r10d
+  0x00007f8b98760040:   	subl	%r10d, %r11d
+  0x00007f8b98760043:   	movw	%r11w, 0x10(%rdx,%rdi,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@36
-  0x00007efc70960449:   	incl	%edi                ;*iinc {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760049:   	incl	%edi                ;*iinc {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@37
-  0x00007efc7096044b:   	cmpl	%ecx, %edi
-  0x00007efc7096044d:   	jl	-0x1b               ;*synchronization entry
+  0x00007f8b9876004b:   	cmpl	%ecx, %edi
+  0x00007f8b9876004d:   	jl	-0x1b               ;*synchronization entry
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@-1
-  0x00007efc7096044f:   	addq	$0x20, %rsp
-  0x00007efc70960453:   	popq	%rbp
-  0x00007efc70960454:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
-  0x00007efc7096045b:   	ja	0x2f
-  0x00007efc70960461:   	retq                        ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b9876004f:   	addq	$0x20, %rsp
+  0x00007f8b98760053:   	popq	%rbp
+  0x00007f8b98760054:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f8b9876005b:   	ja	0x2f
+  0x00007f8b98760061:   	retq                        ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
-  0x00007efc70960462:   	movl	$0xffffff76, %esi
-  0x00007efc70960467:   	movq	%r10, %rbp
-  0x00007efc7096046a:   	movl	%ecx, 0x4(%rsp)
-  0x00007efc7096046e:   	nop
-  0x00007efc7096046f:   	callq	-0x108ef4           ; ImmutableOopMap {rbp=Oop }
+  0x00007f8b98760062:   	movl	$0xffffff76, %esi
+  0x00007f8b98760067:   	movq	%r10, %rbp
+  0x00007f8b9876006a:   	movl	%ecx, 0x4(%rsp)
+  0x00007f8b9876006e:   	nop
+  0x00007f8b9876006f:   	callq	-0x108af4           ; ImmutableOopMap {rbp=Oop }
                                                             ;*if_icmpge {reexecute=1 rethrow=0 return_oop=0}
                                                             ; - (reexecute) org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
                                                             ;   {runtime_call UncommonTrapBlob}
-  0x00007efc70960474:   	nopl	0x1000564(%rax,%rax);*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760074:   	nopl	0x1000564(%rax,%rax);*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@12
                                                             ;   {other}
-  0x00007efc7096047c:   	movl	$0xfffffff6, %esi
-  0x00007efc70960481:   	nop
-  0x00007efc70960483:   	callq	-0x108f08           ; ImmutableOopMap {}
+  0x00007f8b9876007c:   	movl	$0xfffffff6, %esi
+  0x00007f8b98760081:   	nop
+  0x00007f8b98760083:   	callq	-0x108b08           ; ImmutableOopMap {}
                                                             ;*invokevirtual n {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@4
                                                             ;   {runtime_call UncommonTrapBlob}
-  0x00007efc70960488:   	nopl	0x2000578(%rax,%rax);*aload_0 {reexecute=0 rethrow=0 return_oop=0}
+  0x00007f8b98760088:   	nopl	0x2000578(%rax,%rax);*aload_0 {reexecute=0 rethrow=0 return_oop=0}
                                                             ; - org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN@15
                                                             ;   {other}
-  0x00007efc70960490:   	movabsq	$0x7efc70960454, %r10;   {internal_word}
-  0x00007efc7096049a:   	movq	%r10, 0x468(%r15)
-  0x00007efc709604a1:   	jmp	-0x10a0a6           ;   {runtime_call SafepointBlob}
-  0x00007efc709604a6:   	callq	-0x12a28b           ;   {runtime_call StubRoutines (final stubs)}
-  0x00007efc709604ab:   	jmp	-0x3d6
+  0x00007f8b98760090:   	movabsq	$0x7f8b98760054, %r10;   {internal_word}
+  0x00007f8b9876009a:   	movq	%r10, 0x468(%r15)
+  0x00007f8b987600a1:   	jmp	-0x109ca6           ;   {runtime_call SafepointBlob}
+  0x00007f8b987600a6:   	callq	-0x129e8b           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f8b987600ab:   	jmp	-0x3d6
 [Exception Handler]
                                                             ;   {optimized virtual_call org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN}
-  0x00007efc70961b48:   	nopl	0x1b8(%rax,%rax)    ;   {other}
-  0x00007efc70961b50:   	addq	$0x10, %rsp
-  0x00007efc70961b54:   	popq	%rbp
-  0x00007efc70961b55:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
-  0x00007efc70961b5c:   	ja	0x23
-  0x00007efc70961b62:   	retq
-  0x00007efc70961b63:   	movl	$0xffffff5e, %esi
-  0x00007efc70961b68:   	nop
-  0x00007efc70961b6b:   	callq	-0x10a5f0           ; ImmutableOopMap {}
+  0x00007f8b98765c48:   	nopl	0x1b8(%rax,%rax)    ;   {other}
+  0x00007f8b98765c50:   	addq	$0x10, %rsp
+  0x00007f8b98765c54:   	popq	%rbp
+  0x00007f8b98765c55:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f8b98765c5c:   	ja	0x23
+  0x00007f8b98765c62:   	retq
+  0x00007f8b98765c63:   	movl	$0xffffff5e, %esi
+  0x00007f8b98765c68:   	nop
+  0x00007f8b98765c6b:   	callq	-0x10e6f0           ; ImmutableOopMap {}
                                                             ;*invokestatic linkToVirtual {reexecute=0 rethrow=0 return_oop=0}
-                                                            ; - java.lang.invoke.LambdaForm$DMH/0x00007efc10001400::invokeVirtual@10
-                                                            ; - java.lang.invoke.LambdaForm$MH/0x00007efc1001c800::invoke@20
+                                                            ; - java.lang.invoke.LambdaForm$DMH/0x00007f8b30001400::invokeVirtual@10
+                                                            ; - java.lang.invoke.LambdaForm$MH/0x00007f8b3001c800::invoke@20
                                                             ;   {runtime_call UncommonTrapBlob}
-  0x00007efc70961b70:   	nopl	0x10001e0(%rax,%rax);*invokestatic linkToVirtual {reexecute=0 rethrow=0 return_oop=0}
-                                                            ; - java.lang.invoke.LambdaForm$DMH/0x00007efc10001400::invokeVirtual@10
-                                                            ; - java.lang.invoke.LambdaForm$MH/0x00007efc1001c800::invoke@20
+  0x00007f8b98765c70:   	nopl	0x10001e0(%rax,%rax);*invokestatic linkToVirtual {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - java.lang.invoke.LambdaForm$DMH/0x00007f8b30001400::invokeVirtual@10
+                                                            ; - java.lang.invoke.LambdaForm$MH/0x00007f8b3001c800::invoke@20
                                                             ;   {other}
-  0x00007efc70961b78:   	movq	%rax, %rsi
-  0x00007efc70961b7b:   	addq	$0x10, %rsp
-  0x00007efc70961b7f:   	popq	%rbp
-  0x00007efc70961b80:   	jmp	-0xbe305            ;   {runtime_call _rethrow_Java}
-  0x00007efc70961b85:   	movabsq	$0x7efc70961b55, %r10;   {internal_word}
-  0x00007efc70961b8f:   	movq	%r10, 0x468(%r15)
-  0x00007efc70961b96:   	jmp	-0x10b79b           ;   {runtime_call SafepointBlob}
-  0x00007efc70961b9b:   	callq	-0x12b980           ;   {runtime_call StubRoutines (final stubs)}
-  0x00007efc70961ba0:   	jmp	-0x6b
-  0x00007efc70961ba5:   	hlt
-  0x00007efc70961ba6:   	hlt
-  0x00007efc70961ba7:   	hlt
+  0x00007f8b98765c78:   	movq	%rax, %rsi
+  0x00007f8b98765c7b:   	addq	$0x10, %rsp
+  0x00007f8b98765c7f:   	popq	%rbp
+  0x00007f8b98765c80:   	jmp	-0xc2405            ;   {runtime_call _rethrow_Java}
+  0x00007f8b98765c85:   	movabsq	$0x7f8b98765c55, %r10;   {internal_word}
+  0x00007f8b98765c8f:   	movq	%r10, 0x468(%r15)
+  0x00007f8b98765c96:   	jmp	-0x10f89b           ;   {runtime_call SafepointBlob}
+  0x00007f8b98765c9b:   	callq	-0x12fa80           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f8b98765ca0:   	jmp	-0x6b
+  0x00007f8b98765ca5:   	hlt
+  0x00007f8b98765ca6:   	hlt
+  0x00007f8b98765ca7:   	hlt
 [Stub Code]

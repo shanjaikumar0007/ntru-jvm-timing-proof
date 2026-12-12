@@ -1,10 +1,10 @@
 OpenJDK 64-Bit Server VM warning: PrintAssembly is enabled; turning on DebugNonSafepoints to gain additional output
 
-Compiled method (n/a) 134    1     n 0       jdk.internal.misc.Unsafe::getReferenceVolatile (native)
- total in heap  [0x00007f97b82c7010,0x00007f97b82c7680] = 1648
- relocation     [0x00007f97b82c7168,0x00007f97b82c71a0] = 56
- main code      [0x00007f97b82c71a0,0x00007f97b82c7679] = 1241
- stub code      [0x00007f97b82c7679,0x00007f97b82c7680] = 7
+Compiled method (n/a) 400    1     n 0       jdk.internal.misc.Unsafe::getReferenceVolatile (native)
+ total in heap  [0x00007fa8a42c7010,0x00007fa8a42c7680] = 1648
+ relocation     [0x00007fa8a42c7168,0x00007fa8a42c71a0] = 56
+ main code      [0x00007fa8a42c71a0,0x00007fa8a42c7679] = 1241
+ stub code      [0x00007fa8a42c7679,0x00007fa8a42c7680] = 7
 
 [Disassembly]
 --------------------------------------------------------------------------------
@@ -13,28 +13,28 @@ Compiled method (n/a) 134    1     n 0       jdk.internal.misc.Unsafe::getRefere
 --------------------------------------------------------------------------------
 
 [Entry Point]
-  # {method} {0x00007f9757442160} 'getReferenceVolatile' '(Ljava/lang/Object;J)Ljava/lang/Object;' in 'jdk/internal/misc/Unsafe'
+  # {method} {0x00007fa83f442160} 'getReferenceVolatile' '(Ljava/lang/Object;J)Ljava/lang/Object;' in 'jdk/internal/misc/Unsafe'
   # this:     rsi:rsi   = 'jdk/internal/misc/Unsafe'
   # parm0:    rdx:rdx   = 'java/lang/Object'
   # parm1:    rcx:rcx   = long
   #           [sp+0x50]  (sp of caller)
-  0x00007f97b82c71a0:   	movl	0x8(%rsi), %r10d
-  0x00007f97b82c71a4:   	movabsq	$0x7f9757000000, %r11
-  0x00007f97b82c71ae:   	addq	%r11, %r10
-  0x00007f97b82c71b1:   	cmpq	%r10, %rax
-  0x00007f97b82c71b4:   	je	0x6
-  0x00007f97b82c71ba:   	jmp	-0x540f3f           ;   {runtime_call ic_miss_stub}
-  0x00007f97b82c71bf:   	nop
+  0x00007fa8a42c71a0:   	movl	0x8(%rsi), %r10d
+  0x00007fa8a42c71a4:   	movabsq	$0x7fa83f000000, %r11
+  0x00007fa8a42c71ae:   	addq	%r11, %r10
+  0x00007fa8a42c71b1:   	cmpq	%r10, %rax
+  0x00007fa8a42c71b4:   	je	0x6
+  0x00007fa8a42c71ba:   	jmp	-0x540f3f           ;   {runtime_call ic_miss_stub}
+  0x00007fa8a42c71bf:   	nop
 [Verified Entry Point]
-  0x00007f97b82c71c0:   	movl	%eax, -0x14000(%rsp)
-  0x00007f97b82c71c7:   	pushq	%rbp
-  0x00007f97b82c71c8:   	movq	%rsp, %rbp
-  0x00007f97b82c71cb:   	subq	$0x40, %rsp
-  0x00007f97b82c71cf:   	nop
-  0x00007f97b82c71d0:   	cmpl	$0x0, 0x20(%r15)
-  0x00007f97b82c71d8:   	je	0x5
-  0x00007f97b82c71da:   	callq	-0x558fdf           ;   {runtime_call StubRoutines (final stubs)}
-  0x00007f97b82c71df:   	movq	%rdx, 0x8(%rsp)
-  0x00007f97b82c71e4:   	cmpq	$0x0, %rdx
-  0x00007f97b82c71e8:   	leaq	0x8(%rsp), %rdx
-  0x00007f97b82c71ed:   	cmoveq	0x8(%rsp), %rdx
+  0x00007fa8a42c71c0:   	movl	%eax, -0x14000(%rsp)
+  0x00007fa8a42c71c7:   	pushq	%rbp
+  0x00007fa8a42c71c8:   	movq	%rsp, %rbp
+  0x00007fa8a42c71cb:   	subq	$0x40, %rsp
+  0x00007fa8a42c71cf:   	nop
+  0x00007fa8a42c71d0:   	cmpl	$0x0, 0x20(%r15)
+  0x00007fa8a42c71d8:   	je	0x5
+  0x00007fa8a42c71da:   	callq	-0x558fdf           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007fa8a42c71df:   	movq	%rdx, 0x8(%rsp)
+  0x00007fa8a42c71e4:   	cmpq	$0x0, %rdx
+  0x00007fa8a42c71e8:   	leaq	0x8(%rsp), %rdx
+  0x00007fa8a42c71ed:   	cmoveq	0x8(%rsp), %rdx

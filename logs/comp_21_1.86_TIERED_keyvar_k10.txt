@@ -1,0 +1,1437 @@
+43    1       3       java.lang.Object::<init> (1 bytes)
+44    2     n 0       jdk.internal.misc.Unsafe::getReferenceVolatile (native)   
+45    3       3       java.lang.String::coder (15 bytes)
+45    4       3       java.lang.String::isLatin1 (19 bytes)
+46    5       3       java.lang.String::length (11 bytes)
+46    6       3       java.lang.String::hashCode (60 bytes)
+47    7       3       jdk.internal.util.Preconditions::checkIndex (18 bytes)
+47    8       3       java.lang.String::charAt (25 bytes)
+48    9     n 0       java.lang.System::arraycopy (native)   (static)
+51   10       3       java.util.zip.ZipUtils::SH (21 bytes)
+51   11       3       jdk.internal.util.ArraysSupport::signedHashCode (37 bytes)
+51   12       3       java.lang.StringCoding::countPositives (33 bytes)
+51   13       1       java.util.zip.ZipCoder$UTF8ZipCoder::isUTF8 (2 bytes)
+51   14       3       java.util.zip.ZipUtils::CENCOM (9 bytes)
+51   15       3       java.util.zip.ZipUtils::CENEXT (9 bytes)
+52   16       4       java.util.zip.ZipUtils::SH (21 bytes)
+52   10       3       java.util.zip.ZipUtils::SH (21 bytes)   made not entrant
+53   17       3       jdk.internal.util.ArraysSupport::vectorizedHashCode (158 bytes)
+54   18       3       java.util.zip.ZipUtils::LG (22 bytes)
+54   19   !   3       java.util.zip.ZipFile$Source::checkAndAddEntry (295 bytes)
+54   29       4       jdk.internal.util.ArraysSupport::signedHashCode (37 bytes)
+55   20       3       java.util.zip.ZipUtils::CENSIG (8 bytes)
+55   21       3       java.util.zip.ZipUtils::CENHOW (9 bytes)
+55   22       3       java.util.zip.ZipUtils::CENFLG (9 bytes)
+55   23       3       java.util.zip.ZipUtils::CENNAM (9 bytes)
+55   24       3       java.util.zip.ZipFile$Source::zipCoderForPos (39 bytes)
+55   25       3       java.util.zip.ZipCoder$UTF8ZipCoder::checkedHash (79 bytes)
+56   26       3       java.lang.System$2::countPositives (7 bytes)
+56   27       3       java.util.zip.ZipFile$Source::isMetaName (141 bytes)
+56   28       3       java.util.zip.ZipFile$Source::nextEntryPos (22 bytes)
+58   11       3       jdk.internal.util.ArraysSupport::signedHashCode (37 bytes)   made not entrant
+58   30 %     4       java.lang.StringCoding::countPositives @ 7 (33 bytes)
+59   32       3       java.lang.Math::min (11 bytes)
+60   33       3       java.util.concurrent.ConcurrentHashMap::tabAt (22 bytes)
+60   31       4       jdk.internal.util.ArraysSupport::vectorizedHashCode (158 bytes)
+61   34     n 0       java.lang.Thread::currentCarrierThread (native)   (static)
+62   17       3       jdk.internal.util.ArraysSupport::vectorizedHashCode (158 bytes)   made not entrant
+63   35       1       java.util.zip.Inflater$InflaterZStreamRef::address (5 bytes)
+63   36       3       jdk.internal.util.Preconditions::checkFromIndexSize (25 bytes)
+64   37       3       java.lang.Math::max (11 bytes)
+64   38       4       java.lang.Math::max (11 bytes)
+64   37       3       java.lang.Math::max (11 bytes)   made not entrant
+67   39 %     3       java.util.jar.JarFile::match @ 14 (132 bytes)
+67   40       3       java.util.jar.JarFile::match (132 bytes)
+68   41       3       java.util.jar.Manifest$FastInputStream::readLine (296 bytes)
+69   42       3       java.util.Objects::checkFromIndexSize (8 bytes)
+69   44       3       java.util.jar.Manifest$FastInputStream::peek (38 bytes)
+69   47       4       java.lang.StringCoding::countPositives (33 bytes)
+70   48     n 0       java.io.RandomAccessFile::readBytes0 (native)   
+71   12       3       java.lang.StringCoding::countPositives (33 bytes)   made not entrant
+71   49     n 0       java.util.zip.Inflater::inflateBytesBytes (native)   
+71   43       3       java.util.jar.Manifest$FastInputStream::readLine (9 bytes)
+71   45  s    3       java.io.ByteArrayOutputStream::write (43 bytes)
+71   46       3       java.io.ByteArrayOutputStream::ensureCapacity (32 bytes)
+71   50       3       jdk.internal.misc.VM::isBooted (13 bytes)
+72   51   !   3       java.util.zip.InflaterInputStream::read (129 bytes)
+72   52       3       java.util.zip.InflaterInputStream::ensureOpen (18 bytes)
+73   53   !   3       jdk.internal.misc.Blocker::begin (97 bytes)
+73   54 %     4       java.util.jar.Manifest$FastInputStream::readLine @ 86 (296 bytes)
+75   55       3       java.util.Objects::requireNonNull (14 bytes)
+75   56       3       java.util.HashMap::hash (20 bytes)
+75   58       3       java.util.Arrays::copyOfRange (25 bytes)
+76   59       3       java.util.Arrays::copyOfRangeByte (33 bytes)
+76   72     n 0       java.lang.Object::clone (native)   
+76   69       3       java.util.HashMap::putVal (300 bytes)
+77   74   !   3       java.util.jar.Attributes::read (494 bytes)
+81   75       3       java.lang.StringLatin1::equals (36 bytes)
+81   84       3       java.util.ImmutableCollections$MapN::probe (60 bytes)
+81   81       3       java.util.jar.Attributes$Name::of (28 bytes)
+81   82       3       java.util.jar.Attributes::put (18 bytes)
+82   87       3       java.util.HashMap::resize (356 bytes)
+84   92       3       java.util.HashMap::getNode (150 bytes)
+85   76       3       java.lang.String::equals (56 bytes)
+85   77       3       java.util.HashMap::newNode (13 bytes)
+85   80       3       java.util.HashMap::afterNodeInsertion (1 bytes)
+85   83       3       java.lang.Math::floorMod (20 bytes)
+85   79       3       java.util.ImmutableCollections$MapN::get (35 bytes)
+85   85       3       java.util.LinkedHashMap::newNode (23 bytes)
+85   61       1       java.util.jar.Attributes$Name::hashCode (5 bytes)
+85   62       1       java.util.LinkedHashMap::removeEldestEntry (2 bytes)
+85   78       3       java.util.jar.Attributes::putValue (13 bytes)
+86   88       3       java.util.LinkedHashMap$Entry::<init> (10 bytes)
+86   89       3       java.util.LinkedHashMap::linkNodeAtEnd (76 bytes)
+86   90       3       java.util.LinkedHashMap::afterNodeInsertion (40 bytes)
+86   91       3       java.util.AbstractMap::<init> (5 bytes)
+86   93       3       java.util.HashMap::get (19 bytes)
+86   96       3       java.io.OutputStream::<init> (5 bytes)
+86   63       1       java.util.HashMap::size (5 bytes)
+86   64       1       java.util.jar.Manifest::getEntries (5 bytes)
+86   65       2       java.util.jar.Manifest::toLower (24 bytes)
+88   66   !   2       java.lang.String::<init> (880 bytes)
+91  114       3       java.lang.String::<init> (16 bytes)
+91   67       2       java.lang.String::checkBoundsOffCount (10 bytes)
+91   68       2       java.lang.String::<init> (22 bytes)
+91   60       2       java.util.Arrays::checkLength (38 bytes)
+92  111   !   4       java.util.jar.Attributes::read (494 bytes)
+93   70       2       java.util.HashMap$Node::<init> (26 bytes)
+93   71       2       java.util.HashMap::put (13 bytes)
+93   73       2       java.lang.StringLatin1::hashCode (52 bytes)
+94   94       3       java.lang.Float::isNaN (12 bytes)
+94   95       3       java.lang.Integer::numberOfLeadingZeros (79 bytes)
+94   97       3       java.util.HashMap::tableSizeFor (32 bytes)
+94   86       3       java.lang.Math::ceil (5 bytes)
+94   98       3       java.lang.StrictMath::ceil (10 bytes)
+94   99       3       java.lang.StrictMath::floorOrCeil (128 bytes)
+94  100       3       java.lang.Math::getExponent (17 bytes)
+94  101       3       java.util.HashMap::<init> (8 bytes)
+94  102       3       java.util.HashMap::<init> (98 bytes)
+95  110       3       java.io.ByteArrayOutputStream::<init> (43 bytes)
+97  103       2       java.util.jar.Attributes::<init> (13 bytes)
+97  104       2       java.util.LinkedHashMap::newLinkedHashMap (43 bytes)
+98  105       2       java.util.HashMap::calculateHashMapCapacity (11 bytes)
+98  107       2       java.util.jar.Manifest::parseName (84 bytes)
+98  108       2       java.util.jar.Manifest::getAttributes (14 bytes)
+98  109       2       java.util.jar.Attributes::size (10 bytes)
+98  106       2       java.util.LinkedHashMap::<init> (16 bytes)
+102  122       2       java.util.zip.Inflater::ensureOpen (47 bytes)
+104   66   !   2       java.lang.String::<init> (880 bytes)   made not entrant
+106  123     n 0       java.lang.Object::hashCode (native)   
+106  124     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLLLLL)L (native)   (static)
+107  125     n 0       java.lang.invoke.MethodHandle::linkToStatic(LL)L (native)   (static)
+107  126       2       java.util.concurrent.ConcurrentHashMap::spread (10 bytes)
+107  127     n 0       java.lang.Class::isPrimitive (native)   
+108  128     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLLLL)L (native)   
+108  129     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLLLLLL)L (native)   (static)
+108  130       1       java.lang.Enum::ordinal (5 bytes)
+109  131     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LL)V (native)   (static)
+109  132     n 0       java.lang.invoke.MethodHandle::invokeBasic()L (native)   
+109  133       1       jdk.internal.util.StrongReferenceKey::get (5 bytes)
+110  134     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LL)L (native)   (static)
+110  135     n 0       jdk.internal.misc.Unsafe::compareAndSetLong (native)   
+110  136     n 0       jdk.internal.misc.Unsafe::compareAndSetReference (native)   
+110  137     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLL)L (native)   (static)
+110  138     n 0       java.lang.Class::isArray (native)   
+110  139     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLL)L (native)   (static)
+111  140       1       java.lang.invoke.MethodType::returnType (5 bytes)
+111  141       2       java.lang.ref.ReferenceQueue::headIsNull (13 bytes)
+112  142       2       java.io.ByteArrayOutputStream::<init> (7 bytes)
+113  143       2       java.util.ArrayList::add (25 bytes)
+113  144       2       sun.security.util.ManifestDigester::findSection (181 bytes)
+113  145       2       java.util.Arrays::copyOf (33 bytes)
+114  146       2       java.util.ArrayList::grow (60 bytes)
+114  148 %     3       sun.security.util.ManifestDigester::findSection @ 27 (181 bytes)
+115  147       2       java.util.AbstractCollection::<init> (5 bytes)
+116  151       3       sun.security.util.ManifestDigester::findSection (181 bytes)
+116  144       2       sun.security.util.ManifestDigester::findSection (181 bytes)   made not entrant
+116  159       2       java.util.HashMap::computeIfAbsent (330 bytes)
+117  156  s    2       java.io.ByteArrayOutputStream::toString (18 bytes)
+117  154       2       sun.security.util.ManifestDigester$Entry::addSection (13 bytes)
+118  152       2       java.util.AbstractList::<init> (10 bytes)
+118  153       2       java.util.ArrayList::<init> (12 bytes)
+118  149       2       sun.security.util.ManifestDigester$Entry::<init> (16 bytes)
+118  150       2       sun.security.util.ManifestDigester$Section::<init> (26 bytes)
+119  155       2       sun.security.util.ManifestDigester::isNameAttr (102 bytes)
+119  157       2       java.lang.invoke.Invokers$Holder::linkToTargetMethod (8 bytes)
+119  158       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0000400::invoke (8 bytes)
+119  160       2       sun.security.util.ManifestDigester$$Lambda/0x00007f0cf00442c8::apply (8 bytes)
+119  161       2       sun.security.util.ManifestDigester::lambda$new$0 (8 bytes)
+120  162       3       java.util.Arrays::copyOf (33 bytes)
+120  145       2       java.util.Arrays::copyOf (33 bytes)   made not entrant
+120  164       3       java.util.ArrayList::add (25 bytes)
+121  143       2       java.util.ArrayList::add (25 bytes)   made not entrant
+121  165       3       java.util.ArrayList::grow (60 bytes)
+121  146       2       java.util.ArrayList::grow (60 bytes)   made not entrant
+122  167       3       java.util.HashMap::computeIfAbsent (330 bytes)
+124  159       2       java.util.HashMap::computeIfAbsent (330 bytes)   made not entrant
+124  168       3       sun.security.util.ManifestDigester$Section::<init> (26 bytes)
+124  150       2       sun.security.util.ManifestDigester$Section::<init> (26 bytes)   made not entrant
+124  170       3       sun.security.util.ManifestDigester::isNameAttr (102 bytes)
+124  155       2       sun.security.util.ManifestDigester::isNameAttr (102 bytes)   made not entrant
+124  171       3       java.lang.invoke.Invokers$Holder::linkToTargetMethod (8 bytes)
+124  157       2       java.lang.invoke.Invokers$Holder::linkToTargetMethod (8 bytes)   made not entrant
+124  172       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0000400::invoke (8 bytes)
+124  158       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0000400::invoke (8 bytes)   made not entrant
+124  173       3       sun.security.util.ManifestDigester$$Lambda/0x00007f0cf00442c8::apply (8 bytes)
+126  160       2       sun.security.util.ManifestDigester$$Lambda/0x00007f0cf00442c8::apply (8 bytes)   made not entrant
+126  174  s    3       java.io.ByteArrayOutputStream::toString (18 bytes)
+126  156  s    2       java.io.ByteArrayOutputStream::toString (18 bytes)   made not entrant
+130  175       2       java.lang.StringLatin1::canEncode (17 bytes)
+130  176       2       java.lang.CharacterDataLatin1::toLowerCase (44 bytes)
+131  177       2       jdk.internal.util.ReferencedKeyMap::removeStaleReferences (30 bytes)
+131  178   !   2       java.lang.ref.NativeReferenceQueue::poll (28 bytes)
+131  179     n 0       java.lang.invoke.MethodHandle::linkToStatic(L)L (native)   (static)
+133  180 %     3       java.util.Properties$LineReader::readLine @ 224 (584 bytes)
+135  181     n 0       jdk.internal.misc.Unsafe::putReferenceVolatile (native)   
+138  183       2       java.util.concurrent.ConcurrentHashMap::casTabAt (21 bytes)
+138  184       2       jdk.internal.util.ArraysSupport::newLength (27 bytes)
+138  182       2       java.util.concurrent.ConcurrentHashMap::get (162 bytes)
+140  185       2       java.lang.Enum::<init> (15 bytes)
+140  186       1       java.lang.Enum::name (5 bytes)
+142  187       2       java.util.concurrent.ConcurrentHashMap::addCount (280 bytes)
+143  188   !   2       java.util.concurrent.ConcurrentHashMap::putVal (432 bytes)
+145  189       2       java.lang.CharacterDataLatin1::getProperties (11 bytes)
+145  190       2       java.lang.CharacterDataLatin1::toUpperCaseEx (71 bytes)
+146  191       2       jdk.internal.misc.Unsafe::putReferenceRelease (9 bytes)
+146  192       2       java.util.concurrent.ConcurrentHashMap::setTabAt (20 bytes)
+146  193       1       sun.util.locale.BaseLocale::getLanguage (5 bytes)
+147  194       1       sun.security.util.KnownOIDs::registerNames (2 bytes)
+147  195       2       java.util.concurrent.ConcurrentHashMap::put (8 bytes)
+147  196       2       java.lang.StringLatin1::toUpperCase (186 bytes)
+148  197       3       java.lang.CharacterDataLatin1::toUpperCaseEx (71 bytes)
+149  190       2       java.lang.CharacterDataLatin1::toUpperCaseEx (71 bytes)   made not entrant
+149  198       2       java.lang.String::toUpperCase (29 bytes)
+150  199       2       java.util.Objects::nonNull (10 bytes)
+150  200       2       sun.security.util.KnownOIDs::register (349 bytes)
+152  202     n 0       java.lang.Object::getClass (native)   
+153  209     n 0       jdk.internal.misc.Unsafe::compareAndSetInt (native)   
+153  201       3       java.lang.StringLatin1::canEncode (17 bytes)
+153  175       2       java.lang.StringLatin1::canEncode (17 bytes)   made not entrant
+153  210       3       java.util.concurrent.ConcurrentHashMap::setTabAt (20 bytes)
+153  192       2       java.util.concurrent.ConcurrentHashMap::setTabAt (20 bytes)   made not entrant
+153  203       2       java.lang.AbstractStringBuilder::ensureCapacityInternal (54 bytes)
+154  212       2       java.lang.StringBuilder::append (8 bytes)
+154  213       2       java.lang.String::getBytes (44 bytes)
+154  206       1       java.lang.AbstractStringBuilder::getValue (5 bytes)
+154  207       1       java.lang.AbstractStringBuilder::length (5 bytes)
+154  208       2       java.util.concurrent.ConcurrentHashMap$Node::<init> (20 bytes)
+154  204       1       java.util.HashMap$Node::getKey (5 bytes)
+154  214       2       java.lang.AbstractStringBuilder::putStringAt (19 bytes)
+154  215       2       java.lang.AbstractStringBuilder::inflateIfNeededFor (22 bytes)
+154  205       1       java.util.HashMap$Node::getValue (5 bytes)
+154  218     n 0       java.lang.String::intern (native)   
+155  217       2       java.lang.AbstractStringBuilder::append (45 bytes)
+155  216       2       java.util.ArrayList$Itr::hasNext (20 bytes)
+155  220       2       java.lang.AbstractStringBuilder::newCapacity (59 bytes)
+156  219       2       java.lang.AbstractStringBuilder::isLatin1 (19 bytes)
+156  221       2       java.lang.StringBuilder::length (5 bytes)
+156  222       2       java.lang.AbstractStringBuilder::<init> (39 bytes)
+156  223       1       java.security.Provider$Service::getType (5 bytes)
+156  224       1       java.security.Provider$Service::getAlgorithm (5 bytes)
+156  225       1       java.security.Provider$Service::getAliases (5 bytes)
+156  226       2       java.lang.String::<init> (15 bytes)
+157   45  s    3       java.io.ByteArrayOutputStream::write (43 bytes)   made not entrant
+157   74   !   3       java.util.jar.Attributes::read (494 bytes)   made not entrant
+157  110       3       java.io.ByteArrayOutputStream::<init> (43 bytes)   made not entrant
+157  142       2       java.io.ByteArrayOutputStream::<init> (7 bytes)   made not entrant
+158  227       2       java.lang.CharacterData::of (136 bytes)
+158  111   !   4       java.util.jar.Attributes::read (494 bytes)   COMPILE SKIPPED: concurrent class loading
+158  117       4       java.util.jar.Manifest$FastInputStream::readLine (296 bytes)
+160  234     n 0       java.lang.invoke.MethodHandle::linkToStatic(ILL)I (native)   (static)
+160  230       2       java.lang.StringLatin1::indexOfChar (33 bytes)
+160  228       2       java.lang.String::indexOf (37 bytes)
+160  229       2       java.lang.StringLatin1::indexOf (37 bytes)
+161  231       2       java.lang.Character::digit (6 bytes)
+161  232       2       java.lang.Character::digit (10 bytes)
+161  233       1       sun.security.util.KnownOIDs::value (5 bytes)
+161  235     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LIL)V (native)   (static)
+161  236       1       java.lang.invoke.MemberName::getDeclaringClass (5 bytes)
+161  237     n 0       java.lang.invoke.MethodHandle::invokeBasic(I)L (native)   
+161  238     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LIL)L (native)   (static)
+163  239       2       java.lang.Integer::parseInt (7 bytes)
+163  240       2       sun.security.util.ObjectIdentifier::checkOidSize (86 bytes)
+163  241       2       java.lang.CharacterDataLatin1::digit (32 bytes)
+163  242       2       jdk.internal.util.Preconditions::checkFromToIndex (24 bytes)
+164  243       2       java.lang.String::substring (58 bytes)
+164  244       2       java.lang.invoke.MemberName::isInvocable (8 bytes)
+164  245       1       java.lang.invoke.MethodType::ptypes (5 bytes)
+165   41       3       java.util.jar.Manifest$FastInputStream::readLine (296 bytes)   made not entrant
+165  166 %     4       sun.security.util.ManifestDigester::findSection @ 27 (181 bytes)
+165  246       2       java.lang.System::getSecurityManager (12 bytes)
+165  247       2       java.lang.System::allowSecurityManager (13 bytes)
+166  248       2       java.lang.invoke.MethodType::checkSlotCount (33 bytes)
+166  249     n 0       java.lang.invoke.MethodHandle::linkToVirtual(LL)V (native)   (static)
+166  250       2       jdk.internal.org.objectweb.asm.SymbolTable::get (13 bytes)
+167  251       1       java.lang.invoke.MethodType::form (5 bytes)
+167  148 %     3       sun.security.util.ManifestDigester::findSection @ 27 (181 bytes)   made not entrant
+167  112       4       java.lang.StringLatin1::equals (36 bytes)
+168  252       2       java.security.Provider$ServiceKey::hashCode (19 bytes)
+168  253       2       java.util.ArrayList$Itr::next (66 bytes)
+170   31       4       jdk.internal.util.ArraysSupport::vectorizedHashCode (158 bytes)   made not entrant
+170   75       3       java.lang.StringLatin1::equals (36 bytes)   made not entrant
+170   57       4       java.lang.Object::<init> (1 bytes)
+170    1       3       java.lang.Object::<init> (1 bytes)   made not entrant
+170  121       4       java.util.jar.Manifest$FastInputStream::readLine (9 bytes)
+170  255  s    2       java.util.Properties::put (10 bytes)
+170  256       2       java.lang.StringBuilder::toString (9 bytes)
+170  257       2       java.lang.String::<init> (7 bytes)
+170  258       2       java.lang.String::<init> (98 bytes)
+171  260       2       java.lang.StringLatin1::newString (24 bytes)
+171  259       2       java.lang.StringBuilder::<init> (7 bytes)
+171  261       2       jdk.internal.util.ReferencedKeyMap::get (10 bytes)
+172  262     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLL)V (native)   (static)
+172  263     n 0       java.lang.invoke.MethodHandle::invokeBasic(LL)L (native)   
+172  264     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLL)L (native)   (static)
+172  265     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLL)L (native)   (static)
+172  266       2       java.lang.invoke.MethodType::hashCode (53 bytes)
+172  267     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLLL)L (native)   (static)
+172  268       2       jdk.internal.util.StrongReferenceKey::hashCode (8 bytes)
+173  269     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLL)L (native)   
+173  270       2       jdk.internal.org.objectweb.asm.ByteVector::putUTF8 (144 bytes)
+174  273     n 0       java.lang.invoke.MethodHandle::invokeBasic(L)L (native)   
+174  275       3       jdk.internal.util.ArraysSupport::vectorizedHashCode (158 bytes)
+175  271       2       jdk.internal.org.objectweb.asm.SymbolTable::hash (10 bytes)
+175  272       2       jdk.internal.org.objectweb.asm.Symbol::<init> (38 bytes)
+175  276       2       java.util.Objects::equals (23 bytes)
+176   43       3       java.util.jar.Manifest$FastInputStream::readLine (9 bytes)   made not entrant
+176  274       4       java.lang.String::hashCode (60 bytes)
+176  277       2       java.io.ByteArrayOutputStream::<init> (43 bytes)
+177    6       3       java.lang.String::hashCode (60 bytes)   made not entrant
+177  113       4       java.util.HashMap::afterNodeInsertion (1 bytes)
+177   80       3       java.util.HashMap::afterNodeInsertion (1 bytes)   made not entrant
+177  116   !   4       java.lang.String::<init> (880 bytes)
+177  278     n 0       jdk.internal.misc.Unsafe::getLong (native)   
+178  279       2       java.lang.invoke.MethodTypeForm::canonicalize (74 bytes)
+178  280     n 0       java.lang.invoke.MethodHandle::linkToStatic(IL)I (native)   (static)
+179  281       1       java.lang.invoke.MethodHandle::type (5 bytes)
+179  282       2       java.lang.invoke.MethodType::parameterType (7 bytes)
+179  283       2       jdk.internal.org.objectweb.asm.SymbolTable$Entry::<init> (17 bytes)
+179  284       2       java.lang.ref.Reference::get (5 bytes)
+180  118       4       java.lang.String::<init> (22 bytes)
+180  285       2       java.lang.Integer::parseInt (264 bytes)
+181   68       2       java.lang.String::<init> (22 bytes)   made not entrant
+181  115       4       java.util.jar.Manifest::toLower (24 bytes)
+181   65       2       java.util.jar.Manifest::toLower (24 bytes)   made not entrant
+181  120       4       java.lang.StringLatin1::hashCode (52 bytes)
+181  286       3       java.lang.StringLatin1::lastIndexOf (40 bytes)
+182   73       2       java.lang.StringLatin1::hashCode (52 bytes)   made not entrant
+182  119       4       java.util.HashMap::put (13 bytes)
+183  290       3       java.lang.CharacterData::of (136 bytes)
+183  227       2       java.lang.CharacterData::of (136 bytes)   made not entrant
+183  291       3       java.lang.CharacterDataLatin1::digit (32 bytes)
+183  241       2       java.lang.CharacterDataLatin1::digit (32 bytes)   made not entrant
+184  292       3       java.lang.CharacterDataLatin1::toLowerCase (44 bytes)
+184  176       2       java.lang.CharacterDataLatin1::toLowerCase (44 bytes)   made not entrant
+184  293       3       java.math.BigInteger::destructiveMulAdd (150 bytes)
+184  289       3       sun.security.util.ObjectIdentifier::pack (222 bytes)
+184  288       3       sun.security.util.ObjectIdentifier::pack7Oid (83 bytes)
+184  287       3       sun.security.util.ObjectIdentifier::pack7Oid (42 bytes)
+185  294       3       sun.security.util.ObjectIdentifier::checkOtherComponent (41 bytes)
+185  296       3       java.lang.String::lastIndexOf (29 bytes)
+187  303  s    2       java.io.ByteArrayOutputStream::write (43 bytes)
+187  302       3       java.lang.Integer::parseInt (264 bytes)
+188  285       2       java.lang.Integer::parseInt (264 bytes)   made not entrant
+188  300       3       java.lang.String::substring (58 bytes)
+189  243       2       java.lang.String::substring (58 bytes)   made not entrant
+189  301       3       java.lang.StringLatin1::newString (24 bytes)
+189  274       4       java.lang.String::hashCode (60 bytes)   made not entrant
+189  120       4       java.lang.StringLatin1::hashCode (52 bytes)   made not entrant
+190  308     n 0       java.lang.invoke.MethodHandle::linkToStatic(IIL)I (native)   (static)
+191  260       2       java.lang.StringLatin1::newString (24 bytes)   made not entrant
+191  299       3       java.lang.Character::digit (6 bytes)
+191  231       2       java.lang.Character::digit (6 bytes)   made not entrant
+191  304       3       java.math.BigInteger::getInt (63 bytes)
+192  298       3       java.lang.Number::<init> (5 bytes)
+192  297       3       java.lang.String::lastIndexOf (12 bytes)
+192  305       1       java.math.BigInteger::signum (5 bytes)
+192  307       1       jdk.internal.util.WeakReferenceKey::hashCode (5 bytes)
+193  309       2       sun.security.util.DerInputStream::<init> (38 bytes)
+193  310       3       java.lang.String::hashCode (60 bytes)
+194  311       2       sun.security.util.DerValue::data (29 bytes)
+194  312 % !   2       java.util.jar.Attributes::read @ 214 (494 bytes)
+197  313       3       java.lang.StringLatin1::hashCode (52 bytes)
+199   71       2       java.util.HashMap::put (13 bytes)   made not entrant
+199  315   !   4       java.util.jar.Attributes::read (494 bytes)
+205  322       2       sun.security.util.DerValue::<init> (445 bytes)
+206  323  s    2       java.io.ByteArrayOutputStream::write (32 bytes)
+206  324       2       sun.security.util.DerInputStream::getDerValue (76 bytes)
+207  325       2       java.lang.StringLatin1::canEncode (13 bytes)
+207  116   !   4       java.lang.String::<init> (880 bytes)   made not entrant
+208  326       2       java.lang.String::indexOf (7 bytes)
+208  327       2       java.net.URI::match (56 bytes)
+209  328       2       java.lang.invoke.MethodType::makeImpl (109 bytes)
+211  331       3       java.lang.String::indexOf (37 bytes)
+211  228       2       java.lang.String::indexOf (37 bytes)   made not entrant
+211  332       3       java.lang.StringLatin1::indexOf (37 bytes)
+212  229       2       java.lang.StringLatin1::indexOf (37 bytes)   made not entrant
+212  329       2       sun.security.util.DerInputStream::available (10 bytes)
+212  330       2       java.util.Arrays::copyOf (40 bytes)
+212  333       2       java.lang.invoke.MemberName::allFlagsSet (16 bytes)
+213  334       2       java.lang.ref.Reference::<init> (25 bytes)
+213  335       2       java.lang.invoke.MethodType::parameterCount (6 bytes)
+213  336       2       java.lang.invoke.MethodType::methodType (69 bytes)
+214  337     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLIL)I (native)   (static)
+214  338       2       java.lang.Integer::rotateRight (9 bytes)
+214  339     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLIIL)V (native)   (static)
+215  119       4       java.util.HashMap::put (13 bytes)   made not entrant
+216  340     n 0       jdk.internal.misc.Unsafe::getByte (native)   
+217  344     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLL)V (native)   (static)
+217  343       3       java.lang.AbstractStringBuilder::ensureCapacityInternal (54 bytes)
+217  203       2       java.lang.AbstractStringBuilder::ensureCapacityInternal (54 bytes)   made not entrant
+217  341       2       java.lang.ref.Reference::reachabilityFence (1 bytes)
+217  342       2       java.lang.Class::getClassLoader (28 bytes)
+218  345       2       java.lang.StringUTF16::putChar (54 bytes)
+218  346       3       java.lang.StringUTF16::putChar (54 bytes)
+219  345       2       java.lang.StringUTF16::putChar (54 bytes)   made not entrant
+220  347     n 0       jdk.internal.misc.Unsafe::getInt (native)   
+221  349       2       java.math.MutableBigInteger::mulsub (110 bytes)
+223  350       2       java.math.BigInteger::implMulAdd (81 bytes)
+223  351       2       java.math.BigInteger::mulAdd (19 bytes)
+223  352       2       java.math.BigInteger::addOne (77 bytes)
+224  353       2       java.math.BigInteger::implMulAddCheck (176 bytes)
+224  354 %     3       java.math.BigInteger::implMulAdd @ 24 (81 bytes)
+225  355       3       java.math.BigInteger::implMulAdd (81 bytes)
+225  350       2       java.math.BigInteger::implMulAdd (81 bytes)   made not entrant
+225  357       3       java.math.BigInteger::addOne (77 bytes)
+226  352       2       java.math.BigInteger::addOne (77 bytes)   made not entrant
+226  358       3       java.math.BigInteger::implMulAddCheck (176 bytes)
+226  353       2       java.math.BigInteger::implMulAddCheck (176 bytes)   made not entrant
+229  361     n 0       java.lang.Class::isInterface (native)   
+229  364       2       java.lang.StringBuilder::append (8 bytes)
+229  365       2       java.lang.AbstractStringBuilder::append (77 bytes)
+230  363       2       jdk.internal.org.objectweb.asm.ByteVector::putShort (52 bytes)
+230  362       2       jdk.internal.org.objectweb.asm.SymbolTable::put (150 bytes)
+230  360       1       java.lang.invoke.MethodTypeForm::parameterSlotCount (5 bytes)
+230  366       2       java.lang.StringLatin1::toLowerCase (186 bytes)
+231  367       2       sun.security.util.DerValue::isPrintableStringChar (184 bytes)
+231  368       2       java.lang.Character::isWhitespace (5 bytes)
+231  369       2       java.lang.Character::isWhitespace (9 bytes)
+231  370       2       java.lang.CharacterDataLatin1::isWhitespace (23 bytes)
+232  371     n 0       java.lang.Class::isAssignableFrom (native)   
+232  372       2       jdk.internal.util.ArraysSupport::hashCode (33 bytes)
+233  373       2       jdk.internal.misc.Unsafe::getIntUnaligned (83 bytes)
+234  376       2       java.lang.invoke.VarHandle::accessModeType (41 bytes)
+234  377       2       java.lang.invoke.VarForm::getMemberName (38 bytes)
+235  378       2       java.lang.invoke.VarHandleByteArrayAsInts$ArrayHandle::index (12 bytes)
+235  379       2       java.lang.Integer::reverseBytes (28 bytes)
+235  380       2       jdk.internal.misc.Unsafe::getIntUnaligned (12 bytes)
+235  381       2       java.lang.invoke.VarHandleGuards::guard_LI_I (78 bytes)
+235  383     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLI)I (native)   
+235  359 %     4       java.math.BigInteger::implMulAdd @ 24 (81 bytes)
+236  382       2       java.lang.invoke.VarHandleByteArrayAsInts$ArrayHandle::get (36 bytes)
+236  374       2       jdk.internal.misc.Unsafe::convEndian (16 bytes)
+236  375       2       java.lang.invoke.VarHandle::checkAccessModeThenIsDirect (29 bytes)
+237  354 %     3       java.math.BigInteger::implMulAdd @ 24 (81 bytes)   made not entrant
+237  306       4       java.math.BigInteger::destructiveMulAdd (150 bytes)
+238  386       3       jdk.internal.misc.Unsafe::getIntUnaligned (12 bytes)
+238  380       2       jdk.internal.misc.Unsafe::getIntUnaligned (12 bytes)   made not entrant
+238  385       3       java.lang.invoke.VarHandleByteArrayAsInts$ArrayHandle::get (36 bytes)
+238  382       2       java.lang.invoke.VarHandleByteArrayAsInts$ArrayHandle::get (36 bytes)   made not entrant
+238  387       3       java.lang.invoke.VarHandleGuards::guard_LI_I (78 bytes)
+239  381       2       java.lang.invoke.VarHandleGuards::guard_LI_I (78 bytes)   made not entrant
+239  384       2       sun.security.provider.SHA2::implCompress0 (448 bytes)
+241  293       3       java.math.BigInteger::destructiveMulAdd (150 bytes)   made not entrant
+241  295       4       java.lang.String::isLatin1 (19 bytes)
+241    4       3       java.lang.String::isLatin1 (19 bytes)   made not entrant
+241  314       4       java.util.jar.Manifest$FastInputStream::peek (38 bytes)
+241   44       3       java.util.jar.Manifest$FastInputStream::peek (38 bytes)   made not entrant
+241  321       4       java.io.ByteArrayOutputStream::<init> (43 bytes)
+242  390 %     3       sun.security.provider.SHA2::implCompress0 @ 27 (448 bytes)
+243  277       2       java.io.ByteArrayOutputStream::<init> (43 bytes)   made not entrant
+243  392       4       jdk.internal.misc.Unsafe::getIntUnaligned (12 bytes)
+243  388       2       sun.security.provider.SHA2::implCompress (13 bytes)
+243  389       2       sun.security.provider.SHA2::implCompressCheck (18 bytes)
+243  386       3       jdk.internal.misc.Unsafe::getIntUnaligned (12 bytes)   made not entrant
+243  348       4       java.lang.Integer::rotateRight (9 bytes)
+243  391       2       sun.security.provider.ByteArrayAccess::b2iBig64 (231 bytes)
+243  338       2       java.lang.Integer::rotateRight (9 bytes)   made not entrant
+243  163       4       java.io.ByteArrayOutputStream::<init> (7 bytes)
+244  316       4       java.util.jar.Attributes::<init> (13 bytes)
+244  393       3       sun.security.provider.SHA2::implCompress0 (448 bytes)
+245  384       2       sun.security.provider.SHA2::implCompress0 (448 bytes)   made not entrant
+246  103       2       java.util.jar.Attributes::<init> (13 bytes)   made not entrant
+246  317       4       java.util.LinkedHashMap::newLinkedHashMap (43 bytes)
+247  104       2       java.util.LinkedHashMap::newLinkedHashMap (43 bytes)   made not entrant
+247  394 %     4       sun.security.provider.SHA2::implCompress0 @ 204 (448 bytes)
+247  395       3       sun.security.provider.SHA2::implCompress (13 bytes)
+247  388       2       sun.security.provider.SHA2::implCompress (13 bytes)   made not entrant
+247  396       3       sun.security.provider.ByteArrayAccess::b2iBig64 (231 bytes)
+252  391       2       sun.security.provider.ByteArrayAccess::b2iBig64 (231 bytes)   made not entrant
+253  318       4       java.util.jar.Manifest::parseName (84 bytes)
+255  107       2       java.util.jar.Manifest::parseName (84 bytes)   made not entrant
+255  397 %     4       sun.security.provider.SHA2::implCompress0 @ 27 (448 bytes)
+264  398       2       java.math.MutableBigInteger::unsignedLongCompare (20 bytes)
+265  400       2       java.lang.Integer::stringSize (47 bytes)
+266  390 %     3       sun.security.provider.SHA2::implCompress0 @ 27 (448 bytes)   made not entrant
+266  399       4       java.math.BigInteger::implMulAdd (81 bytes)
+266  402       3       java.lang.String::indexOf (7 bytes)
+266  326       2       java.lang.String::indexOf (7 bytes)   made not entrant
+266  401       2       java.lang.Integer::getChars (121 bytes)
+267  403       2       java.util.HashMap$HashIterator::nextNode (100 bytes)
+267  404       2       java.lang.String::startsWith (123 bytes)
+269  405       2       jdk.internal.misc.Unsafe::getLongUnaligned (173 bytes)
+270  355       3       java.math.BigInteger::implMulAdd (81 bytes)   made not entrant
+270  406       4       sun.security.provider.SHA2::implCompress0 (448 bytes)
+286  393       3       sun.security.provider.SHA2::implCompress0 (448 bytes)   made not entrant
+286  407       4       sun.security.provider.SHA2::implCompress (13 bytes)
+287  395       3       sun.security.provider.SHA2::implCompress (13 bytes)   made not entrant
+287  408       4       sun.security.provider.ByteArrayAccess::b2iBig64 (231 bytes)
+287  409       2       java.lang.String::startsWith (7 bytes)
+287  410       2       jdk.internal.util.ArraysSupport::mismatch (103 bytes)
+288  411       2       java.util.HashMap$HashIterator::hasNext (13 bytes)
+288  413       2       java.util.HashMap$EntryIterator::next (5 bytes)
+288  414       1       java.util.LinkedList::size (5 bytes)
+288  415  s    2       java.util.Hashtable::get (69 bytes)
+288  416  s    2       java.util.Hashtable::put (104 bytes)
+289  417       2       java.util.Hashtable$Entry::<init> (26 bytes)
+289  418       2       sun.security.util.SignatureFileVerifier::updateSigners (164 bytes)
+289  419       2       java.util.LinkedList::get (14 bytes)
+290  420       2       java.util.Hashtable::addEntry (87 bytes)
+291  396       3       sun.security.provider.ByteArrayAccess::b2iBig64 (231 bytes)   made not entrant
+291  412       4       java.lang.String::hashCode (60 bytes)
+291  427       3       java.util.HashMap$HashIterator::nextNode (100 bytes)
+291  403       2       java.util.HashMap$HashIterator::nextNode (100 bytes)   made not entrant
+291  429  s    3       java.util.Hashtable::get (69 bytes)
+292  415  s    2       java.util.Hashtable::get (69 bytes)   made not entrant
+292  430  s    3       java.util.Hashtable::put (104 bytes)
+292  416  s    2       java.util.Hashtable::put (104 bytes)   made not entrant
+292  425       3       jdk.internal.util.ArraysSupport::mismatch (103 bytes)
+292  310       3       java.lang.String::hashCode (60 bytes)   made not entrant
+292  319       4       java.util.jar.Manifest::getAttributes (14 bytes)
+292  410       2       jdk.internal.util.ArraysSupport::mismatch (103 bytes)   made not entrant
+292  423       3       java.lang.String::startsWith (123 bytes)
+292  404       2       java.lang.String::startsWith (123 bytes)   made not entrant
+292  424       3       java.lang.String::startsWith (7 bytes)
+293  409       2       java.lang.String::startsWith (7 bytes)   made not entrant
+293  426       3       java.util.HashMap$HashIterator::hasNext (13 bytes)
+293  411       2       java.util.HashMap$HashIterator::hasNext (13 bytes)   made not entrant
+293  428       3       java.util.HashMap$EntryIterator::next (5 bytes)
+293  413       2       java.util.HashMap$EntryIterator::next (5 bytes)   made not entrant
+293  433       3       java.util.Hashtable::addEntry (87 bytes)
+293  420       2       java.util.Hashtable::addEntry (87 bytes)   made not entrant
+293  431       3       sun.security.util.SignatureFileVerifier::updateSigners (164 bytes)
+295  108       2       java.util.jar.Manifest::getAttributes (14 bytes)   made not entrant
+295  320       4       java.util.jar.Attributes::size (10 bytes)
+295  418       2       sun.security.util.SignatureFileVerifier::updateSigners (164 bytes)   made not entrant
+295  432       3       java.util.LinkedList::get (14 bytes)
+295  109       2       java.util.jar.Attributes::size (10 bytes)   made not entrant
+295  356       4       java.math.BigInteger::mulAdd (19 bytes)
+296  419       2       java.util.LinkedList::get (14 bytes)   made not entrant
+296  421       2       sun.security.util.SignatureFileVerifier::matches (89 bytes)
+296  351       2       java.math.BigInteger::mulAdd (19 bytes)   made not entrant
+296  169       4       sun.security.util.ManifestDigester$Entry::addSection (13 bytes)
+296  422       2       java.util.LinkedList::node (65 bytes)
+296  154       2       sun.security.util.ManifestDigester$Entry::addSection (13 bytes)   made not entrant
+296  211       4       jdk.internal.misc.Unsafe::putReferenceRelease (9 bytes)
+297  434       3       java.lang.String::toLowerCase (29 bytes)
+297  191       2       jdk.internal.misc.Unsafe::putReferenceRelease (9 bytes)   made not entrant
+297  254       4       java.util.concurrent.ConcurrentHashMap::casTabAt (21 bytes)
+298  183       2       java.util.concurrent.ConcurrentHashMap::casTabAt (21 bytes)   made not entrant
+298  439       4       java.lang.CharacterDataLatin1::toUpperCaseEx (71 bytes)
+298  435       3       java.util.HashMap::put (13 bytes)
+298  444   !   3       java.util.concurrent.ConcurrentHashMap::putVal (432 bytes)
+298  197       3       java.lang.CharacterDataLatin1::toUpperCaseEx (71 bytes)   made not entrant
+298  437       4       java.util.concurrent.ConcurrentHashMap::tabAt (22 bytes)
+298   33       3       java.util.concurrent.ConcurrentHashMap::tabAt (22 bytes)   made not entrant
+299  188   !   2       java.util.concurrent.ConcurrentHashMap::putVal (432 bytes)   made not entrant
+299  443       3       java.util.concurrent.ConcurrentHashMap::addCount (280 bytes)
+300  446       4       java.lang.String::length (11 bytes)
+300    5       3       java.lang.String::length (11 bytes)   made not entrant
+300  187       2       java.util.concurrent.ConcurrentHashMap::addCount (280 bytes)   made not entrant
+300  436       3       java.lang.String::getBytes (44 bytes)
+301  213       2       java.lang.String::getBytes (44 bytes)   made not entrant
+301  442       3       java.lang.StringBuilder::append (8 bytes)
+301  212       2       java.lang.StringBuilder::append (8 bytes)   made not entrant
+301  438       1       java.security.Provider$UString::toString (5 bytes)
+301  441       1       java.security.Provider$Service::getClassName (5 bytes)
+301  445       1       java.util.Collections$EmptyIterator::hasNext (2 bytes)
+301  440       1       java.security.Provider$Service::getProvider (5 bytes)
+301  447       3       java.lang.AbstractStringBuilder::append (45 bytes)
+301  217       2       java.lang.AbstractStringBuilder::append (45 bytes)   made not entrant
+301  448       3       java.util.Objects::requireNonNull (15 bytes)
+301  450       4       java.lang.String::charAt (25 bytes)
+302  449       3       java.lang.String::toString (2 bytes)
+302    8       3       java.lang.String::charAt (25 bytes)   made not entrant
+302  451       3       java.lang.String::isEmpty (14 bytes)
+302  452     n 0       java.io.RandomAccessFile::seek0 (native)   
+303  453     n 0       jdk.internal.misc.Unsafe::putInt (native)   
+303  454     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLLLL)L (native)   (static)
+303  455     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLLL)L (native)   
+303  456       3       java.lang.invoke.MemberName::initResolved (53 bytes)
+303  457     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLLLLL)L (native)   (static)
+303  458     n 0       java.lang.invoke.MethodHandleNatives::resolve (native)   (static)
+303  459       3       java.lang.invoke.LambdaForm$BasicType::basicType (187 bytes)
+303  461     n 0       java.lang.invoke.MethodHandle::linkToStatic(LJL)L (native)   (static)
+304  462     n 0       java.lang.invoke.MethodHandle::invokeBasic(LJ)L (native)   
+304  463     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLJL)L (native)   (static)
+304  460       3       java.lang.invoke.LambdaForm$BasicType::basicType (8 bytes)
+304  466     n 0       java.lang.reflect.Array::newArray (native)   (static)
+304  464       3       java.lang.invoke.LambdaForm::argument (27 bytes)
+304  465       1       java.lang.invoke.MethodTypeForm::erasedType (5 bytes)
+304  467       3       java.util.concurrent.ConcurrentHashMap::putIfAbsent (8 bytes)
+304  468       3       jdk.internal.org.objectweb.asm.SymbolTable::addConstantUtf8 (98 bytes)
+305  469     n 0       java.lang.invoke.MethodHandle::linkToStatic(JLLLL)J (native)   (static)
+305  470     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLLL)J (native)   
+305  471     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLLLL)J (native)   (static)
+305  472       4       java.lang.String::equals (56 bytes)
+305  474     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLL)J (native)   
+305  477     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLLL)J (native)   (static)
+306   76       3       java.lang.String::equals (56 bytes)   made not entrant
+306  476       4       java.util.Objects::requireNonNull (14 bytes)
+306   55       3       java.util.Objects::requireNonNull (14 bytes)   made not entrant
+306  475       3       java.lang.invoke.MethodType::checkPtypes (76 bytes)
+306  480     n 0       java.lang.invoke.MethodHandle::linkToStatic(JLILL)J (native)   (static)
+306  482     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLIL)J (native)   
+306  483     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLILL)J (native)   (static)
+306  479       3       jdk.internal.org.objectweb.asm.ByteVector::putByte (39 bytes)
+306  484       3       jdk.internal.util.ReferencedKeyMap::lookupKey (9 bytes)
+307  485       3       jdk.internal.util.StrongReferenceKey::<init> (10 bytes)
+307  478       1       java.util.ArrayList::size (5 bytes)
+307  473       1       sun.invoke.util.Wrapper::basicTypeChar (5 bytes)
+307  486     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLI)J (native)   
+307  481       1       java.lang.invoke.MethodTypeForm::basicType (5 bytes)
+307  487     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLIL)J (native)   (static)
+307  488       3       java.lang.invoke.LambdaForm$Name::initIndex (26 bytes)
+307  489       3       java.lang.invoke.LambdaForm::parameter (38 bytes)
+307  490       3       jdk.internal.org.objectweb.asm.Frame::execute (2305 bytes)
+307  491     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLLLI)J (native)   
+307  492     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLLLIL)J (native)   (static)
+308  496     n 0       java.lang.invoke.MethodHandle::invokeBasic(J)L (native)   
+308  497     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJL)L (native)   (static)
+309  499     n 0       java.lang.invoke.MethodHandle::linkToStatic(JLL)J (native)   (static)
+309  500     n 0       java.lang.invoke.MethodHandle::invokeBasic(JL)J (native)   
+309  501     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLL)J (native)   (static)
+309  494       3       jdk.internal.org.objectweb.asm.ByteVector::put12 (64 bytes)
+310  493       1       java.lang.invoke.LambdaForm$Name::index (5 bytes)
+310  498       1       java.lang.invoke.LambdaForm$Name::type (5 bytes)
+310  495       1       java.lang.invoke.LambdaForm$BasicType::basicTypeClass (5 bytes)
+310  502       3       java.lang.invoke.MethodTypeForm::canonicalizeAll (63 bytes)
+310  503     n 0       java.lang.invoke.MethodHandle::linkToStatic(JIL)J (native)   (static)
+310  506     n 0       java.lang.invoke.MethodHandle::invokeBasic(JI)J (native)   
+310  507     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJIL)J (native)   (static)
+310  504       3       jdk.internal.util.ReferencedKeyMap::entryKey (33 bytes)
+311  505       3       jdk.internal.util.WeakReferenceKey::<init> (15 bytes)
+311  510     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLLLJL)L (native)   (static)
+311  509       3       java.lang.invoke.LambdaForm::internArgument (85 bytes)
+311  512     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLLLJ)L (native)   
+311  508       3       sun.invoke.util.Wrapper::forPrimitiveType (122 bytes)
+311  513       3       jdk.internal.org.objectweb.asm.ByteVector::put122 (93 bytes)
+311  516     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLI)J (native)   
+311  517     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLIL)J (native)   (static)
+312  511       3       java.lang.invoke.LambdaForm::forceInterpretation (14 bytes)
+312  515       3       java.lang.invoke.MemberName::getReferenceKind (12 bytes)
+312  514       3       java.lang.reflect.Modifier::isStatic (13 bytes)
+312  518 %     3       jdk.internal.org.objectweb.asm.ByteVector::putUTF8 @ 76 (144 bytes)
+312  520       3       java.lang.invoke.LambdaForm$Name::useCount (51 bytes)
+312  522     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLLLLLL)L (native)   (static)
+312  521       3       jdk.internal.org.objectweb.asm.Frame::push (109 bytes)
+313  524     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLLLLL)L (native)   
+313  519       3       jdk.internal.org.objectweb.asm.MethodWriter::visitVarInsn (302 bytes)
+313  527     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLI)L (native)   
+313  528     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLIL)L (native)   (static)
+313  523       3       java.lang.invoke.LambdaForm$Name::isParam (13 bytes)
+313  526       3       java.lang.invoke.MemberName::isConstructor (8 bytes)
+313  525       3       java.lang.invoke.MemberName::getMethodOrFieldType (72 bytes)
+314  530     n 0       java.lang.invoke.MethodHandle::invokeBasic(L)V (native)   
+314  531       3       jdk.internal.org.objectweb.asm.Frame::getAbstractTypeFromDescriptor (415 bytes)
+315  534       3       jdk.internal.org.objectweb.asm.SymbolTable::addConstantUtf8Reference (101 bytes)
+315  533       3       jdk.internal.org.objectweb.asm.SymbolTable::addConstantClass (8 bytes)
+315  535     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLLLL)J (native)   
+315  529       1       jdk.internal.util.ClassFileDumper::isEnabled (5 bytes)
+315  536     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLLLLL)J (native)   (static)
+315  537       3       sun.invoke.util.VerifyAccess::isTypeVisible (118 bytes)
+316  541       3       java.util.Arrays::equals (57 bytes)
+316  542       3       jdk.internal.org.objectweb.asm.SymbolTable::addType (81 bytes)
+317  539       3       java.lang.invoke.LambdaForm$NamedFunction::methodType (28 bytes)
+317  538       3       java.lang.invoke.LambdaForm::parameterType (9 bytes)
+317  540       3       java.lang.invoke.LambdaForm$Name::<init> (66 bytes)
+317  532       3       java.util.ArrayList::iterator (9 bytes)
+317  544     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLL)J (native)   
+317  545     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLLL)J (native)   (static)
+317  543       1       jdk.internal.org.objectweb.asm.SymbolTable::getMajorVersion (5 bytes)
+317  546       3       java.lang.invoke.MemberName::checkForTypeAlias (172 bytes)
+318  548       3       jdk.internal.org.objectweb.asm.Symbol::<init> (38 bytes)
+318  553     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLL)L (native)   
+318  554     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLLL)L (native)   (static)
+318  272       2       jdk.internal.org.objectweb.asm.Symbol::<init> (38 bytes)   made not entrant
+318  549       3       jdk.internal.org.objectweb.asm.SymbolTable::put (150 bytes)
+318  362       2       jdk.internal.org.objectweb.asm.SymbolTable::put (150 bytes)   made not entrant
+318  547       3       jdk.internal.org.objectweb.asm.Frame::getLocal (46 bytes)
+318  555     n 0       jdk.internal.reflect.Reflection::getCallerClass (native)   (static)
+318  550       3       java.lang.invoke.MethodType::equals (25 bytes)
+319  551       3       java.lang.invoke.MethodType::parameterSlotCount (8 bytes)
+319  552       1       java.lang.invoke.MethodHandles$Lookup::lookupClass (5 bytes)
+319  556       3       java.lang.StringLatin1::indexOf (121 bytes)
+319  557 %     4       java.lang.StringLatin1::lastIndexOf @ 18 (40 bytes)
+320  560     n 0       java.lang.invoke.MethodHandle::linkToVirtual(LL)L (native)   (static)
+320  559       3       java.lang.invoke.MethodType::genericMethodType (95 bytes)
+321  561       3       java.lang.StringLatin1::replace (198 bytes)
+321  558       1       java.lang.Class::getModule (5 bytes)
+321  562       4       java.lang.String::coder (15 bytes)
+321    3       3       java.lang.String::coder (15 bytes)   made not entrant
+322  563       4       java.util.Arrays::copyOf (33 bytes)
+323  564       3       java.lang.StringBuilder::append (8 bytes)
+324  565       3       java.lang.AbstractStringBuilder::append (55 bytes)
+324  567       1       java.net.URL::getProtocol (5 bytes)
+324  566       3       java.util.concurrent.ConcurrentHashMap$Node::<init> (14 bytes)
+324  162       3       java.util.Arrays::copyOf (33 bytes)   made not entrant
+324  568       4       jdk.internal.util.ArraysSupport::mismatch (103 bytes)
+324  569       3       java.lang.StringConcatHelper::prepend (37 bytes)
+324  571   !   3       java.util.zip.Inflater::inflate (456 bytes)
+326  572       3       java.util.ArrayList::get (15 bytes)
+326  570   !   3       java.util.zip.Inflater::needsInput (55 bytes)
+326  575       3       jdk.internal.misc.Blocker::end (71 bytes)
+326  577       3       java.lang.invoke.MemberName::isResolved (13 bytes)
+326  578     n 0       java.lang.Class::desiredAssertionStatus0 (native)   (static)
+327  579       3       java.util.concurrent.ConcurrentHashMap::get (162 bytes)
+328  182       2       java.util.concurrent.ConcurrentHashMap::get (162 bytes)   made not entrant
+328  580       3       jdk.internal.org.objectweb.asm.ByteVector::putInt (74 bytes)
+328  574       1       java.net.URL::getFile (5 bytes)
+328  576       1       java.security.ProtectionDomain::getCodeSource (5 bytes)
+329  584     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LL)I (native)   (static)
+329  425       3       jdk.internal.util.ArraysSupport::mismatch (103 bytes)   made not entrant
+329  573       4       java.lang.String::startsWith (123 bytes)
+330  586       3       java.nio.Buffer::session (20 bytes)
+330  583   !   3       java.lang.invoke.MemberName::getMethodType (211 bytes)
+331  588       3       java.nio.Buffer::checkIndex (12 bytes)
+331  582       3       java.lang.Integer::valueOf (32 bytes)
+331  589       3       java.nio.DirectByteBuffer::ix (10 bytes)
+331  587   !   3       java.nio.DirectByteBuffer::get (34 bytes)
+332  590   !   3       jdk.internal.misc.ScopedMemoryAccess::getByte (16 bytes)
+332  591   !   3       jdk.internal.misc.ScopedMemoryAccess::getByteInternal (34 bytes)
+332  592       1       java.nio.Buffer::limit (5 bytes)
+332  581       3       java.lang.invoke.MemberName::isStatic (8 bytes)
+332  585       3       java.lang.invoke.LambdaForm::uncustomize (57 bytes)
+332  423       3       java.lang.String::startsWith (123 bytes)   made not entrant
+333  594       3       java.lang.StringConcatHelper::stringOf (20 bytes)
+333  593       1       java.lang.invoke.MethodHandleImpl::isCompileConstant (2 bytes)
+333  595       3       java.io.RandomAccessFile::read (8 bytes)
+334  596       4       java.lang.StringLatin1::lastIndexOf (40 bytes)
+334  597       3       jdk.internal.misc.Unsafe::allocateUninitializedArray (55 bytes)
+334  598       3       java.lang.Class::getName (18 bytes)
+335  599       3       java.util.zip.ZipFile$Source::getEntryNext (9 bytes)
+335  600       3       java.lang.invoke.VarHandleGuards::guard_LII_V (135 bytes)
+336  604     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLII)V (native)   
+336  286       3       java.lang.StringLatin1::lastIndexOf (40 bytes)   made not entrant
+336  601       3       java.lang.invoke.VarHandleByteArrayAsInts$ArrayHandle::set (39 bytes)
+337  602       3       jdk.internal.misc.Unsafe::putIntUnaligned (14 bytes)
+337  603       3       jdk.internal.misc.Unsafe::putIntUnaligned (79 bytes)
+337  605       4       java.lang.String::startsWith (7 bytes)
+338  606       3       java.util.Arrays::equals (43 bytes)
+338  607       1       java.lang.Boolean::booleanValue (5 bytes)
+338  608       1       sun.security.x509.X509CertImpl::getEncodedInternal (5 bytes)
+339  611       3       java.lang.ClassLoader::checkName (37 bytes)
+339  424       3       java.lang.String::startsWith (7 bytes)   made not entrant
+339  610       4       java.lang.CharacterData::of (136 bytes)
+340  612     n 0       java.lang.ref.Reference::refersTo0 (native)   
+340  290       3       java.lang.CharacterData::of (136 bytes)   made not entrant
+340  609       4       java.lang.CharacterDataLatin1::digit (32 bytes)
+340  613       3       java.util.zip.ZipFile$Source::getEntryHash (7 bytes)
+340  291       3       java.lang.CharacterDataLatin1::digit (32 bytes)   made not entrant
+340  614       1       java.security.CodeSource::getLocationNoFragString (5 bytes)
+340  615     n 0       java.lang.ClassLoader::findLoadedClass0 (native)   
+340  616 %     4       java.lang.StringLatin1::indexOfChar @ 7 (33 bytes)
+342  620     n 0       jdk.internal.misc.Unsafe::allocateInstance (native)   
+342  621     n 0       java.lang.Class::initClassName (native)   
+342  618       3       java.lang.StringConcatHelper::checkOverflow (17 bytes)
+342  617       3       java.lang.CharacterDataLatin1::equalsIgnoreCase (63 bytes)
+342  619       3       java.lang.StringConcatHelper::mix (27 bytes)
+343  622       3       java.util.AbstractSet::<init> (5 bytes)
+344  623       1       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::n (5 bytes)
+344  624       3       org.bouncycastle.pqc.crypto.ntru.NTRUSampling::mod3 (55 bytes)
+344  625       3       java.util.zip.ZipFile$Source::getEntryPos (164 bytes)
+345  627       3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (61 bytes)
+345  628       3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (11 bytes)
+345  626       3       java.util.zip.ZipCoder::hash (36 bytes)
+345  629       4       org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (61 bytes)
+345  627       3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (61 bytes)   made not entrant
+345  630       4       org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (11 bytes)
+346  628       3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (11 bytes)   made not entrant
+346  631 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::s3Inv @ 240 (511 bytes)
+347  632       3       org.bouncycastle.pqc.math.ntru.Polynomial::s3Inv (511 bytes)
+348  633 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::s3Inv @ 414 (511 bytes)
+361  634       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::q (7 bytes)
+362  635 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::kMul @ 344 (570 bytes)
+363  636 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::kMul @ 430 (570 bytes)
+365  637 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::r2Inv @ 227 (476 bytes)
+366  638       3       org.bouncycastle.pqc.math.ntru.Polynomial::bothNegativeMask (8 bytes)
+366  639 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::r2Inv @ 321 (476 bytes)
+375  641 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::kMul @ 221 (570 bytes)
+376  642 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::kMul @ 65 (570 bytes)
+377  643       3       org.bouncycastle.pqc.math.ntru.Polynomial::kMul (570 bytes)
+382  645       3       org.bouncycastle.pqc.math.ntru.Polynomial::modQ (6 bytes)
+383  647   !   3       java.util.zip.ZipFile::getEntry (59 bytes)
+412  649       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packDegree (7 bytes)
+413  650       3       java.lang.String::endsWith (15 bytes)
+413  651   !   3       java.security.cert.Certificate::equals (38 bytes)
+414  654       3       java.lang.AbstractStringBuilder::newCapacity (59 bytes)
+414  220       2       java.lang.AbstractStringBuilder::newCapacity (59 bytes)   made not entrant
+414  652       3       java.lang.ref.SoftReference::get (29 bytes)
+414  653       1       java.net.URL::getHost (5 bytes)
+415  332       3       java.lang.StringLatin1::indexOf (37 bytes)   made not entrant
+416  662       3       java.lang.StringLatin1::indexOf (37 bytes)
+416  655       3       jdk.internal.misc.Unsafe::allocateUninitializedArray0 (90 bytes)
+417  656       1       java.net.URL::getAuthority (5 bytes)
+417  657       1       java.net.URL::getPort (5 bytes)
+417  658       1       java.net.URL::getPath (5 bytes)
+417  659       1       java.net.URL::getQuery (5 bytes)
+417  660       1       java.net.URL::getRef (5 bytes)
+417  661       1       jdk.internal.loader.URLClassPath$Loader::getBaseURL (5 bytes)
+417  664       1       java.security.CodeSource::getLocation (5 bytes)
+417  665       1       java.util.zip.ZipEntry::getSize (5 bytes)
+417  666       1       java.util.zip.ZipEntry::getName (5 bytes)
+417  663       1       java.io.File::getPath (5 bytes)
+418  668   !   3       java.lang.ref.ReferenceQueue::poll (40 bytes)
+420  669       3       java.lang.Integer::rotateLeft (9 bytes)
+420  671     n 0       java.lang.System::currentTimeMillis (native)   (static)
+421  672       2       sun.security.provider.DigestBase::engineUpdate (176 bytes)
+421  673   !   2       sun.security.provider.NativePRNG$RandomIO::implNextBytes (162 bytes)
+423  677  s    2       sun.security.provider.SecureRandom::engineNextBytes (221 bytes)
+424  675       2       java.security.SecureRandom::next (61 bytes)
+424  676   !   2       sun.security.provider.NativePRNG$RandomIO::getMixRandom (85 bytes)
+424  679   !   2       java.security.SecureRandom::nextBytes (46 bytes)
+426  686       2       sun.security.provider.SHA::implCompress0 (478 bytes)
+427  683       2       java.util.Arrays::fill (21 bytes)
+427  684       2       java.util.Arrays::fill (21 bytes)
+427  687       2       sun.security.provider.SecureRandom::updateState (81 bytes)
+427  674       2       java.util.Random::nextInt (74 bytes)
+427  682       2       sun.security.provider.NativePRNG::engineNextBytes (8 bytes)
+427  681       2       sun.security.provider.NativePRNG$RandomIO::ensureBufferValid (211 bytes)
+427  685       2       sun.security.provider.ByteArrayAccess::i2bBig4 (10 bytes)
+428  688 %     3       sun.security.provider.SHA::implCompress0 @ 27 (478 bytes)
+428  689       3       sun.security.provider.SHA::implCompress0 (478 bytes)
+429  686       2       sun.security.provider.SHA::implCompress0 (478 bytes)   made not entrant
+430  704     n 0       java.lang.Class::isInstance (native)   
+430  697 %     3       java.util.Arrays::fill @ 5 (21 bytes)
+430  698 %     3       java.util.Arrays::fill @ 5 (21 bytes)
+430  695   !   3       sun.security.provider.NativePRNG$RandomIO::implNextBytes (162 bytes)
+431  673   !   2       sun.security.provider.NativePRNG$RandomIO::implNextBytes (162 bytes)   made not entrant
+431  700  s    3       sun.security.provider.SecureRandom::engineNextBytes (221 bytes)
+432  677  s    2       sun.security.provider.SecureRandom::engineNextBytes (221 bytes)   made not entrant
+432  696       3       java.security.SecureRandom::next (61 bytes)
+432  675       2       java.security.SecureRandom::next (61 bytes)   made not entrant
+432  699   !   3       sun.security.provider.NativePRNG$RandomIO::getMixRandom (85 bytes)
+434  676   !   2       sun.security.provider.NativePRNG$RandomIO::getMixRandom (85 bytes)   made not entrant
+434  710       3       java.util.Arrays::fill (21 bytes)
+434  683       2       java.util.Arrays::fill (21 bytes)   made not entrant
+434  706       3       java.util.Arrays::fill (21 bytes)
+434  684       2       java.util.Arrays::fill (21 bytes)   made not entrant
+434  712 %     3       sun.security.provider.SecureRandom::updateState @ 8 (81 bytes)
+435  701       3       java.util.Random::nextInt (74 bytes)
+435  674       2       java.util.Random::nextInt (74 bytes)   made not entrant
+435  702   !   3       java.security.SecureRandom::nextBytes (46 bytes)
+435  679   !   2       java.security.SecureRandom::nextBytes (46 bytes)   made not entrant
+435  703       3       sun.security.provider.NativePRNG::engineNextBytes (8 bytes)
+435  682       2       sun.security.provider.NativePRNG::engineNextBytes (8 bytes)   made not entrant
+435  705       3       sun.security.provider.NativePRNG$RandomIO::ensureBufferValid (211 bytes)
+435  681       2       sun.security.provider.NativePRNG$RandomIO::ensureBufferValid (211 bytes)   made not entrant
+435  711       3       sun.security.provider.DigestBase::engineUpdate (176 bytes)
+436  672       2       sun.security.provider.DigestBase::engineUpdate (176 bytes)   made not entrant
+436  713       3       sun.security.provider.ByteArrayAccess::i2bBig4 (10 bytes)
+436  685       2       sun.security.provider.ByteArrayAccess::i2bBig4 (10 bytes)   made not entrant
+436  690       2       sun.security.provider.ByteArrayAccess::i2bBig (33 bytes)
+437  716     n 0       java.io.FileInputStream::readBytes (native)   
+438  691   !   2       sun.security.provider.DigestBase::engineDigest (33 bytes)
+438  692       2       sun.security.provider.DigestBase::engineDigest (112 bytes)
+439  693       2       sun.security.provider.SHA::resetHashes (41 bytes)
+439  694       2       sun.security.provider.SHA::implDigest (96 bytes)
+439  707       2       sun.security.provider.SHA::implCompress (13 bytes)
+439  708       2       sun.security.provider.SHA::implCompressCheck (18 bytes)
+439  709       2       sun.security.provider.SHA::implReset (20 bytes)
+440  714       1       java.lang.reflect.Method::getName (5 bytes)
+441  717       3       sun.security.provider.SecureRandom::updateState (81 bytes)
+441  687       2       sun.security.provider.SecureRandom::updateState (81 bytes)   made not entrant
+441  718       2       java.lang.invoke.DirectMethodHandle::internalMemberName (8 bytes)
+443  719       1       java.lang.reflect.Constructor::getSharedParameterTypes (5 bytes)
+443  720       2       java.lang.invoke.Invokers::checkExactType (17 bytes)
+443  721       2       java.lang.invoke.Invokers::checkCustomized (23 bytes)
+443  722       2       java.lang.invoke.Invokers::maybeCustomize (5 bytes)
+444  724       2       java.lang.Class::reflectionData (43 bytes)
+445  726   !   2       java.io.FileInputStream::read (32 bytes)
+445  727       3       sun.security.provider.ByteArrayAccess::i2bBig (33 bytes)
+445  690       2       sun.security.provider.ByteArrayAccess::i2bBig (33 bytes)   made not entrant
+447  730   !   3       sun.security.provider.DigestBase::engineDigest (33 bytes)
+447  691   !   2       sun.security.provider.DigestBase::engineDigest (33 bytes)   made not entrant
+447  731       3       sun.security.provider.DigestBase::engineDigest (112 bytes)
+448  692       2       sun.security.provider.DigestBase::engineDigest (112 bytes)   made not entrant
+448  732       3       sun.security.provider.SHA::implDigest (96 bytes)
+448  694       2       sun.security.provider.SHA::implDigest (96 bytes)   made not entrant
+448  728       3       sun.security.provider.SHA::implReset (20 bytes)
+449  709       2       sun.security.provider.SHA::implReset (20 bytes)   made not entrant
+449  735       2       java.lang.PublicMethods$Key::matches (31 bytes)
+452  738       2       java.io.FilterInputStream::read (11 bytes)
+452  739       2       sun.security.provider.NativePRNG$RandomIO::readFully (61 bytes)
+453  740       2       java.lang.reflect.AccessibleObject::<init> (5 bytes)
+453  741       2       java.lang.reflect.Executable::<init> (5 bytes)
+457  742       2       java.lang.Class::getReflectionFactory (28 bytes)
+458  743     n 0       java.lang.Class::forName0 (native)   (static)
+458  744       1       java.lang.Class::getClassLoader0 (5 bytes)
+458  745       2       java.lang.invoke.DirectMethodHandle::allocateInstance (16 bytes)
+458  746       2       java.lang.invoke.DirectMethodHandle::constructorMethod (10 bytes)
+459  747       2       java.lang.invoke.MethodHandle::maybeCustomize (38 bytes)
+461  749       1       java.lang.reflect.Method::getDeclaringClass (5 bytes)
+461  750       1       java.lang.reflect.Method::getReturnType (5 bytes)
+462  752     n 0       java.lang.Class::getSuperclass (native)   
+463  754       2       java.lang.reflect.Constructor::newInstance (34 bytes)
+465  759       3       jdk.internal.org.objectweb.asm.ByteVector::putShort (52 bytes)
+465  363       2       jdk.internal.org.objectweb.asm.ByteVector::putShort (52 bytes)   made not entrant
+465  755   !   2       jdk.internal.reflect.DirectConstructorHandleAccessor::newInstance (130 bytes)
+466  756       2       jdk.internal.reflect.DirectConstructorHandleAccessor::invokeImpl (103 bytes)
+467  758       2       jdk.internal.org.objectweb.asm.Frame::pop (46 bytes)
+467  761       2       java.lang.Class::cast (27 bytes)
+477  763       2       java.lang.Class::arrayContentsEq (70 bytes)
+478  764       2       java.lang.reflect.AccessibleObject::checkPermission (16 bytes)
+480  765       2       java.lang.reflect.AccessibleObject::checkCanSetAccessible (9 bytes)
+480  766       2       java.lang.reflect.AccessibleObject::checkCanSetAccessible (195 bytes)
+481  767       2       java.lang.reflect.AccessibleObject::setAccessible0 (7 bytes)
+481  768       2       java.lang.Class::privateGetDeclaredMethods (64 bytes)
+481  769       2       java.lang.Class::getMethodsRecursive (99 bytes)
+483  770       2       java.lang.StringConcatHelper::newString (67 bytes)
+483  771       2       java.util.zip.ZipFile::ensureOpen (40 bytes)
+484  772     n 0       java.lang.ClassLoader::findBootstrapClass (native)   (static)
+484  773   !   2       java.io.RandomAccessFile::seek (42 bytes)
+484  774       2       java.lang.invoke.MethodHandles$Lookup::lookupClassOrNull (17 bytes)
+484  775     n 0       java.lang.invoke.MethodHandle::invokeBasic(LI)V (native)   
+484  776     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLIL)V (native)   (static)
+485  777       2       sun.invoke.util.BytecodeDescriptor::unparseSig (49 bytes)
+485  778       2       sun.invoke.util.VerifyType::isNullConversion (157 bytes)
+486  780       1       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::logQ (5 bytes)
+488  781       2       org.bouncycastle.util.Pack::littleEndianToInt (54 bytes)
+491  782       2       org.bouncycastle.util.Pack::littleEndianToLong (31 bytes)
+498  783       2       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN (49 bytes)
+500  784       2       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)
+501  785       2       org.bouncycastle.pqc.math.ntru.HPSPolynomial::<init> (6 bytes)
+502  786       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUHPSParameterSet::createPolynomial (9 bytes)
+503  787 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN @ 10 (49 bytes)
+503  788       3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN (49 bytes)
+503  783       2       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN (49 bytes)   made not entrant
+505  789 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN @ 10 (44 bytes)
+505  790       3       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)
+506  784       2       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)   made not entrant
+506  791       2       java.lang.invoke.LambdaForm$BasicType::basicTypeSlots (8 bytes)
+506  792       2       java.lang.invoke.InvokerBytecodeGenerator::emitLoadInsn (21 bytes)
+506  793       2       jdk.internal.org.objectweb.asm.Type::getTypeInternal (218 bytes)
+507  794   !   2       java.lang.invoke.MemberName::clone (14 bytes)
+509  795       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018400::invokeExact_MT (24 bytes)
+509  796       2       java.lang.invoke.MemberName::<init> (50 bytes)
+513  798 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::rqMul @ 37 (140 bytes)
+513  799       3       org.bouncycastle.pqc.math.ntru.Polynomial::rqMul (140 bytes)
+516  800       2       java.lang.invoke.LambdaForm$DMH/0x00007f0cf0001400::invokeVirtual (14 bytes)
+524  801       2       org.bouncycastle.util.Pack::intToLittleEndian (39 bytes)
+524  802       2       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation (1336 bytes)
+532  804       2       org.bouncycastle.crypto.digests.KeccakDigest::KeccakAbsorb (46 bytes)
+532  644 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::kMul @ 65 (570 bytes)
+537  642 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::kMul @ 65 (570 bytes)   made not entrant
+537  715 %     4       sun.security.provider.SHA::implCompress0 @ 133 (478 bytes)
+540  806       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018800::invoke (24 bytes)
+540  807       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018c00::invoke (24 bytes)
+546  805 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::kMul @ 383 (570 bytes)
+558  808       2       org.bouncycastle.util.Pack::longToLittleEndian (24 bytes)
+567  723   !   4       sun.security.provider.NativePRNG$RandomIO::implNextBytes (162 bytes)
+578  810       2       org.bouncycastle.crypto.digests.KeccakDigest::initSponge (92 bytes)
+592  812       2       org.bouncycastle.pqc.math.ntru.Polynomial::s3ToBytes (205 bytes)
+593  813       2       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq (53 bytes)
+597  814       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packTrinaryBytes (9 bytes)
+602  816       2       org.bouncycastle.crypto.digests.KeccakDigest::getDigestSize (8 bytes)
+605  817       2       java.lang.Math::min (12 bytes)
+609  818       2       org.bouncycastle.pqc.math.ntru.Polynomial::s3FromBytes (246 bytes)
+611  695   !   3       sun.security.provider.NativePRNG$RandomIO::implNextBytes (162 bytes)   made not entrant
+611  815 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN @ 10 (44 bytes)
+614  819       2       org.bouncycastle.pqc.math.ntru.HPSPolynomial::sqFromBytes (787 bytes)
+621  789 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN @ 10 (44 bytes)   made not entrant
+621  809       4       org.bouncycastle.pqc.math.ntru.Polynomial::kMul (570 bytes)
+625  821 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq @ 8 (53 bytes)
+627  822       3       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq (53 bytes)
+627  813       2       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq (53 bytes)   made not entrant
+633  823       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018400::invokeExact_MT (24 bytes)
+633  795       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018400::invokeExact_MT (24 bytes)   made not entrant
+661  824 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::s3ToBytes @ 16 (205 bytes)
+661  825       3       org.bouncycastle.pqc.math.ntru.Polynomial::s3ToBytes (205 bytes)
+662  812       2       org.bouncycastle.pqc.math.ntru.Polynomial::s3ToBytes (205 bytes)   made not entrant
+665  643       3       org.bouncycastle.pqc.math.ntru.Polynomial::kMul (570 bytes)   made not entrant
+665  733  s    4       sun.security.provider.SecureRandom::engineNextBytes (221 bytes)
+666  826 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::s3FromBytes @ 9 (246 bytes)
+669  827       2       org.bouncycastle.util.Arrays::copyOfRange (30 bytes)
+670  828       2       org.bouncycastle.crypto.digests.KeccakDigest::init (85 bytes)
+671  831 %     3       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation @ 151 (1336 bytes)
+672  830       2       org.bouncycastle.crypto.digests.KeccakDigest::absorb (183 bytes)
+672  829       2       org.bouncycastle.crypto.digests.KeccakDigest::update (8 bytes)
+682  832       2       org.bouncycastle.pqc.math.ntru.Polynomial::rqSumZeroFromBytes (58 bytes)
+683  833       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM (94 bytes)
+683  834       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt (319 bytes)
+685  835       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkR (85 bytes)
+685  836       2       org.bouncycastle.pqc.math.ntru.Polynomial::trinaryZqToZ3 (78 bytes)
+686  837       2       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 (97 bytes)
+695  838       1       org.bouncycastle.pqc.crypto.ntru.NTRUParameters::getParameterSet (5 bytes)
+696  700  s    3       sun.security.provider.SecureRandom::engineNextBytes (221 bytes)   made not entrant
+696  736       4       java.security.SecureRandom::next (61 bytes)
+698  840       2       org.bouncycastle.util.Arrays::getLength (41 bytes)
+699  841       1       java.util.concurrent.atomic.AtomicReference::get (5 bytes)
+699  842       1       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::prfKeyBytes (5 bytes)
+699  843       1       org.bouncycastle.pqc.crypto.ntru.NTRUKeyParameters::getParameters (5 bytes)
+699  696       3       java.security.SecureRandom::next (61 bytes)   made not entrant
+699  839 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::rqMul @ 37 (140 bytes)
+699  844       1       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::sharedKeyBytes (5 bytes)
+700  845       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::ntruCiphertextBytes (5 bytes)
+700  846       2       org.bouncycastle.crypto.digests.SHA3Digest::doFinal (13 bytes)
+701  850 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::rqSumZeroFromBytes @ 22 (58 bytes)
+701  848       2       org.bouncycastle.crypto.digests.KeccakDigest::padAndSwitchToSqueezingPhase (171 bytes)
+702  847       2       org.bouncycastle.crypto.digests.KeccakDigest::squeeze (141 bytes)
+702  851 %     3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM @ 10 (94 bytes)
+704  853 %     3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt @ 210 (319 bytes)
+705  852       3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM (94 bytes)
+705  833       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM (94 bytes)   made not entrant
+705  855 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 @ 9 (97 bytes)
+706  854 %     3       org.bouncycastle.pqc.math.ntru.HPSPolynomial::sqFromBytes @ 8 (787 bytes)
+708  856 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::trinaryZqToZ3 @ 8 (78 bytes)
+708  857 %     3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkR @ 4 (85 bytes)
+709  858       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018800::invoke (24 bytes)
+709  806       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018800::invoke (24 bytes)   made not entrant
+709  859       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018c00::invoke (24 bytes)
+709  807       2       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018c00::invoke (24 bytes)   made not entrant
+720  860       3       org.bouncycastle.pqc.math.ntru.Polynomial::s3FromBytes (246 bytes)
+720  818       2       org.bouncycastle.pqc.math.ntru.Polynomial::s3FromBytes (246 bytes)   made not entrant
+722  861       2       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::cmov (43 bytes)
+722  862       3       org.bouncycastle.pqc.math.ntru.Polynomial::rqSumZeroFromBytes (58 bytes)
+722  832       2       org.bouncycastle.pqc.math.ntru.Polynomial::rqSumZeroFromBytes (58 bytes)   made not entrant
+723  863 %     3       org.bouncycastle.crypto.digests.KeccakDigest::KeccakAbsorb @ 11 (46 bytes)
+723  864       3       org.bouncycastle.crypto.digests.KeccakDigest::KeccakAbsorb (46 bytes)
+723  804       2       org.bouncycastle.crypto.digests.KeccakDigest::KeccakAbsorb (46 bytes)   made not entrant
+724  865       3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt (319 bytes)
+724  834       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt (319 bytes)   made not entrant
+726  866       3       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 (97 bytes)
+726  837       2       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 (97 bytes)   made not entrant
+727  867       3       org.bouncycastle.pqc.math.ntru.Polynomial::trinaryZqToZ3 (78 bytes)
+727  836       2       org.bouncycastle.pqc.math.ntru.Polynomial::trinaryZqToZ3 (78 bytes)   made not entrant
+727  798 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::rqMul @ 37 (140 bytes)   made not entrant
+727  734 %     4       java.util.Arrays::fill @ 5 (21 bytes)
+727  868       3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkR (85 bytes)
+728  835       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkR (85 bytes)   made not entrant
+729  697 %     3       java.util.Arrays::fill @ 5 (21 bytes)   made not entrant
+729  869       4       org.bouncycastle.pqc.math.ntru.Polynomial::rqMul (140 bytes)
+730  870       3       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation (1336 bytes)
+731  802       2       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation (1336 bytes)   made not entrant
+742  871       2       org.bouncycastle.crypto.digests.KeccakDigest::absorbBits (90 bytes)
+744  873       2       org.bouncycastle.util.Pack::longToLittleEndian (31 bytes)
+744  872       2       org.bouncycastle.crypto.digests.KeccakDigest::doFinal (20 bytes)
+744  874       2       org.bouncycastle.crypto.digests.KeccakDigest::reset (9 bytes)
+744  875       2       org.bouncycastle.crypto.digests.KeccakDigest::ensureQueuePacked (49 bytes)
+756  799       3       org.bouncycastle.pqc.math.ntru.Polynomial::rqMul (140 bytes)   made not entrant
+756  737       4       java.util.Arrays::fill (21 bytes)
+757  706       3       java.util.Arrays::fill (21 bytes)   made not entrant
+757  811 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN @ 10 (49 bytes)
+757  876 %     3       org.bouncycastle.crypto.digests.KeccakDigest::initSponge @ 35 (92 bytes)
+757  877       3       org.bouncycastle.crypto.digests.KeccakDigest::initSponge (92 bytes)
+757  810       2       org.bouncycastle.crypto.digests.KeccakDigest::initSponge (92 bytes)   made not entrant
+763  878       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkCiphertext (53 bytes)
+763  879       2       org.bouncycastle.pqc.math.ntru.HPSPolynomial::lift (25 bytes)
+773  880       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::owcpaPublicKeyBytes (16 bytes)
+774  787 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN @ 10 (49 bytes)   made not entrant
+774  820       4       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)
+775  882       2       org.bouncycastle.pqc.crypto.ntru.NTRUSampling::<init> (10 bytes)
+776  883       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::owcpaSecretKeyBytes (12 bytes)
+776  884       2       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::<init> (22 bytes)
+778  885       2       org.bouncycastle.crypto.digests.SHA3Digest::<init> (12 bytes)
+778  886       2       org.bouncycastle.crypto.digests.KeccakDigest::cryptoServiceProperties (16 bytes)
+778  887       2       org.bouncycastle.crypto.digests.SHA3Digest::getAlgorithmName (23 bytes)
+778  888       2       org.bouncycastle.crypto.digests.Utils$DefaultPropertiesWithPRF::<init> (26 bytes)
+778  889       2       org.bouncycastle.crypto.CryptoServicesRegistrar::checkConstraints (16 bytes)
+778  890       2       org.bouncycastle.util.Arrays::clear (11 bytes)
+778  891       2       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::extractSecret (189 bytes)
+782  892       3       org.bouncycastle.pqc.math.ntru.HPSPolynomial::sqFromBytes (787 bytes)
+783  819       2       org.bouncycastle.pqc.math.ntru.HPSPolynomial::sqFromBytes (787 bytes)   made not entrant
+783  790       3       org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)   made not entrant
+783  881       4       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN (49 bytes)
+801  788       3       org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN (49 bytes)   made not entrant
+801  748       4       sun.security.provider.SecureRandom::updateState (81 bytes)
+804  717       3       sun.security.provider.SecureRandom::updateState (81 bytes)   made not entrant
+804  670       4       java.lang.Integer::rotateLeft (9 bytes)
+804  669       3       java.lang.Integer::rotateLeft (9 bytes)   made not entrant
+804  646       4       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::q (7 bytes)
+804  634       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::q (7 bytes)   made not entrant
+804  648       4       org.bouncycastle.pqc.math.ntru.Polynomial::modQ (6 bytes)
+804  645       3       org.bouncycastle.pqc.math.ntru.Polynomial::modQ (6 bytes)   made not entrant
+804  779       4       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packDegree (7 bytes)
+804  649       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packDegree (7 bytes)   made not entrant
+804  680       4       java.lang.Math::min (11 bytes)
+804   32       3       java.lang.Math::min (11 bytes)   made not entrant
+804  725       4       jdk.internal.misc.Unsafe::putIntUnaligned (14 bytes)
+805  602       3       jdk.internal.misc.Unsafe::putIntUnaligned (14 bytes)   made not entrant
+805  678       4       jdk.internal.util.Preconditions::checkFromIndexSize (25 bytes)
+805   36       3       jdk.internal.util.Preconditions::checkFromIndexSize (25 bytes)   made not entrant
+805  751       4       sun.security.provider.NativePRNG$RandomIO::ensureBufferValid (211 bytes)
+807  705       3       sun.security.provider.NativePRNG$RandomIO::ensureBufferValid (211 bytes)   made not entrant
+807  893 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq @ 8 (53 bytes)
+815  821 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq @ 8 (53 bytes)   made not entrant
+815  757   !   4       java.security.SecureRandom::nextBytes (46 bytes)
+816  702   !   3       java.security.SecureRandom::nextBytes (46 bytes)   made not entrant
+816  760       4       sun.security.provider.NativePRNG::engineNextBytes (8 bytes)
+816  703       3       sun.security.provider.NativePRNG::engineNextBytes (8 bytes)   made not entrant
+816  762   !   4       sun.security.provider.NativePRNG$RandomIO::getMixRandom (85 bytes)
+816  699   !   3       sun.security.provider.NativePRNG$RandomIO::getMixRandom (85 bytes)   made not entrant
+816  753       4       java.util.Random::nextInt (74 bytes)
+818  701       3       java.util.Random::nextInt (74 bytes)   made not entrant
+818  894       4       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq (53 bytes)
+825  822       3       org.bouncycastle.pqc.math.ntru.Polynomial::z3ToZq (53 bytes)   made not entrant
+826  667       4       java.lang.StringLatin1::indexOfChar (33 bytes)
+827  230       2       java.lang.StringLatin1::indexOfChar (33 bytes)   made not entrant
+827  895 %     4       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM @ 10 (94 bytes)
+833  851 %     3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM @ 10 (94 bytes)   made not entrant
+833  797       4       org.bouncycastle.util.Pack::littleEndianToInt (54 bytes)
+834  781       2       org.bouncycastle.util.Pack::littleEndianToInt (54 bytes)   made not entrant
+834  803       4       org.bouncycastle.util.Pack::littleEndianToLong (31 bytes)
+834  782       2       org.bouncycastle.util.Pack::littleEndianToLong (31 bytes)   made not entrant
+834  729       4       sun.security.provider.SHA::resetHashes (41 bytes)
+835  693       2       sun.security.provider.SHA::resetHashes (41 bytes)   made not entrant
+835  849       4       org.bouncycastle.util.Pack::intToLittleEndian (39 bytes)
+835  801       2       org.bouncycastle.util.Pack::intToLittleEndian (39 bytes)   made not entrant
+835  640 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::r2Inv @ 357 (476 bytes)
+836  896       3       org.bouncycastle.crypto.digests.SHA3Digest::checkBitLength (78 bytes)
+837  897       3       org.bouncycastle.crypto.digests.KeccakDigest::<init> (39 bytes)
+837  898       3       org.bouncycastle.crypto.digests.Utils::getDefaultProperties (24 bytes)
+841  906       3       java.lang.AbstractStringBuilder::<init> (39 bytes)
+841  222       2       java.lang.AbstractStringBuilder::<init> (39 bytes)   made not entrant
+868  908       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUHPSParameterSet::createPolynomial (9 bytes)
+868  786       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUHPSParameterSet::createPolynomial (9 bytes)   made not entrant
+894  909 %     3       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::cmov @ 10 (43 bytes)
+902  910       3       java.lang.String::<init> (98 bytes)
+903  258       2       java.lang.String::<init> (98 bytes)   made not entrant
+967  914       3       org.bouncycastle.crypto.digests.KeccakDigest::absorb (183 bytes)
+968  830       2       org.bouncycastle.crypto.digests.KeccakDigest::absorb (183 bytes)   made not entrant
+968  912       3       org.bouncycastle.util.Arrays::copyOfRange (30 bytes)
+968  827       2       org.bouncycastle.util.Arrays::copyOfRange (30 bytes)   made not entrant
+968  913       3       org.bouncycastle.crypto.digests.KeccakDigest::init (85 bytes)
+968  828       2       org.bouncycastle.crypto.digests.KeccakDigest::init (85 bytes)   made not entrant
+984  915       3       org.bouncycastle.util.Arrays::getLength (41 bytes)
+984  840       2       org.bouncycastle.util.Arrays::getLength (41 bytes)   made not entrant
+1007  903 %     4       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt @ 210 (319 bytes)
+1047  853 %     3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt @ 210 (319 bytes)   made not entrant
+1047  902 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 @ 9 (97 bytes)
+1057  855 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 @ 9 (97 bytes)   made not entrant
+1057  917       4       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt (319 bytes)
+1083  920       2       java.util.Arrays::copyOf (10 bytes)
+1084  921       2       java.lang.invoke.InvokerBytecodeGenerator::emitPushArgument (150 bytes)
+1084  922       3       jdk.internal.org.objectweb.asm.ByteVector::putUTF8 (144 bytes)
+1085  270       2       jdk.internal.org.objectweb.asm.ByteVector::putUTF8 (144 bytes)   made not entrant
+1086  923       3       jdk.internal.org.objectweb.asm.SymbolTable$Entry::<init> (17 bytes)
+1086  283       2       jdk.internal.org.objectweb.asm.SymbolTable$Entry::<init> (17 bytes)   made not entrant
+1086  924       2       jdk.internal.org.objectweb.asm.Frame::pop (42 bytes)
+1087  925       2       java.lang.invoke.LambdaForm$Name::<init> (19 bytes)
+1088  926     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLLI)J (native)   
+1088  927       2       jdk.internal.util.StrongReferenceKey::equals (28 bytes)
+1088  928     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLLIL)J (native)   (static)
+1088  929       2       jdk.internal.org.objectweb.asm.Type::getDescriptor (93 bytes)
+1088  930       2       jdk.internal.org.objectweb.asm.MethodWriter::visitAbstractType (8 bytes)
+1089  931       1       jdk.internal.org.objectweb.asm.MethodWriter::hasAsmInstructions (5 bytes)
+1089  932       2       jdk.internal.org.objectweb.asm.Handler::getExceptionTableSize (10 bytes)
+1089  933       2       jdk.internal.org.objectweb.asm.AnnotationWriter::putAnnotations (67 bytes)
+1089  934       2       java.util.ImmutableCollections$List12::get (35 bytes)
+1089  935     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLLLLI)J (native)   
+1089  936     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLLLLIL)J (native)   (static)
+1089  937   !   3       java.lang.ref.NativeReferenceQueue::poll (28 bytes)
+1090  178   !   2       java.lang.ref.NativeReferenceQueue::poll (28 bytes)   made not entrant
+1090  938       2       jdk.internal.org.objectweb.asm.ByteVector::<init> (13 bytes)
+1090  939       2       jdk.internal.org.objectweb.asm.Label::<init> (5 bytes)
+1090  940       2       java.lang.invoke.MethodType::insertParameterTypes (121 bytes)
+1092  946     n 0       java.lang.invoke.MethodHandle::linkToStatic(JLJLL)J (native)   (static)
+1092  947     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLJL)J (native)   
+1092  948     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLJLL)J (native)   (static)
+1092  943       2       java.lang.invoke.MethodTypeForm::canonicalize (59 bytes)
+1092  944       2       jdk.internal.util.ReferencedKeyMap::existingKey (32 bytes)
+1093  945       2       jdk.internal.util.ReferencedKeyMap::internKey (57 bytes)
+1093  942       2       jdk.internal.org.objectweb.asm.ByteVector::putByteArray (49 bytes)
+1093  950     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLJ)J (native)   
+1093  951     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLJL)J (native)   (static)
+1094  954     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLIJ)J (native)   
+1094  955     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLIJL)J (native)   (static)
+1095  957     n 0       java.lang.invoke.MethodHandle::invokeBasic(JLIJJ)J (native)   
+1095  958     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJLIJJL)J (native)   (static)
+1095  962     n 0       java.lang.invoke.MethodHandle::linkToStatic(JL)L (native)   (static)
+1095  956       2       jdk.internal.org.objectweb.asm.ByteVector::put11 (52 bytes)
+1095  959       2       java.lang.invoke.InvokerBytecodeGenerator::emitImplicitConversion (161 bytes)
+1096  960       2       java.lang.invoke.InvokerBytecodeGenerator::loadInsnOpcode (98 bytes)
+1096  953       2       java.lang.invoke.LambdaFormBuffer::ownedCount (7 bytes)
+1096  952       2       java.util.Arrays::rangeCheck (74 bytes)
+1096  949       2       jdk.internal.org.objectweb.asm.Frame::<init> (10 bytes)
+1096  941       2       jdk.internal.org.objectweb.asm.Label::resolve (219 bytes)
+1097  963       2       java.util.Arrays::fill (28 bytes)
+1097  964       2       java.lang.invoke.LambdaForm$Name::replaceNames (175 bytes)
+1099  968       2       jdk.internal.org.objectweb.asm.SymbolTable::addConstantNameAndType (137 bytes)
+1100  967       2       java.lang.invoke.InvokerBytecodeGenerator::getInternalName (103 bytes)
+1100  965       2       jdk.internal.org.objectweb.asm.Frame::setLocal (65 bytes)
+1100  970     n 0       java.lang.invoke.MethodHandle::linkToStatic(JJL)J (native)   (static)
+1100  971     n 0       java.lang.invoke.MethodHandle::invokeBasic(JJ)J (native)   
+1100  972     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LJJL)J (native)   (static)
+1101  975     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLLLLLLL)L (native)   (static)
+1102  977     n 0       java.lang.invoke.MethodHandle::invokeBasic(IJJ)J (native)   
+1102  978     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LIJJL)J (native)   (static)
+1102  979     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLLLLLL)L (native)   
+1102  969       2       jdk.internal.org.objectweb.asm.SymbolTable::hash (15 bytes)
+1102  966       2       jdk.internal.org.objectweb.asm.Frame::push (59 bytes)
+1103  973       2       jdk.internal.org.objectweb.asm.Frame::pop (53 bytes)
+1103  974       2       sun.invoke.util.Wrapper::isSubwordOrInt (20 bytes)
+1103  976   !   2       java.lang.invoke.MemberName$Factory::resolve (159 bytes)
+1103  980     n 0       java.lang.invoke.MethodHandle::linkToStatic(LLLLLLLLLL)L (native)   (static)
+1104  981       3       java.lang.invoke.MethodTypeForm::canonicalize (74 bytes)
+1104  279       2       java.lang.invoke.MethodTypeForm::canonicalize (74 bytes)   made not entrant
+1104  982       1       java.lang.invoke.DirectMethodHandle::internalMemberName (5 bytes)
+1104  983       2       java.util.ImmutableCollections$ListN::size (6 bytes)
+1104  984       2       java.lang.invoke.LambdaForm$Name::internArguments (62 bytes)
+1105  985     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLLLLLLL)L (native)   
+1105  986       3       java.lang.invoke.MethodType::hashCode (53 bytes)
+1105  266       2       java.lang.invoke.MethodType::hashCode (53 bytes)   made not entrant
+1105  987     n 0       java.lang.invoke.MethodHandle::invokeBasic(LLLIIJJ)L (native)   
+1105  988       2       sun.invoke.util.Wrapper::isDoubleWord (15 bytes)
+1105  989     n 0       java.lang.invoke.MethodHandle::linkToSpecial(LLLLIIJJL)L (native)   (static)
+1106  990       2       jdk.internal.org.objectweb.asm.SymbolTable::addConstantMemberReference (147 bytes)
+1107  991       2       jdk.internal.org.objectweb.asm.MethodWriter::visitAnnotation (40 bytes)
+1107  992       2       jdk.internal.org.objectweb.asm.AnnotationWriter::create (34 bytes)
+1120  993       2       java.lang.StringConcatHelper::newArray (40 bytes)
+1135  994       3       org.bouncycastle.crypto.digests.KeccakDigest::squeeze (141 bytes)
+1136  847       2       org.bouncycastle.crypto.digests.KeccakDigest::squeeze (141 bytes)   made not entrant
+1137  997       3       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::cmov (43 bytes)
+1137  861       2       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::cmov (43 bytes)   made not entrant
+1137  995       3       org.bouncycastle.crypto.digests.KeccakDigest::padAndSwitchToSqueezingPhase (171 bytes)
+1138  848       2       org.bouncycastle.crypto.digests.KeccakDigest::padAndSwitchToSqueezingPhase (171 bytes)   made not entrant
+1138  996       3       org.bouncycastle.util.Pack::longToLittleEndian (31 bytes)
+1138  873       2       org.bouncycastle.util.Pack::longToLittleEndian (31 bytes)   made not entrant
+1163  998       3       org.bouncycastle.crypto.digests.KeccakDigest::absorbBits (90 bytes)
+1163  871       2       org.bouncycastle.crypto.digests.KeccakDigest::absorbBits (90 bytes)   made not entrant
+1164  999       3       org.bouncycastle.crypto.digests.KeccakDigest::ensureQueuePacked (49 bytes)
+1164  875       2       org.bouncycastle.crypto.digests.KeccakDigest::ensureQueuePacked (49 bytes)   made not entrant
+1165 1000       3       org.bouncycastle.crypto.digests.KeccakDigest::doFinal (20 bytes)
+1165  872       2       org.bouncycastle.crypto.digests.KeccakDigest::doFinal (20 bytes)   made not entrant
+1198  865       3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::decrypt (319 bytes)   made not entrant
+1199  899 %     4       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation @ 151 (1336 bytes)
+1205  831 %     3       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation @ 151 (1336 bytes)   made not entrant
+1205  911       4       org.bouncycastle.crypto.digests.KeccakDigest::KeccakAbsorb (46 bytes)
+1206  864       3       org.bouncycastle.crypto.digests.KeccakDigest::KeccakAbsorb (46 bytes)   made not entrant
+1206  918       4       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 (97 bytes)
+1216  866       3       org.bouncycastle.pqc.math.ntru.Polynomial::rqToS3 (97 bytes)   made not entrant
+1216 1001       4       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation (1336 bytes)
+1221  870       3       org.bouncycastle.crypto.digests.KeccakDigest::KeccakPermutation (1336 bytes)   made not entrant
+1221  904 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::trinaryZqToZ3 @ 8 (78 bytes)
+1230  856 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::trinaryZqToZ3 @ 8 (78 bytes)   made not entrant
+1230  901 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::rqSumZeroFromBytes @ 22 (58 bytes)
+1236  850 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::rqSumZeroFromBytes @ 22 (58 bytes)   made not entrant
+1236  905       4       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM (94 bytes)
+1241  852       3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkM (94 bytes)   made not entrant
+1241  907 %     4       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkR @ 4 (85 bytes)
+1246 1004       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::owcpaBytes (16 bytes)
+1246  857 %     3       org.bouncycastle.pqc.crypto.ntru.NTRUOWCPA::checkR @ 4 (85 bytes)   made not entrant
+1246  919 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::s3FromBytes @ 9 (246 bytes)
+1255 1005       3       java.lang.Integer::stringSize (47 bytes)
+1255  400       2       java.lang.Integer::stringSize (47 bytes)   made not entrant
+1255 1006       3       java.lang.Integer::getChars (121 bytes)
+1256  401       2       java.lang.Integer::getChars (121 bytes)   made not entrant
+1258  826 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::s3FromBytes @ 9 (246 bytes)   made not entrant
+1258  916 %     4       org.bouncycastle.pqc.math.ntru.Polynomial::s3ToBytes @ 16 (205 bytes)
+1262  824 %     3       org.bouncycastle.pqc.math.ntru.Polynomial::s3ToBytes @ 16 (205 bytes)   made not entrant
+1262 1003       4       org.bouncycastle.pqc.math.ntru.HPSPolynomial::sqFromBytes (787 bytes)
+1269  892       3       org.bouncycastle.pqc.math.ntru.HPSPolynomial::sqFromBytes (787 bytes)   made not entrant
+1269 1002       4       org.bouncycastle.crypto.digests.KeccakDigest::initSponge (92 bytes)
+1272  877       3       org.bouncycastle.crypto.digests.KeccakDigest::initSponge (92 bytes)   made not entrant
+1272  900       4       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018400::invokeExact_MT (24 bytes)
+1273  823       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0018400::invokeExact_MT (24 bytes)   made not entrant
+1273  961       4       jdk.internal.org.objectweb.asm.SymbolTable::get (13 bytes)
+1273  250       2       jdk.internal.org.objectweb.asm.SymbolTable::get (13 bytes)   made not entrant
+1280 1007       1       java.util.concurrent.locks.AbstractOwnableSynchronizer::setExclusiveOwnerThread (6 bytes)
+1285 1008     n 0       java.lang.System::nanoTime (native)   (static)
+1287 1009       3       java.lang.String::valueOf (15 bytes)
+1302 1010       3       java.lang.String::checkBoundsBeginEnd (11 bytes)
+1338 1011       1       java.util.concurrent.locks.AbstractOwnableSynchronizer::getExclusiveOwnerThread (5 bytes)
+1342 1012       1       java.util.concurrent.locks.AbstractQueuedSynchronizer::getState (5 bytes)
+1342 1013       1       java.util.concurrent.locks.AbstractQueuedSynchronizer::setState (6 bytes)
+1346 1014       3       java.lang.StringLatin1::inflate (34 bytes)
+1357 1015       4       java.lang.invoke.DirectMethodHandle::internalMemberName (8 bytes)
+1357  718       2       java.lang.invoke.DirectMethodHandle::internalMemberName (8 bytes)   made not entrant
+1370 1016       4       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::cmov (43 bytes)
+1373  997       3       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::cmov (43 bytes)   made not entrant
+1373 1017       4       java.lang.AbstractStringBuilder::ensureCapacityInternal (54 bytes)
+1374  343       3       java.lang.AbstractStringBuilder::ensureCapacityInternal (54 bytes)   made not entrant
+1406 1018       4       java.lang.String::getBytes (44 bytes)
+1407  436       3       java.lang.String::getBytes (44 bytes)   made not entrant
+1407 1019       4       java.lang.AbstractStringBuilder::append (45 bytes)
+1410  447       3       java.lang.AbstractStringBuilder::append (45 bytes)   made not entrant
+1430 1020       3       org.bouncycastle.crypto.digests.SHA3Digest::getAlgorithmName (23 bytes)
+1430  887       2       org.bouncycastle.crypto.digests.SHA3Digest::getAlgorithmName (23 bytes)   made not entrant
+1430 1021       3       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::extractSecret (189 bytes)
+1431  891       2       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::extractSecret (189 bytes)   made not entrant
+1431 1022       4       org.bouncycastle.crypto.digests.KeccakDigest::padAndSwitchToSqueezingPhase (171 bytes)
+1434  995       3       org.bouncycastle.crypto.digests.KeccakDigest::padAndSwitchToSqueezingPhase (171 bytes)   made not entrant
+1449 1023       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (14 bytes)
+1449 1024       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)
+1509 1025       4       org.bouncycastle.util.Arrays::getLength (41 bytes)
+1509  915       3       org.bouncycastle.util.Arrays::getLength (41 bytes)   made not entrant
+1510 1026       4       org.bouncycastle.crypto.digests.KeccakDigest::init (85 bytes)
+1513  913       3       org.bouncycastle.crypto.digests.KeccakDigest::init (85 bytes)   made not entrant
+1543 1027       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packTrinaryBytes (9 bytes)
+1543  814       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packTrinaryBytes (9 bytes)   made not entrant
+1550 1028       4       org.bouncycastle.util.Pack::longToLittleEndian (31 bytes)
+1553  996       3       org.bouncycastle.util.Pack::longToLittleEndian (31 bytes)   made not entrant
+1590 1029       4       org.bouncycastle.crypto.digests.KeccakDigest::absorb (183 bytes)
+1595  914       3       org.bouncycastle.crypto.digests.KeccakDigest::absorb (183 bytes)   made not entrant
+1605 1030       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0004c00::invoke (32 bytes)
+1606 1031       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)
+1606 1032       3       java.lang.StringConcatHelper::prepend (22 bytes)
+1613 1033       4       java.lang.String::toString (2 bytes)
+1613  449       3       java.lang.String::toString (2 bytes)   made not entrant
+1613 1034       3       java.util.concurrent.locks.ReentrantLock$NonfairSync::initialTryLock (58 bytes)
+1613 1035       3       java.util.concurrent.locks.AbstractQueuedSynchronizer::compareAndSetState (13 bytes)
+1624 1036       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)
+1624 1037       3       java.lang.StringConcatHelper::mix (11 bytes)
+1648 1038       3       NtruTimingHarness::runBatch (385 bytes)
+1650 1039       3       java.lang.invoke.DelegatingMethodHandle$Holder::reinvoke_L (20 bytes)
+1650 1040       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)
+1650 1041       3       java.io.PrintWriter::ensureOpen (18 bytes)
+1674 1042       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::owcpaBytes (16 bytes)
+1675 1004       2       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::owcpaBytes (16 bytes)   made not entrant
+1787 1043       4       org.bouncycastle.crypto.digests.KeccakDigest::absorbBits (90 bytes)
+1788  998       3       org.bouncycastle.crypto.digests.KeccakDigest::absorbBits (90 bytes)   made not entrant
+1806 1044       3       java.lang.Long::stringSize (55 bytes)
+1806 1045       3       java.lang.Long::getChars (195 bytes)
+1853 1046       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0005c00::invoke (32 bytes)
+1853 1047       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)
+1853 1048       3       java.lang.StringConcatHelper::prepend (22 bytes)
+1853 1049       3       java.lang.StringConcatHelper::prepend (30 bytes)
+1876 1055       3       java.util.concurrent.locks.ReentrantLock::lock (8 bytes)
+1876 1050       3       java.lang.StringConcatHelper::mix (11 bytes)
+1877 1051       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001c000::invoke (32 bytes)
+1877 1052       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)
+1877 1053       3       java.lang.StringConcatHelper::prepend (22 bytes)
+1877 1054       3       java.lang.StringConcatHelper::prepend (30 bytes)
+1894 1056       4       org.bouncycastle.crypto.digests.KeccakDigest::doFinal (20 bytes)
+1907 1000       3       org.bouncycastle.crypto.digests.KeccakDigest::doFinal (20 bytes)   made not entrant
+1977 1057       4       java.lang.AbstractStringBuilder::append (55 bytes)
+1982  565       3       java.lang.AbstractStringBuilder::append (55 bytes)   made not entrant
+1984 1058       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)
+2034 1059       3       java.lang.invoke.DelegatingMethodHandle$Holder::reinvoke_L (20 bytes)
+2041 1060       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0005400::invoke (45 bytes)
+2048 1061       3       java.lang.invoke.DelegatingMethodHandle$Holder::reinvoke_L (20 bytes)
+2055 1062       4       org.bouncycastle.util.Arrays::copyOfRange (30 bytes)
+2057  912       3       org.bouncycastle.util.Arrays::copyOfRange (30 bytes)   made not entrant
+2067 1063       4       java.lang.String::<init> (98 bytes)
+2070  910       3       java.lang.String::<init> (98 bytes)   made not entrant
+2070 1064       4       java.lang.AbstractStringBuilder::<init> (39 bytes)
+2071  906       3       java.lang.AbstractStringBuilder::<init> (39 bytes)   made not entrant
+2096 1068       3       java.util.concurrent.locks.AbstractQueuedSynchronizer::release (19 bytes)
+2097 1069       3       java.util.concurrent.locks.ReentrantLock$Sync::tryRelease (51 bytes)
+2097 1067       3       java.util.concurrent.locks.ReentrantLock::unlock (10 bytes)
+2097 1065       3       jdk.internal.misc.InternalLock::lock (8 bytes)
+2097 1066       3       jdk.internal.misc.InternalLock::unlock (8 bytes)
+2100 1070       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0021800::linkToTargetMethod (19 bytes)
+2100 1077       3       java.util.concurrent.locks.AbstractQueuedSynchronizer::signalNext (34 bytes)
+2100 1073       3       java.io.BufferedWriter::ensureOpen (18 bytes)
+2100 1074       3       java.io.BufferedWriter::min (9 bytes)
+2100 1075       3       java.lang.String::getChars (55 bytes)
+2101 1076       3       java.lang.StringLatin1::getChars (12 bytes)
+2101 1078   !   3       java.io.BufferedWriter::write (82 bytes)
+2101 1071       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0021000::invoke (180 bytes)
+2101 1072       3       java.io.PrintWriter::print (9 bytes)
+2170 1079       4       org.bouncycastle.crypto.digests.SHA3Digest::checkBitLength (78 bytes)
+2170  896       3       org.bouncycastle.crypto.digests.SHA3Digest::checkBitLength (78 bytes)   made not entrant
+2310 1080       3       java.io.BufferedWriter::implWrite (100 bytes)
+2311 1081       3       java.io.BufferedWriter::growIfNeeded (63 bytes)
+2381 1082       4       org.bouncycastle.crypto.digests.KeccakDigest::<init> (39 bytes)
+2393  897       3       org.bouncycastle.crypto.digests.KeccakDigest::<init> (39 bytes)   made not entrant
+2529 1083       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0020400::invoke (68 bytes)
+2529 1084       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001ec00::invoke (64 bytes)
+2529 1085       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001e800::invoke (42 bytes)
+2529 1086       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (14 bytes)
+2530 1087       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001d000::invoke (47 bytes)
+2547 1088       4       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::extractSecret (189 bytes)
+2580 1021       3       org.bouncycastle.pqc.crypto.ntru.NTRUKEMExtractor::extractSecret (189 bytes)   made not entrant
+2654 1089       4       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packTrinaryBytes (9 bytes)
+2654 1027       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::packTrinaryBytes (9 bytes)   made not entrant
+2722 1090       4       java.lang.StringLatin1::inflate (34 bytes)
+2725 1014       3       java.lang.StringLatin1::inflate (34 bytes)   made not entrant
+2729 1091       4       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::owcpaBytes (16 bytes)
+2729 1042       3       org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::owcpaBytes (16 bytes)   made not entrant
+2967 1092       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001c400::invoke (45 bytes)
+2968 1093       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001a800::invoke (49 bytes)
+2968 1094       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001a400::invoke (45 bytes)
+2968 1095   !   3       java.io.PrintWriter::println (78 bytes)
+2969 1096   !   3       java.io.PrintWriter::write (82 bytes)
+2969 1097   !   3       java.io.PrintWriter::implWrite (36 bytes)
+2970 1098       3       java.io.PrintWriter::println (5 bytes)
+2970 1099   !   3       java.io.PrintWriter::newLine (63 bytes)
+3042 1100       4       java.lang.StringConcatHelper::prepend (37 bytes)
+3044  569       3       java.lang.StringConcatHelper::prepend (37 bytes)   made not entrant
+3343 1101       4       java.util.concurrent.locks.AbstractQueuedSynchronizer::compareAndSetState (13 bytes)
+3343 1035       3       java.util.concurrent.locks.AbstractQueuedSynchronizer::compareAndSetState (13 bytes)   made not entrant
+3389 1102   !   3       java.io.PrintWriter::implNewLine (48 bytes)
+3390 1103       3       java.lang.System::lineSeparator (4 bytes)
+3390 1104       3       java.io.Writer::write (11 bytes)
+4587 1105       4       java.lang.Integer::stringSize (47 bytes)
+4588 1005       3       java.lang.Integer::stringSize (47 bytes)   made not entrant
+5071 1106       4       NtruTimingHarness::runBatch (385 bytes)
+5075 1038       3       NtruTimingHarness::runBatch (385 bytes)   made not entrant
+6320 1107       4       java.lang.Integer::getChars (121 bytes)
+6322 1006       3       java.lang.Integer::getChars (121 bytes)   made not entrant
+6385 1108       4       java.lang.Long::stringSize (55 bytes)
+6386 1044       3       java.lang.Long::stringSize (55 bytes)   made not entrant
+6431 1109 %     3       java.lang.StringCoding::implEncodeAsciiArray @ 3 (47 bytes)
+6662 1110       4       java.lang.StringConcatHelper::stringOf (20 bytes)
+6663  594       3       java.lang.StringConcatHelper::stringOf (20 bytes)   made not entrant
+6811 1111       4       java.lang.StringConcatHelper::mix (27 bytes)
+6812  619       3       java.lang.StringConcatHelper::mix (27 bytes)   made not entrant
+7114 1112       3       java.lang.StringCoding::implEncodeAsciiArray (47 bytes)
+7256 1113       4       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (14 bytes)
+7257 1023       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (14 bytes)   made not entrant
+7270 1114       3       java.lang.StringConcatHelper::newString (67 bytes)
+7271  770       2       java.lang.StringConcatHelper::newString (67 bytes)   made not entrant
+7406 1115       4       java.lang.invoke.LambdaForm$MH/0x00007f0cf0004c00::invoke (32 bytes)
+7407 1030       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0004c00::invoke (32 bytes)   made not entrant
+7435 1116       3       java.lang.StringConcatHelper::newArray (40 bytes)
+7435  993       2       java.lang.StringConcatHelper::newArray (40 bytes)   made not entrant
+8474 1117       4       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)
+8475 1024       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)   made not entrant
+8624 1118       4       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)
+8624 1031       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)   made not entrant
+8819 1119       4       java.lang.Long::getChars (195 bytes)
+8821 1045       3       java.lang.Long::getChars (195 bytes)   made not entrant
+9833 1120 %     4       java.lang.StringCoding::implEncodeAsciiArray @ 3 (47 bytes)
+9838 1109 %     3       java.lang.StringCoding::implEncodeAsciiArray @ 3 (47 bytes)   made not entrant
+9846 1121       4       java.lang.StringConcatHelper::prepend (22 bytes)
+9847 1032       3       java.lang.StringConcatHelper::prepend (22 bytes)   made not entrant
+9971 1122       4       java.util.concurrent.locks.ReentrantLock$Sync::tryRelease (51 bytes)
+9972 1069       3       java.util.concurrent.locks.ReentrantLock$Sync::tryRelease (51 bytes)   made not entrant
+9996 1123       4       java.util.concurrent.locks.AbstractQueuedSynchronizer::signalNext (34 bytes)
+9996 1077       3       java.util.concurrent.locks.AbstractQueuedSynchronizer::signalNext (34 bytes)   made not entrant
+10397 1124       4       java.util.concurrent.locks.ReentrantLock$NonfairSync::initialTryLock (58 bytes)
+10398 1034       3       java.util.concurrent.locks.ReentrantLock$NonfairSync::initialTryLock (58 bytes)   made not entrant
+10476 1125       4       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)
+10477 1036       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)   made not entrant
+10501 1126       4       java.lang.invoke.DelegatingMethodHandle$Holder::reinvoke_L (20 bytes)
+10502 1039       3       java.lang.invoke.DelegatingMethodHandle$Holder::reinvoke_L (20 bytes)   made not entrant
+10519 1127       4       java.lang.StringCoding::implEncodeAsciiArray (47 bytes)
+10522 1112       3       java.lang.StringCoding::implEncodeAsciiArray (47 bytes)   made not entrant
+10705 1128       4       java.lang.invoke.LambdaForm$MH/0x00007f0cf0005c00::invoke (32 bytes)
+10706 1046       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf0005c00::invoke (32 bytes)   made not entrant
+10730 1129       4       java.lang.StringConcatHelper::mix (11 bytes)
+10732 1050       3       java.lang.StringConcatHelper::mix (11 bytes)   made not entrant
+10937 1130       4       java.lang.String::getChars (55 bytes)
+10939 1075       3       java.lang.String::getChars (55 bytes)   made not entrant
+10959 1131   !   4       java.io.BufferedWriter::write (82 bytes)
+10967 1078   !   3       java.io.BufferedWriter::write (82 bytes)   made not entrant
+12318 1132       4       java.lang.StringConcatHelper::mix (11 bytes)
+12319 1037       3       java.lang.StringConcatHelper::mix (11 bytes)   made not entrant
+12343 1133       4       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)
+12344 1040       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (17 bytes)   made not entrant
+12547 1134       4       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)
+12548 1047       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)   made not entrant
+12573 1135       4       java.lang.invoke.LambdaForm$MH/0x00007f0cf001c000::invoke (32 bytes)
+12573 1051       3       java.lang.invoke.LambdaForm$MH/0x00007f0cf001c000::invoke (32 bytes)   made not entrant
+14384 1136       4       java.lang.StringConcatHelper::prepend (22 bytes)
+14388 1048       3       java.lang.StringConcatHelper::prepend (22 bytes)   made not entrant
+14410 1137       4       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)
+14411 1052       3       java.lang.invoke.DirectMethodHandle$Holder::invokeStatic (21 bytes)   made not entrant
+14411 1138       4       java.lang.StringConcatHelper::prepend (22 bytes)
+14414 1053       3       java.lang.StringConcatHelper::prepend (22 bytes)   made not entrant
+14628 1139       1       java.nio.Buffer::position (5 bytes)
+17605 1140       4       jdk.internal.misc.Unsafe::allocateUninitializedArray (55 bytes)
+17606  597       3       jdk.internal.misc.Unsafe::allocateUninitializedArray (55 bytes)   made not entrant
+17619 1140       4       jdk.internal.misc.Unsafe::allocateUninitializedArray (55 bytes)   made not entrant
+18018 1141       4       jdk.internal.misc.Unsafe::allocateUninitializedArray0 (90 bytes)
+18019  655       3       jdk.internal.misc.Unsafe::allocateUninitializedArray0 (90 bytes)   made not entrant
+18035 1142       4       jdk.internal.misc.Unsafe::allocateUninitializedArray (55 bytes)

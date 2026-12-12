@@ -1,0 +1,1 @@
+CompileCommand: dontinline *Polynomial.* bool dontinline = true
