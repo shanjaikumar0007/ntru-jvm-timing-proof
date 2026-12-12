@@ -22,7 +22,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Run v1.85 Benchmark Matrix (JDK 21)
+      - name: Run v1.85 Benchmark Matrix (JDK 21, EpsilonGC)
         run: |
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
@@ -45,7 +45,8 @@ jobs:
               fi
               for K in $(seq 1 $K_MAX); do
                 java $FLAGS $DONTINLINE -XX:+PrintCompilation \
-                  -Xms4g -Xmx4g -XX:+UseG1GC -cp "bin185:lib/bcprov-1.85.jar" \
+                  -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                  -cp "bin185:lib/bcprov-1.85.jar" \
                   NtruTimingHarness "1.85" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_1.85_${MODE}_${TGT}_k${K}.txt"
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85_${MODE}_${TGT}.csv"
                 rm -f /tmp/tmp.csv
@@ -69,7 +70,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Run v1.86 Benchmark Matrix (JDK 21)
+      - name: Run v1.86 Benchmark Matrix (JDK 21, EpsilonGC)
         run: |
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
@@ -92,7 +93,8 @@ jobs:
               fi
               for K in $(seq 1 $K_MAX); do
                 java $FLAGS $DONTINLINE -XX:+PrintCompilation \
-                  -Xms4g -Xmx4g -XX:+UseG1GC -cp "bin186:lib/bcprov-1.86.jar" \
+                  -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                  -cp "bin186:lib/bcprov-1.86.jar" \
                   NtruTimingHarness "1.86" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_1.86_${MODE}_${TGT}_k${K}.txt"
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.86_${MODE}_${TGT}.csv"
                 rm -f /tmp/tmp.csv
@@ -116,9 +118,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Validation, Disassembly, Controls & Helpers-Only (JDK 21)
+      - name: Validation, Working hsdis Disassembly, Controls & Helpers-Only (JDK 21)
         run: |
-          sudo apt-get update && sudo apt-get install -y binutils-dev libiberty-dev build-essential wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
+          sudo apt-get update && sudo apt-get install -y build-essential autoconf wget unzip zip \
+            libx11-dev libxext-dev libxrender-dev libxrandr-dev libxtst-dev libxt-dev \
+            libcups2-dev libfontconfig1-dev libasound2-dev \
+            python3-pandas python3-numpy python3-scipy python3-matplotlib
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
           else
@@ -132,11 +137,22 @@ jobs:
           uname -a > logs/kernel_info.txt
           java -version 2> logs/jdk21_version.txt
 
-          wget -q https://raw.githubusercontent.com/openjdk/jdk/master/src/utils/hsdis/binutils/hsdis-binutils.c -O /tmp/hsdis.c
-          wget -q https://raw.githubusercontent.com/openjdk/jdk/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
-          printf '#define PACKAGE "hsdis"\n#define PACKAGE_VERSION "1.0"\n' > /tmp/config.h
-          sed -i 's/init_disassemble_info(dinfo, stream, fprintf_func);/init_disassemble_info(dinfo, stream, fprintf_func, (fprintf_styled_ftype)fprintf_func);/' /tmp/hsdis.c
-          gcc -fPIC -shared -O2 -I/tmp -I/usr/include/libiberty -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
+          # Official OpenJDK 21 hsdis build (avoids "bad native mach=architecture not set")
+          git clone --depth 1 --branch jdk-21+35 https://github.com/openjdk/jdk.git /tmp/jdk21-src
+          wget -q https://ftp.gnu.org/gnu/binutils/binutils-2.41.tar.xz -O /tmp/binutils-2.41.tar.xz
+          tar -xf /tmp/binutils-2.41.tar.xz -C /tmp
+          (
+            cd /tmp/jdk21-src
+            bash configure --with-hsdis=binutils --with-binutils-src=/tmp/binutils-2.41 --with-boot-jdk="$JAVA_HOME"
+            make build-hsdis
+          )
+          find /tmp/jdk21-src/build -name "hsdis-amd64.so" -exec cp {} lib/hsdis-amd64.so \;
+          export LD_LIBRARY_PATH="$PWD/lib:${LD_LIBRARY_PATH:-}"
+          java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly -version 2>&1 | head -n 40 > logs/hsdis_selftest.txt
+          if grep -q "bad native mach" logs/hsdis_selftest.txt; then
+            echo "ERROR: hsdis failed to initialize architecture"
+            exit 1
+          fi
 
           NTRU_CLASSES=$(jar tf lib/bcprov-1.85.jar | grep -E '^org/bouncycastle/pqc/(math|crypto)/ntru/.*\.class$' | sed 's/\.class$//; s/\//./g' | sort)
           echo "$NTRU_CLASSES" > logs/ntru_classes_185.txt
@@ -158,26 +174,25 @@ jobs:
           java -cp bin185patch:lib/bcprov-1.85-helpers-only.jar NtruTimingHarness 1.85-helpers-only C2 verify 0 0 /tmp/capsule_patch.bin > logs/verify_patch.txt
           java -cp bin186:lib/bcprov-1.86.jar NtruTimingHarness 1.86 C2 verify_interop 0 0 /tmp/capsule_185.bin >> logs/verify_186.txt
           java -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 verify_interop 0 0 /tmp/capsule_186.bin >> logs/verify_185.txt
-          H185=$(grep -o 'KAT_SHA256=[a-f0-9]*' logs/verify_185.txt)
-          H186=$(grep -o 'KAT_SHA256=[a-f0-9]*' logs/verify_186.txt)
-          HPATCH=$(grep -o 'KAT_SHA256=[a-f0-9]*' logs/verify_patch.txt)
+          H185=$(grep -o 'KAT_SHA256=[a-f0-9_]*' logs/verify_185.txt)
+          H186=$(grep -o 'KAT_SHA256=[a-f0-9_]*' logs/verify_186.txt)
+          HPATCH=$(grep -o 'KAT_SHA256=[a-f0-9_]*' logs/verify_patch.txt)
           test "$H185" = "$H186" && test "$H185" = "$HPATCH"
 
           java -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 macro_probe 0 0 /tmp/unused > logs/macro_probe.txt
           python3 scripts/analyze_and_plot.py --selftest > logs/stats_selftest.txt
 
-          export LD_LIBRARY_PATH=$PWD/lib:$LD_LIBRARY_PATH
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly \
             -XX:CompileCommand=dontinline,*Polynomial.* \
             -XX:CompileCommand=print,*Polynomial.mod3* \
             -XX:CompileCommand=print,*Polynomial.modQ* \
-            -XX:-TieredCompilation -Xms4g -Xmx4g -XX:+UseG1GC \
+            -XX:-TieredCompilation -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
             -cp bin185:lib/bcprov-1.85.jar NtruTimingHarness 1.85 C2 printasm 0 0 /tmp/unused > logs/asm_v185_c2.txt 2>&1
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly \
             -XX:CompileCommand=dontinline,*Polynomial.* \
             -XX:CompileCommand=print,*Polynomial.mod3* \
             -XX:CompileCommand=print,*Polynomial.modQ* \
-            -XX:-TieredCompilation -Xms4g -Xmx4g -XX:+UseG1GC \
+            -XX:-TieredCompilation -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
             -cp bin186:lib/bcprov-1.86.jar NtruTimingHarness 1.86 C2 printasm 0 0 /tmp/unused > logs/asm_v186_c2.txt 2>&1
 
           awk '/org\.bouncycastle\.pqc\.math\.ntru\.(HPS)?Polynomial::modQ/,/^\[/ {print}' logs/asm_v185_c2.txt > logs/asm_v185_modQ_block.txt
@@ -189,7 +204,7 @@ jobs:
             for MODE in INT TIERED; do
               FLAGS=$([ "$MODE" = "INT" ] && echo "-Xint" || echo "")
               for K in $(seq 1 $K_MAX); do
-                java $FLAGS -Xms4g -Xmx4g -XX:+UseG1GC \
+                java $FLAGS -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
                   -cp bin185:lib/bcprov-1.85.jar \
                   NtruTimingHarness 1.85 "$MODE" "$CTRL" "$K" "$S_MAX" /tmp/tmp.csv
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85_${MODE}_${CTRL}.csv"
@@ -200,7 +215,7 @@ jobs:
 
           for TGT in decaps keyvar; do
             for K in $(seq 1 $K_MAX); do
-              java -XX:-TieredCompilation -Xms4g -Xmx4g -XX:+UseG1GC \
+              java -XX:-TieredCompilation -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
                 -cp "bin185patch:lib/bcprov-1.85-helpers-only.jar" \
                 NtruTimingHarness "1.85-helpers-only" "C2" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85-helpers-only_C2_${TGT}.csv"
@@ -226,7 +241,7 @@ jobs:
             JAR="lib/bcprov-${VER}.jar"
             for K in $(seq 1 $K_MAX); do
               java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
-                -Xms4g -Xmx4g -XX:+UseG1GC -cp "$BIN:$JAR" \
+                -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
                 NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="17" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/17_${VER}_C2_mod3.csv"
               rm -f /tmp/tmp.csv
@@ -251,7 +266,7 @@ jobs:
             JAR="lib/bcprov-${VER}.jar"
             for K in $(seq 1 $K_MAX); do
               java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
-                -Xms4g -Xmx4g -XX:+UseG1GC -cp "$BIN:$JAR" \
+                -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
                 NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="25" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/25_${VER}_C2_mod3.csv"
               rm -f /tmp/tmp.csv
@@ -294,5 +309,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add "$OUT_DIR" logs/
-          git commit -m "Add $OUT_DIR logs, target PrintAssembly blocks, and benchmark results" || exit 0
+          git commit -m "Add $OUT_DIR logs, working hsdis assembly, and ntruhps2048509 replication results" || exit 0
           git push
