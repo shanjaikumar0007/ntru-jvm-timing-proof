@@ -19,6 +19,23 @@ def ncp_for_power(df_val, t_crit=4.5, target_power=0.80):
         hi += 1.0
     return optimize.brentq(lambda x: power_fn(x) - target_power, lo, hi, xtol=1e-9)
 
+def get_batch_size(mode, target):
+    if target in ("modQ", "mod3"):
+        return 64
+    if target in ("decaps", "keyvar"):
+        return 1 if mode == "INT" else 8
+    return 1
+
+def apply_bh_fdr(df_in):
+    out = df_in.sort_values("p_val").reset_index(drop=True)
+    M = len(out)
+    if M == 0:
+        out["p_adj_bh"] = []
+        return out
+    raw_bh = (out["p_val"] * M / (np.arange(M) + 1))[::-1]
+    out["p_adj_bh"] = np.minimum(np.minimum.accumulate(raw_bh)[::-1], 1.0)
+    return out
+
 if len(sys.argv) > 1 and sys.argv[1] == "--selftest":
     ncp80 = ncp_for_power(9, t_crit=4.5, target_power=0.80)
     ncp90 = ncp_for_power(9, t_crit=4.5, target_power=0.90)
@@ -59,6 +76,7 @@ for (jdk, ver, mode, tgt), grp in df.groupby(["jdk", "version", "mode", "target"
     if not (counts_per_launch == expected_samples).all():
         raise ValueError(f"Incomplete sample counts per launch for {(jdk,ver,mode,tgt)}: {counts_per_launch.to_dict()}")
 
+    bsz = get_batch_size(mode, tgt)
     launch_means = grp.groupby("launch")[["d0", "d1"]].mean()
     diffs = launch_means["d0"] - launch_means["d1"]
     mean_d0, med_d0, sd_d0 = grp["d0"].mean(), grp["d0"].median(), grp["d0"].std(ddof=1)
@@ -108,24 +126,28 @@ for (jdk, ver, mode, tgt), grp in df.groupby(["jdk", "version", "mode", "target"
             break
 
     rows.append({
-        "jdk": jdk, "version": ver, "mode": mode, "target": tgt,
-        "mean_d0": round(mean_d0, 1), "med_d0": round(med_d0, 1), "sd_d0": round(sd_d0, 1),
-        "mean_d1": round(mean_d1, 1), "med_d1": round(med_d1, 1), "sd_d1": round(sd_d1, 1),
-        "delta": round(delta, 1), "ci95_low": round(ci_low, 2), "ci95_high": round(ci_high, 2),
-        "sd_delta": round(sd_delta, 2), "t_pooled": round(t_pooled, 2), "t_cluster": round(t_cluster, 2),
+        "jdk": jdk, "version": ver, "mode": mode, "target": tgt, "batch_size": bsz,
+        "mean_d0_batch_ns": round(mean_d0, 1), "med_d0_batch_ns": round(med_d0, 1), "sd_d0_batch_ns": round(sd_d0, 1),
+        "mean_d1_batch_ns": round(mean_d1, 1), "med_d1_batch_ns": round(med_d1, 1), "sd_d1_batch_ns": round(sd_d1, 1),
+        "delta_batch_ns": round(delta, 1),
+        "mean_d0_per_call_ns": round(mean_d0 / bsz, 2),
+        "mean_d1_per_call_ns": round(mean_d1 / bsz, 2),
+        "delta_per_call_ns": round(delta / bsz, 2),
+        "ci95_batch_low": round(ci_low, 2), "ci95_batch_high": round(ci_high, 2),
+        "sd_delta_batch_ns": round(sd_delta, 2), "t_pooled": round(t_pooled, 2), "t_cluster": round(t_cluster, 2),
         "d_ks": round(d_ks, 3), "cohen_d": round(cohen_d, 3), "paired_d": round(paired_d, 3),
-        "p99_ns": round(p99_all, 1), "mde_thresh45_ns": round(mde_thresh_45, 3),
-        "mde_power80_45_ns": round(mde_power80_45, 3), "mde_power90_45_ns": round(mde_power90_45, 3),
+        "p99_batch_ns": round(p99_all, 1),
+        "mde_thresh45_batch_ns": round(mde_thresh_45, 3),
+        "mde_power80_45_batch_ns": round(mde_power80_45, 3),
+        "mde_power80_45_per_call_ns": round(mde_power80_45 / bsz, 3),
+        "mde_power90_45_batch_ns": round(mde_power90_45, 3),
         "mtd_45_first": mtd_first, "mtd_45_confirm": mtd_confirm, "p_val": p_val
     })
 
-res = pd.DataFrame(rows).sort_values("p_val").reset_index(drop=True)
-M = len(res)
-raw_bh = (res["p_val"] * M / (np.arange(M) + 1))[::-1]
-res["p_adj_bh"] = np.minimum(np.minimum.accumulate(raw_bh)[::-1], 1.0)
-res.to_csv(f"{out_dir}/summary_tables.csv", index=False)
+res_all = apply_bh_fdr(pd.DataFrame(rows))
+res_all.to_csv(f"{out_dir}/summary_tables.csv", index=False)
 pd.DataFrame(traj_rows).to_csv(f"{out_dir}/checkpoints_trajectory.csv", index=False)
-print(res.to_string(index=False))
+print(res_all.to_string(index=False))
 
 for (jdk, ver, mode, tgt), grp in df.groupby(["jdk", "version", "mode", "target"]):
     fig, ax = plt.subplots(figsize=(6.5, 4.0))
@@ -137,8 +159,8 @@ for (jdk, ver, mode, tgt), grp in df.groupby(["jdk", "version", "mode", "target"
     ax.hist(d1_sub, bins=60, density=True, alpha=0.45, color="#d62728", label=f"D1 Mean={grp['d1'].mean():.1f} ns")
     ax.axvline(grp["d0"].mean(), color="#1f77b4", linestyle="--", linewidth=1.5)
     ax.axvline(grp["d1"].mean(), color="#d62728", linestyle="--", linewidth=1.5)
-    ax.set_title(f"JDK {jdk} | BC v{ver} | {mode} | {tgt}")
-    ax.set_xlabel("Execution Time (ns)")
+    ax.set_title(f"JDK {jdk} | BC v{ver} | {mode} | {tgt} (batch={get_batch_size(mode, tgt)})")
+    ax.set_xlabel("Batch Execution Time (ns)")
     ax.set_ylabel("Density")
     ax.legend(loc="upper right")
     plt.tight_layout()
@@ -150,7 +172,7 @@ fig, ax = plt.subplots(figsize=(7.5, 4.5))
 for (jdk, ver, mode, tgt), tgrp in traj_df[(traj_df["jdk"].astype(str) == "21") & (traj_df["mode"] == "C2") & (traj_df["target"].isin(["modQ", "mod3", "decaps"]))].groupby(["jdk", "version", "mode", "target"]):
     ax.plot(tgrp["n_total"], tgrp["abs_t_cluster"], label=f"v{ver} {tgt}")
 ax.axhline(4.5, color="black", linestyle="--", label="Threshold |t|=4.5")
-ax.set_xlabel("Total Traces per Class (n)")
+ax.set_xlabel("Total Batch Traces per Class (n)")
 ax.set_ylabel("|t_cluster(n)|")
 ax.set_title("Sequential Detection Trajectories (OpenJDK 21 C2)")
 ax.legend()
@@ -158,16 +180,16 @@ plt.tight_layout()
 plt.savefig(f"{out_dir}/figures/fig6_trajectories.png", dpi=300)
 plt.close()
 
-cjdk = res[(res["mode"] == "C2") & (res["target"] == "mod3")].sort_values(["version", "jdk"])
+cjdk = res_all[(res_all["mode"] == "C2") & (res_all["target"] == "mod3")].sort_values(["version", "jdk"])
 if len(cjdk) > 0:
     fig, ax = plt.subplots(figsize=(7.0, 4.0))
     y_pos = np.arange(len(cjdk))
     labels = [f"JDK {r.jdk} (v{r.version})" for r in cjdk.itertuples()]
-    ax.errorbar(cjdk["delta"], y_pos, xerr=[cjdk["delta"] - cjdk["ci95_low"], cjdk["ci95_high"] - cjdk["delta"]], fmt="o", capsize=4)
+    ax.errorbar(cjdk["delta_batch_ns"], y_pos, xerr=[cjdk["delta_batch_ns"] - cjdk["ci95_batch_low"], cjdk["ci95_batch_high"] - cjdk["delta_batch_ns"]], fmt="o", capsize=4)
     ax.axvline(0, color="black", linestyle="--")
     ax.set_yticks(y_pos)
     ax.set_yticklabels(labels)
-    ax.set_xlabel("Mean Timing Difference Δ (ns) with 95% CI")
+    ax.set_xlabel("Mean Batch Timing Difference Δ (ns) with 95% CI")
     ax.set_title("Cross-JDK C2 mod3 Timing Comparison")
     plt.tight_layout()
     plt.savefig(f"{out_dir}/figures/fig7_cross_jdk.png", dpi=300)
