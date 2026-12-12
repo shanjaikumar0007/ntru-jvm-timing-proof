@@ -1,26 +1,26 @@
-Compiled method (c2) 1304  334 %           org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN @ 10 (44 bytes)
- total in heap  [0x00007f3f84920190,0x00007f3f84920890] = 1792
- relocation     [0x00007f3f849202e8,0x00007f3f84920310] = 40
- main code      [0x00007f3f84920320,0x00007f3f84920648] = 808
- stub code      [0x00007f3f84920648,0x00007f3f84920660] = 24
- oops           [0x00007f3f84920660,0x00007f3f84920668] = 8
- metadata       [0x00007f3f84920668,0x00007f3f84920670] = 8
- scopes data    [0x00007f3f84920670,0x00007f3f849206d8] = 104
- scopes pcs     [0x00007f3f849206d8,0x00007f3f84920878] = 416
- dependencies   [0x00007f3f84920878,0x00007f3f84920880] = 8
- nul chk table  [0x00007f3f84920880,0x00007f3f84920890] = 16
+Compiled method (c2) 1055  312 %           org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN @ 10 (44 bytes)
+ total in heap  [0x00007f18ec351f90,0x00007f18ec352818] = 2184
+ relocation     [0x00007f18ec3520e8,0x00007f18ec352118] = 48
+ main code      [0x00007f18ec352120,0x00007f18ec3525d0] = 1200
+ stub code      [0x00007f18ec3525d0,0x00007f18ec3525e8] = 24
+ oops           [0x00007f18ec3525e8,0x00007f18ec3525f0] = 8
+ metadata       [0x00007f18ec3525f0,0x00007f18ec3525f8] = 8
+ scopes data    [0x00007f18ec3525f8,0x00007f18ec352660] = 104
+ scopes pcs     [0x00007f18ec352660,0x00007f18ec352800] = 416
+ dependencies   [0x00007f18ec352800,0x00007f18ec352808] = 8
+ nul chk table  [0x00007f18ec352808,0x00007f18ec352818] = 16
 
 [Disassembly]
-Compiled method (c2) 1313  336             org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)
- total in heap  [0x00007f3f84932410,0x00007f3f84932ad0] = 1728
- relocation     [0x00007f3f84932568,0x00007f3f84932588] = 32
- main code      [0x00007f3f849325a0,0x00007f3f84932870] = 720
- stub code      [0x00007f3f84932870,0x00007f3f84932888] = 24
- oops           [0x00007f3f84932888,0x00007f3f84932890] = 8
- metadata       [0x00007f3f84932890,0x00007f3f849328a8] = 24
- scopes data    [0x00007f3f849328a8,0x00007f3f84932920] = 120
- scopes pcs     [0x00007f3f84932920,0x00007f3f84932ab0] = 400
- dependencies   [0x00007f3f84932ab0,0x00007f3f84932ab8] = 8
- nul chk table  [0x00007f3f84932ab8,0x00007f3f84932ad0] = 24
+Compiled method (c2) 1081  314             org.bouncycastle.pqc.math.ntru.Polynomial::modQPhiN (44 bytes)
+ total in heap  [0x00007f18ec34b090,0x00007f18ec34b890] = 2048
+ relocation     [0x00007f18ec34b1e8,0x00007f18ec34b210] = 40
+ main code      [0x00007f18ec34b220,0x00007f18ec34b630] = 1040
+ stub code      [0x00007f18ec34b630,0x00007f18ec34b648] = 24
+ oops           [0x00007f18ec34b648,0x00007f18ec34b650] = 8
+ metadata       [0x00007f18ec34b650,0x00007f18ec34b668] = 24
+ scopes data    [0x00007f18ec34b668,0x00007f18ec34b6e0] = 120
+ scopes pcs     [0x00007f18ec34b6e0,0x00007f18ec34b870] = 400
+ dependencies   [0x00007f18ec34b870,0x00007f18ec34b878] = 8
+ nul chk table  [0x00007f18ec34b878,0x00007f18ec34b890] = 24
 
 [Disassembly]
