@@ -22,7 +22,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Run v1.85 Benchmark Matrix (JDK 21, EpsilonGC)
+      - name: Run v1.85 Benchmark Matrix (JDK 21)
         run: |
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
@@ -41,12 +41,14 @@ jobs:
               if [ "$MODE" = "C1" ]; then FLAGS="-XX:TieredStopAtLevel=1"; fi
               if [ "$MODE" = "C2" ]; then FLAGS="-XX:-TieredCompilation"; fi
               DONTINLINE=""
+              GC_FLAGS="-XX:+UseG1GC"
               if [ "$TGT" = "modQ" ] || [ "$TGT" = "mod3" ]; then
                 DONTINLINE="-XX:CompileCommand=dontinline,*Polynomial.*"
+                GC_FLAGS="-XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC"
               fi
               for K in $(seq 1 $K_MAX); do
                 java $FLAGS $DONTINLINE -XX:+PrintCompilation \
-                  -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                  -Xms6g -Xmx6g $GC_FLAGS \
                   -cp "bin185:lib/bcprov-1.85.jar" \
                   NtruTimingHarness "1.85" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_1.85_${MODE}_${TGT}_k${K}.txt"
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85_${MODE}_${TGT}.csv"
@@ -71,7 +73,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Run v1.86 Benchmark Matrix (JDK 21, EpsilonGC)
+      - name: Run v1.86 Benchmark Matrix (JDK 21)
         run: |
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
@@ -90,12 +92,14 @@ jobs:
               if [ "$MODE" = "C1" ]; then FLAGS="-XX:TieredStopAtLevel=1"; fi
               if [ "$MODE" = "C2" ]; then FLAGS="-XX:-TieredCompilation"; fi
               DONTINLINE=""
+              GC_FLAGS="-XX:+UseG1GC"
               if [ "$TGT" = "modQ" ] || [ "$TGT" = "mod3" ]; then
                 DONTINLINE="-XX:CompileCommand=dontinline,*Polynomial.*"
+                GC_FLAGS="-XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC"
               fi
               for K in $(seq 1 $K_MAX); do
                 java $FLAGS $DONTINLINE -XX:+PrintCompilation \
-                  -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                  -Xms6g -Xmx6g $GC_FLAGS \
                   -cp "bin186:lib/bcprov-1.86.jar" \
                   NtruTimingHarness "1.86" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_1.86_${MODE}_${TGT}_k${K}.txt"
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.86_${MODE}_${TGT}.csv"
@@ -213,7 +217,7 @@ jobs:
 
           for TGT in decaps keyvar; do
             for K in $(seq 1 $K_MAX); do
-              java -XX:-TieredCompilation -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+              java -XX:-TieredCompilation -Xms6g -Xmx6g -XX:+UseG1GC \
                 -cp "bin185patch:lib/bcprov-1.85-helpers-only.jar" \
                 NtruTimingHarness "1.85-helpers-only" "C2" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85-helpers-only_C2_${TGT}.csv"
