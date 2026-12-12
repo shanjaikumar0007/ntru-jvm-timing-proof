@@ -120,7 +120,7 @@ jobs:
           java-version: '21'
       - name: Validation, Working hsdis Disassembly, Controls & Helpers-Only (JDK 21)
         run: |
-          sudo apt-get update && sudo apt-get install -y binutils-dev libiberty-dev build-essential wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
+          sudo apt-get update && sudo apt-get install -y llvm-18-dev build-essential wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
           else
@@ -134,29 +134,13 @@ jobs:
           uname -a > logs/kernel_info.txt
           java -version 2> logs/jdk21_version.txt
 
-          # Build hsdis-amd64.so with valid binutils 2.42 styled-fprintf wrapper and explicit x86-64 macros
-          wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/binutils/hsdis-binutils.c -O /tmp/hsdis_raw.c
+          # Build hsdis-amd64.so using OpenJDK 21's official LLVM backend
+          wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/llvm/hsdis-llvm.cpp -O /tmp/hsdis-llvm.cpp
           wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
-          printf '#define PACKAGE "hsdis"\n#define PACKAGE_VERSION "1.0"\n' > /tmp/config.h
-          cat << 'EOF' > /tmp/hsdis.c
-          #include <stdarg.h>
-          #include <stdio.h>
-          #include <dis-asm.h>
-          static int hsdis_styled_printf(void *stream, enum disassembler_style style, const char *fmt, ...) {
-              (void)style;
-              va_list args;
-              va_start(args, fmt);
-              int r = vfprintf((FILE *)stream, fmt, args);
-              va_end(args);
-              return r;
-          }
-          #include "/tmp/hsdis_raw.c"
-          EOF
-          sed -i 's/init_disassemble_info(dinfo, stream, fprintf_func);/init_disassemble_info(dinfo, stream, fprintf_func, hsdis_styled_printf);/' /tmp/hsdis_raw.c
-          gcc -fPIC -shared -O2 \
-            -DLIBARCH_amd64 -DLIBARCH="\"amd64\"" -DFMT_CODE="\"i386:x86-64\"" \
-            -I/tmp -I/usr/include/libiberty -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" \
-            /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
+          g++ -fPIC -shared -O2 \
+            -I/tmp -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" $(llvm-config-18 --cxxflags) \
+            /tmp/hsdis-llvm.cpp $(llvm-config-18 --ldflags --libs all --system-libs) \
+            -o lib/hsdis-amd64.so
 
           export LD_LIBRARY_PATH="$PWD/lib:${LD_LIBRARY_PATH:-}"
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly -version 2>&1 | head -n 40 > logs/hsdis_selftest.txt
