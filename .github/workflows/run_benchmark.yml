@@ -120,7 +120,10 @@ jobs:
           java-version: '21'
       - name: Validation, Working hsdis Disassembly, Controls & Helpers-Only (JDK 21)
         run: |
-          sudo apt-get update && sudo apt-get install -y binutils-dev libiberty-dev build-essential wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
+          sudo apt-get update && sudo apt-get install -y build-essential autoconf wget unzip zip \
+            libx11-dev libxext-dev libxrender-dev libxrandr-dev libxtst-dev libxt-dev \
+            libcups2-dev libfontconfig1-dev libasound2-dev \
+            python3-pandas python3-numpy python3-scipy python3-matplotlib
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
           else
@@ -134,16 +137,16 @@ jobs:
           uname -a > logs/kernel_info.txt
           java -version 2> logs/jdk21_version.txt
 
-          # Fast, deterministic hsdis-amd64.so build with explicit x86-64 architecture macros
-          wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/binutils/hsdis-binutils.c -O /tmp/hsdis.c
-          wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
-          printf '#define PACKAGE "hsdis"\n#define PACKAGE_VERSION "1.0"\n' > /tmp/config.h
-          sed -i 's/init_disassemble_info(dinfo, stream, fprintf_func);/init_disassemble_info(dinfo, stream, fprintf_func, (fprintf_styled_ftype)fprintf_func);/' /tmp/hsdis.c
-          gcc -fPIC -shared -O2 \
-            -DLIBARCH_amd64 -DLIBARCH="\"amd64\"" -DFMT_CODE="\"i386:x86-64\"" \
-            -I/tmp -I/usr/include/libiberty -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" \
-            /tmp/hsdis.c -lbfd -lopcodes -liberty -ldl -o lib/hsdis-amd64.so
-
+          # Official OpenJDK 21 hsdis build with binutils-2.39 (avoids both mach= error and styled-fprintf SIGABRT)
+          git clone --depth 1 --branch jdk-21+35 https://github.com/openjdk/jdk.git /tmp/jdk21-src
+          wget -q https://ftp.gnu.org/gnu/binutils/binutils-2.39.tar.xz -O /tmp/binutils-2.39.tar.xz
+          tar -xf /tmp/binutils-2.39.tar.xz -C /tmp
+          (
+            cd /tmp/jdk21-src
+            bash configure --with-hsdis=binutils --with-binutils-src=/tmp/binutils-2.39 --with-boot-jdk="$JAVA_HOME"
+            make build-hsdis
+          )
+          find /tmp/jdk21-src/build -name "hsdis-amd64.so" -exec cp {} lib/hsdis-amd64.so \;
           export LD_LIBRARY_PATH="$PWD/lib:${LD_LIBRARY_PATH:-}"
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly -version 2>&1 | head -n 40 > logs/hsdis_selftest.txt
           if grep -q "bad native mach" logs/hsdis_selftest.txt; then
