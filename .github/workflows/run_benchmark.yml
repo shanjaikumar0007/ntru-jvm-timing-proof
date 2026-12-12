@@ -46,7 +46,7 @@ jobs:
               fi
               for K in $(seq 1 $K_MAX); do
                 java $FLAGS $DONTINLINE -XX:+PrintCompilation \
-                  -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                  -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
                   -cp "bin185:lib/bcprov-1.85.jar" \
                   NtruTimingHarness "1.85" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_1.85_${MODE}_${TGT}_k${K}.txt"
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85_${MODE}_${TGT}.csv"
@@ -95,7 +95,7 @@ jobs:
               fi
               for K in $(seq 1 $K_MAX); do
                 java $FLAGS $DONTINLINE -XX:+PrintCompilation \
-                  -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                  -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
                   -cp "bin186:lib/bcprov-1.86.jar" \
                   NtruTimingHarness "1.86" "$MODE" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv > "logs/comp_21_1.86_${MODE}_${TGT}_k${K}.txt"
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.86_${MODE}_${TGT}.csv"
@@ -200,8 +200,9 @@ jobs:
           for CTRL in ctrl_neg ctrl_pos; do
             for MODE in INT TIERED; do
               FLAGS=$([ "$MODE" = "INT" ] && echo "-Xint" || echo "")
+              GC_FLAGS=$([ "$CTRL" = "ctrl_pos" ] && echo "-XX:+UseG1GC" || echo "-XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC")
               for K in $(seq 1 $K_MAX); do
-                java $FLAGS -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+                java $FLAGS -Xms6g -Xmx6g $GC_FLAGS \
                   -cp bin185:lib/bcprov-1.85.jar \
                   NtruTimingHarness 1.85 "$MODE" "$CTRL" "$K" "$S_MAX" /tmp/tmp.csv
                 awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85_${MODE}_${CTRL}.csv"
@@ -212,7 +213,7 @@ jobs:
 
           for TGT in decaps keyvar; do
             for K in $(seq 1 $K_MAX); do
-              java -XX:-TieredCompilation -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
+              java -XX:-TieredCompilation -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC \
                 -cp "bin185patch:lib/bcprov-1.85-helpers-only.jar" \
                 NtruTimingHarness "1.85-helpers-only" "C2" "$TGT" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="21" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/21_1.85-helpers-only_C2_${TGT}.csv"
@@ -238,7 +239,7 @@ jobs:
             JAR="lib/bcprov-${VER}.jar"
             for K in $(seq 1 $K_MAX); do
               java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
-                -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
                 NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="17" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/17_${VER}_C2_mod3.csv"
               rm -f /tmp/tmp.csv
@@ -263,7 +264,7 @@ jobs:
             JAR="lib/bcprov-${VER}.jar"
             for K in $(seq 1 $K_MAX); do
               java -XX:-TieredCompilation -XX:CompileCommand=dontinline,*Polynomial.* \
-                -Xms4g -Xmx4g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
+                -Xms6g -Xmx6g -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC -cp "$BIN:$JAR" \
                 NtruTimingHarness "$VER" "C2" "mod3" "$K" "$S_MAX" /tmp/tmp.csv
               awk -v jdk="25" '{print jdk","$0}' /tmp/tmp.csv >> "$OUT_DIR/raw/25_${VER}_C2_mod3.csv"
               rm -f /tmp/tmp.csv
