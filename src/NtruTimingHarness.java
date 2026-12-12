@@ -26,8 +26,8 @@ import org.bouncycastle.pqc.math.ntru.HPSPolynomial;
 import org.bouncycastle.pqc.math.ntru.Polynomial;
 
 public class NtruTimingHarness {
-    private static final int Q = 4096;
-    private static final int WARMUP = 25000;
+    private static final int Q = 2048;
+    private static final int WARMUP = 15000;
     private static final int BATCH = 64;
     private static volatile long sink = 0L;
 
@@ -49,36 +49,31 @@ public class NtruTimingHarness {
         int samples = Integer.parseInt(args[4]);
         String outFile = args[5];
 
-        // Prefix-based resolution across Polynomial and HPSPolynomial (handles mod3 / mod3PhiN / modQ / modQPhiN)
         ResolvedMethod rmMod3 = resolvePolyMethod("mod3");
         ResolvedMethod rmModQ = resolvePolyMethod("modQ");
         MethodHandle mhMod3 = rmMod3.handle;
         MethodHandle mhModQ = rmModQ.handle;
 
         HPSPolynomial probePoly = newHpsPoly();
-        final int polyLen = probePoly.coeffs.length;
+        final int polyLen = probePoly.coeffs.length; // N = 509 for ntruhps2048509
 
-        // 1. Fixed-seed KEM keypair & deterministic secret key extraction for KAT verification
-        NTRUParameters params = NTRUParameters.ntruhps4096821;
+        NTRUParameters params = NTRUParameters.ntruhps2048509;
         NTRUKeyPairGenerator kpg = new NTRUKeyPairGenerator();
         kpg.init(new NTRUKeyGenerationParameters(new FixedSeedRandom(0x123456789ABCDEF0L), params));
         AsymmetricCipherKeyPair kp = kpg.generateKeyPair();
         NTRUPublicKeyParameters pubKey = (NTRUPublicKeyParameters) kp.getPublic();
         NTRUPrivateKeyParameters privKey = (NTRUPrivateKeyParameters) kp.getPrivate();
 
-        // Alternate keypair for keyvar regime
         NTRUKeyPairGenerator kpgAlt = new NTRUKeyPairGenerator();
         kpgAlt.init(new NTRUKeyGenerationParameters(new FixedSeedRandom(0x0FEDCBA987654321L), params));
         AsymmetricCipherKeyPair kpAlt = kpgAlt.generateKeyPair();
         NTRUPrivateKeyParameters privKeyAlt = (NTRUPrivateKeyParameters) kpAlt.getPrivate();
 
-        // Valid encapsulated capsule generated under pubKey
         NTRUKEMGenerator kemGen = new NTRUKEMGenerator(new FixedSeedRandom(0x5555AAAA11119999L));
         SecretWithEncapsulation encap = kemGen.generateEncapsulated(pubKey);
         byte[] validCapsule = encap.getEncapsulation();
         byte[] expectedSharedSecret = encap.getSecret();
 
-        // Tampered capsule (triggers implicit-rejection branch)
         byte[] invalidCapsule = Arrays.copyOf(validCapsule, validCapsule.length);
         invalidCapsule[0] ^= 0x5A;
         invalidCapsule[invalidCapsule.length / 2] ^= (byte) 0xA5;
@@ -90,10 +85,9 @@ public class NtruTimingHarness {
             boolean matchValid = Arrays.equals(expectedSharedSecret, decapsValid);
             boolean rejectInvalid = !Arrays.equals(expectedSharedSecret, decapsInvalid);
 
-            // Functional check on modQ and mod3 via MethodHandle
             HPSPolynomial testPoly = newHpsPoly();
             for (int i = 0; i < polyLen; i++) {
-                testPoly.coeffs[i] = (short) ((i * 37 - 4096) % 16384);
+                testPoly.coeffs[i] = (short) ((i * 37 - 2048) % 8192);
             }
             mhModQ.invokeExact((Polynomial) testPoly, Q);
             mhMod3.invokeExact((Polynomial) testPoly, Q);
@@ -157,7 +151,7 @@ public class NtruTimingHarness {
             return;
         }
 
-        // Pre-allocate input pools for Class A (low-weight/low-magnitude) vs Class B (high-magnitude/boundary)
+        // Canonical modular residue pools within [0, q-1]: D0 in {0, 1, 2} vs D1 in {2045, 2046, 2047}
         HPSPolynomial[] poolA = new HPSPolynomial[BATCH];
         HPSPolynomial[] poolB = new HPSPolynomial[BATCH];
         HPSPolynomial[] work = new HPSPolynomial[BATCH];
@@ -170,8 +164,7 @@ public class NtruTimingHarness {
             poolB[b] = newHpsPoly();
             work[b] = newHpsPoly();
             for (int i = 0; i < polyLen; i++) {
-                int r = rng.nextInt(3) - 1;
-                poolA[b].coeffs[i] = (short) ((r < 0) ? (Q - 1) : r);
+                poolA[b].coeffs[i] = (short) rng.nextInt(3);
                 poolB[b].coeffs[i] = (short) (Q - 1 - rng.nextInt(3));
             }
         }
@@ -183,7 +176,6 @@ public class NtruTimingHarness {
         NTRUKEMExtractor extA = new NTRUKEMExtractor(privKey);
         NTRUKEMExtractor extB = new NTRUKEMExtractor(privKeyAlt);
 
-        // Warmup loop to stabilize C1/C2 compilation before timed measurements
         int effectiveWarmup = "INT".equals(jitMode) ? 250 : WARMUP;
         for (int w = 0; w < effectiveWarmup; w++) {
             int idx = w & (BATCH - 1);
@@ -197,7 +189,6 @@ public class NtruTimingHarness {
             sink ^= work[idx].coeffs[0];
         }
 
-        // Interleaved Class A / Class B batch measurements
         try (PrintWriter pw = new PrintWriter(new BufferedOutputStream(new FileOutputStream(outFile)))) {
             for (int s = 0; s < samples; s++) {
                 long t0A = System.nanoTime();
@@ -292,7 +283,7 @@ public class NtruTimingHarness {
     }
 
     private static HPSPolynomial newHpsPoly() throws Exception {
-        Class<?> paramSetCls = Class.forName("org.bouncycastle.pqc.math.ntru.parameters.NTRUHPS4096821");
+        Class<?> paramSetCls = Class.forName("org.bouncycastle.pqc.math.ntru.parameters.NTRUHPS2048509");
         Constructor<?> paramCtor = paramSetCls.getDeclaredConstructor();
         paramCtor.setAccessible(true);
         Object paramSet = paramCtor.newInstance();
