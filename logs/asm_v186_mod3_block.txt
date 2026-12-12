@@ -1,53 +1,399 @@
-Compiled method (c2) 477  269             org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (61 bytes)
- total in heap  [0x00007f21cc941690,0x00007f21cc941998] = 776
- relocation     [0x00007f21cc9417e8,0x00007f21cc9417f8] = 16
- main code      [0x00007f21cc941800,0x00007f21cc9418a8] = 168
- stub code      [0x00007f21cc9418a8,0x00007f21cc9418c0] = 24
- oops           [0x00007f21cc9418c0,0x00007f21cc9418c8] = 8
- metadata       [0x00007f21cc9418c8,0x00007f21cc9418d0] = 8
- scopes data    [0x00007f21cc9418d0,0x00007f21cc941900] = 48
- scopes pcs     [0x00007f21cc941900,0x00007f21cc941990] = 144
- dependencies   [0x00007f21cc941990,0x00007f21cc941998] = 8
+Compiled method (c2) 924  265             org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (61 bytes)
+ total in heap  [0x00007f7060940f90,0x00007f7060941298] = 776
+ relocation     [0x00007f70609410e8,0x00007f70609410f8] = 16
+ main code      [0x00007f7060941100,0x00007f70609411a8] = 168
+ stub code      [0x00007f70609411a8,0x00007f70609411c0] = 24
+ oops           [0x00007f70609411c0,0x00007f70609411c8] = 8
+ metadata       [0x00007f70609411c8,0x00007f70609411d0] = 8
+ scopes data    [0x00007f70609411d0,0x00007f7060941200] = 48
+ scopes pcs     [0x00007f7060941200,0x00007f7060941290] = 144
+ dependencies   [0x00007f7060941290,0x00007f7060941298] = 8
 
 [Disassembly]
-Compiled method (c2) 479  270             org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (11 bytes)
- total in heap  [0x00007f21cc946a10,0x00007f21cc946d10] = 768
- relocation     [0x00007f21cc946b68,0x00007f21cc946b88] = 32
- main code      [0x00007f21cc946ba0,0x00007f21cc946c10] = 112
- stub code      [0x00007f21cc946c10,0x00007f21cc946c38] = 40
- oops           [0x00007f21cc946c38,0x00007f21cc946c40] = 8
- metadata       [0x00007f21cc946c40,0x00007f21cc946c48] = 8
- scopes data    [0x00007f21cc946c48,0x00007f21cc946c70] = 40
- scopes pcs     [0x00007f21cc946c70,0x00007f21cc946cf0] = 128
- dependencies   [0x00007f21cc946cf0,0x00007f21cc946cf8] = 8
- handler table  [0x00007f21cc946cf8,0x00007f21cc946d10] = 24
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@-1
+  0x00007f706094111a:   	movl	%esi, %r10d
+  0x00007f706094111d:   	shrl	$0x8, %r10d
+  0x00007f7060941121:   	movzbl	%sil, %r11d
+  0x00007f7060941125:   	movzbl	%r10b, %r8d
+  0x00007f7060941129:   	addl	%r11d, %r8d         ;*iadd {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@14
+  0x00007f706094112c:   	movl	%r8d, %r11d
+  0x00007f706094112f:   	andl	$0xf, %r11d
+  0x00007f7060941133:   	shrl	$0x4, %r8d
+  0x00007f7060941137:   	addl	%r11d, %r8d         ;*iadd {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@23
+  0x00007f706094113a:   	movl	%r8d, %r11d
+  0x00007f706094113d:   	andl	$0x3, %r11d
+  0x00007f7060941141:   	shrl	$0x2, %r8d
+  0x00007f7060941145:   	addl	%r11d, %r8d         ;*iadd {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@31
+  0x00007f7060941148:   	movl	%r8d, %r11d
+  0x00007f706094114b:   	andl	$0x3, %r11d
+  0x00007f706094114f:   	shrl	$0x2, %r8d
+  0x00007f7060941153:   	addl	%r11d, %r8d         ;*iadd {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@39
+  0x00007f7060941156:   	leal	-0x3(%r8), %r11d
+  0x00007f706094115a:   	movl	%r11d, %r9d
+  0x00007f706094115d:   	sarl	$0x1f, %r9d         ;*ishr {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@48
+  0x00007f7060941161:   	andnl	%r11d, %r9d, %r11d
+  0x00007f7060941166:   	andl	%r9d, %r8d
+  0x00007f7060941169:   	xorl	%r11d, %r8d
+  0x00007f706094116c:   	movswl	%r8w, %eax          ;*i2s {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@59
+  0x00007f7060941170:   	addq	$0x10, %rsp
+  0x00007f7060941174:   	popq	%rbp
+  0x00007f7060941175:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f706094117c:   	ja	0x1
+  0x00007f7060941182:   	retq
+  0x00007f7060941183:   	movabsq	$0x7f7060941175, %r10;   {internal_word}
+  0x00007f706094118d:   	movq	%r10, 0x468(%r15)
+  0x00007f7060941194:   	jmp	-0xead99            ;   {runtime_call SafepointBlob}
+  0x00007f7060941199:   	callq	-0x10af7e           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f706094119e:   	jmp	-0x89
+  0x00007f70609411a3:   	hlt
+  0x00007f70609411a4:   	hlt
+  0x00007f70609411a5:   	hlt
+  0x00007f70609411a6:   	hlt
+  0x00007f70609411a7:   	hlt
+[Exception Handler]
+Compiled method (c2) 930  266             org.bouncycastle.pqc.math.ntru.Polynomial::mod3 (11 bytes)
+ total in heap  [0x00007f7060940b10,0x00007f7060940e10] = 768
+ relocation     [0x00007f7060940c68,0x00007f7060940c88] = 32
+ main code      [0x00007f7060940ca0,0x00007f7060940d10] = 112
+ stub code      [0x00007f7060940d10,0x00007f7060940d38] = 40
+ oops           [0x00007f7060940d38,0x00007f7060940d40] = 8
+ metadata       [0x00007f7060940d40,0x00007f7060940d48] = 8
+ scopes data    [0x00007f7060940d48,0x00007f7060940d70] = 40
+ scopes pcs     [0x00007f7060940d70,0x00007f7060940df0] = 128
+ dependencies   [0x00007f7060940df0,0x00007f7060940df8] = 8
+ handler table  [0x00007f7060940df8,0x00007f7060940e10] = 24
 
 [Disassembly]
-Compiled method (c2) 1018  295 %           org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN @ 10 (49 bytes)
- total in heap  [0x00007f21cc948290,0x00007f21cc9488b0] = 1568
- relocation     [0x00007f21cc9483e8,0x00007f21cc948428] = 64
- main code      [0x00007f21cc948440,0x00007f21cc948620] = 480
- stub code      [0x00007f21cc948620,0x00007f21cc948648] = 40
- oops           [0x00007f21cc948648,0x00007f21cc948650] = 8
- metadata       [0x00007f21cc948650,0x00007f21cc948658] = 8
- scopes data    [0x00007f21cc948658,0x00007f21cc948708] = 176
- scopes pcs     [0x00007f21cc948708,0x00007f21cc948878] = 368
- dependencies   [0x00007f21cc948878,0x00007f21cc948880] = 8
- handler table  [0x00007f21cc948880,0x00007f21cc948898] = 24
- nul chk table  [0x00007f21cc948898,0x00007f21cc9488b0] = 24
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@-1
+  0x00007f7060940cba:   	movzbl	%sil, %esi          ;*iand {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@4
+  0x00007f7060940cbe:   	nop
+  0x00007f7060940cbf:   	callq	0x43c               ; ImmutableOopMap {}
+                                                            ;*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@6
+                                                            ;   {static_call}
+  0x00007f7060940cc4:   	nopl	0x1b4(%rax,%rax)    ;*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@6
+                                                            ;   {other}
+  0x00007f7060940ccc:   	movsbl	%al, %eax           ;*i2b {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@9
+  0x00007f7060940ccf:   	addq	$0x10, %rsp
+  0x00007f7060940cd3:   	popq	%rbp
+  0x00007f7060940cd4:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f7060940cdb:   	ja	0xe
+  0x00007f7060940ce1:   	retq                        ;*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3@6
+  0x00007f7060940ce2:   	movq	%rax, %rsi
+  0x00007f7060940ce5:   	addq	$0x10, %rsp
+  0x00007f7060940ce9:   	popq	%rbp
+  0x00007f7060940cea:   	jmp	-0xa2eef            ;   {runtime_call _rethrow_Java}
+  0x00007f7060940cef:   	movabsq	$0x7f7060940cd4, %r10;   {internal_word}
+  0x00007f7060940cf9:   	movq	%r10, 0x468(%r15)
+  0x00007f7060940d00:   	jmp	-0xea905            ;   {runtime_call SafepointBlob}
+  0x00007f7060940d05:   	callq	-0x10aaea           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f7060940d0a:   	jmp	-0x55
+  0x00007f7060940d0f:   	hlt
+[Stub Code]
+Compiled method (c2) 1588  288 %           org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN @ 10 (49 bytes)
+ total in heap  [0x00007f7060955090,0x00007f7060955698] = 1544
+ relocation     [0x00007f70609551e8,0x00007f7060955228] = 64
+ main code      [0x00007f7060955240,0x00007f7060955418] = 472
+ stub code      [0x00007f7060955418,0x00007f7060955440] = 40
+ oops           [0x00007f7060955440,0x00007f7060955448] = 8
+ metadata       [0x00007f7060955448,0x00007f7060955450] = 8
+ scopes data    [0x00007f7060955450,0x00007f7060955500] = 176
+ scopes pcs     [0x00007f7060955500,0x00007f7060955660] = 352
+ dependencies   [0x00007f7060955660,0x00007f7060955668] = 8
+ handler table  [0x00007f7060955668,0x00007f7060955680] = 24
+ nul chk table  [0x00007f7060955680,0x00007f7060955698] = 24
 
 [Disassembly]
-Compiled method (c2) 1040  297             org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN (49 bytes)
- total in heap  [0x00007f21cc947410,0x00007f21cc9479d0] = 1472
- relocation     [0x00007f21cc947568,0x00007f21cc9475a0] = 56
- main code      [0x00007f21cc9475a0,0x00007f21cc947728] = 392
- stub code      [0x00007f21cc947728,0x00007f21cc947750] = 40
- oops           [0x00007f21cc947750,0x00007f21cc947758] = 8
- metadata       [0x00007f21cc947758,0x00007f21cc947770] = 24
- scopes data    [0x00007f21cc947770,0x00007f21cc947818] = 168
- scopes pcs     [0x00007f21cc947818,0x00007f21cc947998] = 384
- dependencies   [0x00007f21cc947998,0x00007f21cc9479a0] = 8
- handler table  [0x00007f21cc9479a0,0x00007f21cc9479b8] = 24
- nul chk table  [0x00007f21cc9479b8,0x00007f21cc9479d0] = 24
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@10
+  0x00007f70609552d7:   	leal	(%r11,%r10,2), %r11d
+  0x00007f70609552db:   	movswl	%r11w, %esi
+  0x00007f70609552df:   	callq	-0x141e4            ; ImmutableOopMap {rbp=Oop [0]=Oop }
+                                                            ;*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@38
+                                                            ;   {static_call}
+  0x00007f70609552e4:   	nopl	0x254(%rax,%rax)    ;*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@38
+                                                            ;   {other}
+  0x00007f70609552ec:   	movl	0xc(%rsp), %ebx
+  0x00007f70609552f0:   	movw	%ax, 0x10(%rbp,%rbx,2);*goto {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@45
+  0x00007f70609552f5:   	movq	0x458(%r15), %r10
+  0x00007f70609552fc:   	incl	%ebx                ; ImmutableOopMap {[0]=Oop }
+                                                            ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                                                            ; - (reexecute) org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@45
+  0x00007f70609552fe:   	testl	%eax, (%r10)        ;*goto {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@45
+                                                            ;   {poll}
+  0x00007f7060955301:   	movq	(%rsp), %r14
+  0x00007f7060955305:   	movl	0x8(%rsp), %r13d
+  0x00007f706095530a:   	movl	0x10(%rsp), %ecx    ;*iload_2 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@10
+  0x00007f706095530e:   	cmpl	%r13d, %ebx
+  0x00007f7060955311:   	jge	0x49                ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@12
+  0x00007f7060955313:   	movl	0xc(%r14), %r10d    ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@16
+  0x00007f7060955317:   	movl	0xc(%r12,%r10,8), %r8d; implicit exception: dispatches to 0x00007f70609553c5
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+  0x00007f706095531c:   	cmpl	%r8d, %ebx
+  0x00007f706095531f:   	jae	0x4e
+  0x00007f7060955321:   	leaq	(%r12,%r10,8), %rbp ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@16
+  0x00007f7060955325:   	movswl	0x10(%rbp,%rbx,2), %r11d;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+  0x00007f706095532b:   	cmpl	%r8d, %ecx
+  0x00007f706095532e:   	jb	-0x70
+  0x00007f7060955330:   	movl	$0xffffffe4, %esi
+  0x00007f7060955335:   	movq	%r14, %rbp
+  0x00007f7060955338:   	movl	%r13d, (%rsp)
+  0x00007f706095533c:   	movl	%ebx, 0xc(%rsp)
+  0x00007f7060955340:   	movl	%r11d, 0x10(%rsp)
+  0x00007f7060955345:   	movl	%r10d, 0x14(%rsp)
+  0x00007f706095534a:   	movl	%ecx, 0x18(%rsp)
+  0x00007f706095534e:   	nop
+  0x00007f706095534f:   	callq	-0xfddd4            ; ImmutableOopMap {rbp=Oop [20]=NarrowOop }
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@34
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f7060955354:   	nopl	0x20002c4(%rax,%rax);*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@34
+                                                            ;   {other}
+  0x00007f706095535c:   	addq	$0x30, %rsp
+  0x00007f7060955360:   	popq	%rbp
+  0x00007f7060955361:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f7060955368:   	ja	0x86
+  0x00007f706095536e:   	retq
+  0x00007f706095536f:   	movl	$0xffffffe4, %esi
+  0x00007f7060955374:   	movq	%r14, %rbp
+  0x00007f7060955377:   	movl	%r13d, (%rsp)
+  0x00007f706095537b:   	movl	%ebx, 0xc(%rsp)
+  0x00007f706095537f:   	movl	%r10d, 0x10(%rsp)
+  0x00007f7060955384:   	movl	%ebx, 0x14(%rsp)
+  0x00007f7060955388:   	nop
+  0x00007f706095538b:   	callq	-0xfde10            ; ImmutableOopMap {rbp=Oop [16]=NarrowOop }
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f7060955390:   	nopl	0x3000300(%rax,%rax);   {other}
+  0x00007f7060955398:   	movl	$0xffffff8d, %esi
+  0x00007f706095539d:   	movq	%r14, %rbp
+  0x00007f70609553a0:   	movl	%r13d, (%rsp)
+  0x00007f70609553a4:   	movl	%ebx, 0x4(%rsp)
+  0x00007f70609553a8:   	nop
+  0x00007f70609553ab:   	callq	-0xfde30            ; ImmutableOopMap {rbp=Oop }
+                                                            ;*iload_2 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@10
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f70609553b0:   	nopl	0x4000320(%rax,%rax);*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@38
+                                                            ;   {other}
+  0x00007f70609553b8:   	movq	%rax, %rsi
+  0x00007f70609553bb:   	addq	$0x30, %rsp
+  0x00007f70609553bf:   	popq	%rbp
+  0x00007f70609553c0:   	jmp	-0xb75c5            ;   {runtime_call _rethrow_Java}
+  0x00007f70609553c5:   	movl	$0xfffffff6, %esi
+  0x00007f70609553ca:   	movl	%ebx, %ebp
+  0x00007f70609553cc:   	nop
+  0x00007f70609553cf:   	callq	-0xfde54            ; ImmutableOopMap {}
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f70609553d4:   	nopl	0x5000344(%rax,%rax);   {other}
+  0x00007f70609553dc:   	movl	$0xffffffbe, %esi
+  0x00007f70609553e1:   	movl	%r13d, %ebp
+  0x00007f70609553e4:   	movl	%ebx, (%rsp)
+  0x00007f70609553e7:   	callq	-0xfde6c            ; ImmutableOopMap {}
+                                                            ;*iload_2 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@10
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f70609553ec:   	nopl	0x600035c(%rax,%rax);*iload_2 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@10
+                                                            ;   {other}
+  0x00007f70609553f4:   	movabsq	$0x7f7060955361, %r10;   {internal_word}
+  0x00007f70609553fe:   	movq	%r10, 0x468(%r15)
+  0x00007f7060955405:   	jmp	-0xff00a            ;   {runtime_call SafepointBlob}
+  0x00007f706095540a:   	callq	-0x11f1ef           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f706095540f:   	jmp	-0x1aa
+  0x00007f7060955414:   	hlt
+  0x00007f7060955415:   	hlt
+  0x00007f7060955416:   	hlt
+  0x00007f7060955417:   	hlt
+[Stub Code]
+Compiled method (c2) 1597  295             org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN (49 bytes)
+ total in heap  [0x00007f7060939890,0x00007f7060939e50] = 1472
+ relocation     [0x00007f70609399e8,0x00007f7060939a20] = 56
+ main code      [0x00007f7060939a20,0x00007f7060939ba8] = 392
+ stub code      [0x00007f7060939ba8,0x00007f7060939bd0] = 40
+ oops           [0x00007f7060939bd0,0x00007f7060939bd8] = 8
+ metadata       [0x00007f7060939bd8,0x00007f7060939bf0] = 24
+ scopes data    [0x00007f7060939bf0,0x00007f7060939c98] = 168
+ scopes pcs     [0x00007f7060939c98,0x00007f7060939e18] = 384
+ dependencies   [0x00007f7060939e18,0x00007f7060939e20] = 8
+ handler table  [0x00007f7060939e20,0x00007f7060939e38] = 24
+ nul chk table  [0x00007f7060939e38,0x00007f7060939e50] = 24
 
 [Disassembly]
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@-1
+  0x00007f7060939a5a:   	movq	%rsi, %r9
+  0x00007f7060939a5d:   	movl	0x10(%rsi), %r11d   ;*getfield params {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@1
+  0x00007f7060939a61:   	movl	0xc(%r12,%r11,8), %ebx; implicit exception: dispatches to 0x00007f7060939b70
+                                                            ;*getfield n {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet::n@1
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@4
+  0x00007f7060939a66:   	testl	%ebx, %ebx
+  0x00007f7060939a68:   	jle	0x7b                ;*if_icmpge {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@12
+  0x00007f7060939a6a:   	leal	-0x1(%rbx), %ecx
+  0x00007f7060939a6d:   	xorl	%edi, %edi
+  0x00007f7060939a6f:   	jmp	0x1b
+  0x00007f7060939a71:   	nopl	(%rax,%rax)
+  0x00007f7060939a79:   	nopl	(%rax)
+  0x00007f7060939a80:   	movq	(%rsp), %r9
+  0x00007f7060939a84:   	movl	0x8(%rsp), %ebx
+  0x00007f7060939a88:   	movl	0xc(%rsp), %ecx     ;*aload_0 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@15
+  0x00007f7060939a8c:   	movl	0xc(%r9), %r10d     ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@16
+  0x00007f7060939a90:   	movl	0xc(%r12,%r10,8), %r8d; implicit exception: dispatches to 0x00007f7060939b59
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+  0x00007f7060939a95:   	cmpl	%r8d, %edi
+  0x00007f7060939a98:   	jae	0x5e
+  0x00007f7060939a9a:   	leaq	(%r12,%r10,8), %rbp ;*getfield coeffs {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@16
+  0x00007f7060939a9e:   	movswl	0x10(%rbp,%rdi,2), %r11d;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+  0x00007f7060939aa4:   	cmpl	%r8d, %ecx
+  0x00007f7060939aa7:   	jae	0x77
+  0x00007f7060939aa9:   	movl	%edi, 0x10(%rsp)
+  0x00007f7060939aad:   	movl	%ecx, 0xc(%rsp)
+  0x00007f7060939ab1:   	movq	%r9, (%rsp)
+  0x00007f7060939ab5:   	movswl	0xe(%rbp,%rbx,2), %r10d
+  0x00007f7060939abb:   	movl	%ebx, 0x8(%rsp)
+  0x00007f7060939abf:   	leal	(%r11,%r10,2), %r11d
+  0x00007f7060939ac3:   	movswl	%r11w, %esi
+  0x00007f7060939ac7:   	callq	0x7634              ; ImmutableOopMap {rbp=Oop [0]=Oop }
+                                                            ;*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@38
+                                                            ;   {static_call}
+  0x00007f7060939acc:   	nopl	0x23c(%rax,%rax)    ;*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@38
+                                                            ;   {other}
+  0x00007f7060939ad4:   	movl	0x10(%rsp), %edi
+  0x00007f7060939ad8:   	movw	%ax, 0x10(%rbp,%rdi,2);*sastore {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@41
+  0x00007f7060939add:   	incl	%edi                ;*iinc {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@42
+  0x00007f7060939adf:   	cmpl	0x8(%rsp), %edi
+  0x00007f7060939ae3:   	jl	-0x65               ;*synchronization entry
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@-1
+  0x00007f7060939ae5:   	addq	$0x30, %rsp
+  0x00007f7060939ae9:   	popq	%rbp
+  0x00007f7060939aea:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f7060939af1:   	ja	0x8d
+  0x00007f7060939af7:   	retq
+  0x00007f7060939af8:   	movl	$0xffffffe4, %esi
+  0x00007f7060939afd:   	movq	%r9, %rbp
+  0x00007f7060939b00:   	movl	%ebx, (%rsp)
+  0x00007f7060939b03:   	movl	%edi, 0xc(%rsp)
+  0x00007f7060939b07:   	movl	%r10d, 0x10(%rsp)
+  0x00007f7060939b0c:   	movl	%edi, 0x14(%rsp)
+  0x00007f7060939b10:   	nop
+  0x00007f7060939b13:   	callq	-0xe2598            ; ImmutableOopMap {rbp=Oop [16]=NarrowOop }
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f7060939b18:   	nopl	0x1000288(%rax,%rax);*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+                                                            ;   {other}
+  0x00007f7060939b20:   	movl	$0xffffffe4, %esi
+  0x00007f7060939b25:   	movq	%r9, %rbp
+  0x00007f7060939b28:   	movl	%ebx, (%rsp)
+  0x00007f7060939b2b:   	movl	%edi, 0xc(%rsp)
+  0x00007f7060939b2f:   	movl	%r11d, 0x10(%rsp)
+  0x00007f7060939b34:   	movl	%r10d, 0x14(%rsp)
+  0x00007f7060939b39:   	movl	%ecx, 0x18(%rsp)
+  0x00007f7060939b3d:   	nop
+  0x00007f7060939b3f:   	callq	-0xe25c4            ; ImmutableOopMap {rbp=Oop [20]=NarrowOop }
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@34
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f7060939b44:   	nopl	0x20002b4(%rax,%rax);*invokestatic mod3 {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@38
+                                                            ;   {other}
+  0x00007f7060939b4c:   	movq	%rax, %rsi
+  0x00007f7060939b4f:   	addq	$0x30, %rsp
+  0x00007f7060939b53:   	popq	%rbp
+  0x00007f7060939b54:   	jmp	-0x9bd59            ;   {runtime_call _rethrow_Java}
+  0x00007f7060939b59:   	movl	$0xfffffff6, %esi
+  0x00007f7060939b5e:   	movl	%edi, %ebp
+  0x00007f7060939b60:   	nop
+  0x00007f7060939b63:   	callq	-0xe25e8            ; ImmutableOopMap {}
+                                                            ;*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f7060939b68:   	nopl	0x30002d8(%rax,%rax);*saload {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@25
+                                                            ;   {other}
+  0x00007f7060939b70:   	movl	$0xfffffff6, %esi
+  0x00007f7060939b75:   	nop
+  0x00007f7060939b77:   	callq	-0xe25fc            ; ImmutableOopMap {}
+                                                            ;*invokevirtual n {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@4
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f7060939b7c:   	nopl	0x40002ec(%rax,%rax);*invokevirtual n {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN@4
+                                                            ;   {other}
+  0x00007f7060939b84:   	movabsq	$0x7f7060939aea, %r10;   {internal_word}
+  0x00007f7060939b8e:   	movq	%r10, 0x468(%r15)
+  0x00007f7060939b95:   	jmp	-0xe379a            ;   {runtime_call SafepointBlob}
+  0x00007f7060939b9a:   	callq	-0x10397f           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f7060939b9f:   	jmp	-0x14a
+  0x00007f7060939ba4:   	hlt
+  0x00007f7060939ba5:   	hlt
+  0x00007f7060939ba6:   	hlt
+  0x00007f7060939ba7:   	hlt
+[Stub Code]
+                                                            ;   {optimized virtual_call org.bouncycastle.pqc.math.ntru.Polynomial::mod3PhiN}
+  0x00007f7060953348:   	nopl	0x1b8(%rax,%rax)    ;   {other}
+  0x00007f7060953350:   	addq	$0x10, %rsp
+  0x00007f7060953354:   	popq	%rbp
+  0x00007f7060953355:   	cmpq	0x450(%r15), %rsp   ;   {poll_return}
+  0x00007f706095335c:   	ja	0x23
+  0x00007f7060953362:   	retq
+  0x00007f7060953363:   	movl	$0xffffff5e, %esi
+  0x00007f7060953368:   	nop
+  0x00007f706095336b:   	callq	-0xfbdf0            ; ImmutableOopMap {}
+                                                            ;*invokestatic linkToVirtual {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - java.lang.invoke.LambdaForm$DMH/0x00007f7004001400::invokeVirtual@10
+                                                            ; - java.lang.invoke.LambdaForm$MH/0x00007f7004018400::invoke@20
+                                                            ;   {runtime_call UncommonTrapBlob}
+  0x00007f7060953370:   	nopl	0x10001e0(%rax,%rax);*invokestatic linkToVirtual {reexecute=0 rethrow=0 return_oop=0}
+                                                            ; - java.lang.invoke.LambdaForm$DMH/0x00007f7004001400::invokeVirtual@10
+                                                            ; - java.lang.invoke.LambdaForm$MH/0x00007f7004018400::invoke@20
+                                                            ;   {other}
+  0x00007f7060953378:   	movq	%rax, %rsi
+  0x00007f706095337b:   	addq	$0x10, %rsp
+  0x00007f706095337f:   	popq	%rbp
+  0x00007f7060953380:   	jmp	-0xb5585            ;   {runtime_call _rethrow_Java}
+  0x00007f7060953385:   	movabsq	$0x7f7060953355, %r10;   {internal_word}
+  0x00007f706095338f:   	movq	%r10, 0x468(%r15)
+  0x00007f7060953396:   	jmp	-0xfcf9b            ;   {runtime_call SafepointBlob}
+  0x00007f706095339b:   	callq	-0x11d180           ;   {runtime_call StubRoutines (final stubs)}
+  0x00007f70609533a0:   	jmp	-0x6b
+  0x00007f70609533a5:   	hlt
+  0x00007f70609533a6:   	hlt
+  0x00007f70609533a7:   	hlt
+[Stub Code]
