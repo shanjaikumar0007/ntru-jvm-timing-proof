@@ -138,6 +138,7 @@ jobs:
           wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/llvm/hsdis-llvm.cpp -O /tmp/hsdis-llvm.cpp
           wget -q https://raw.githubusercontent.com/openjdk/jdk21u/master/src/utils/hsdis/hsdis.h -O /tmp/hsdis.h
           g++ -fPIC -shared -O2 \
+            -DLLVM_DEFAULT_TRIPLET="\"x86_64-pc-linux-gnu\"" \
             -I/tmp -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" $(llvm-config-18 --cxxflags) \
             /tmp/hsdis-llvm.cpp $(llvm-config-18 --ldflags --libs all --system-libs) \
             -o lib/hsdis-amd64.so
