@@ -29,6 +29,7 @@ jobs:
           else
             OUT_DIR="results/preliminary"; K_MAX=3; S_MAX=500
           fi
+          rm -rf "$OUT_DIR/raw" logs
           mkdir -p lib "$OUT_DIR/raw" logs bin185
           wget -q https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.jar -O lib/bcprov-1.85.jar
           javac --release 17 -cp lib/bcprov-1.85.jar -d bin185 src/NtruTimingHarness.java
@@ -77,6 +78,7 @@ jobs:
           else
             OUT_DIR="results/preliminary"; K_MAX=3; S_MAX=500
           fi
+          rm -rf "$OUT_DIR/raw" logs
           mkdir -p lib "$OUT_DIR/raw" logs bin186
           wget -q https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar -O lib/bcprov-1.86.jar
           javac --release 17 -cp lib/bcprov-1.86.jar -d bin186 src/NtruTimingHarness.java
@@ -126,6 +128,7 @@ jobs:
           else
             OUT_DIR="results/preliminary"; K_MAX=3; S_MAX=500
           fi
+          rm -rf "$OUT_DIR/raw" logs
           mkdir -p lib "$OUT_DIR/raw" logs bin185 bin186 bin185patch patch_tmp
 
           wget -q https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.jar -O lib/bcprov-1.85.jar
@@ -279,6 +282,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+      - name: Clean Stale Checked-In Output Directories Before Artifact Merge
+        run: |
+          if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
+            OUT_DIR="results/full"
+          else
+            OUT_DIR="results/preliminary"
+          fi
+          rm -rf "$OUT_DIR/raw" "$OUT_DIR/figures" "$OUT_DIR/summary_tables.csv" "$OUT_DIR/checkpoints_trajectory.csv" logs
       - name: Install Python Stats Dependencies
         run: sudo apt-get update && sudo apt-get install -y python3-pandas python3-numpy python3-scipy python3-matplotlib
       - uses: actions/download-artifact@v4
@@ -297,7 +308,6 @@ jobs:
           else
             OUT_DIR="results/preliminary"; K_MAX=3; S_MAX=500
           fi
-          rm -rf "$OUT_DIR/figures" "$OUT_DIR/summary_tables.csv" "$OUT_DIR/checkpoints_trajectory.csv"
           python3 scripts/analyze_and_plot.py "$K_MAX" "$S_MAX" "$OUT_DIR"
 
           git config user.name "github-actions[bot]"
