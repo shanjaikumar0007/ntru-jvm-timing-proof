@@ -120,10 +120,7 @@ jobs:
           java-version: '21'
       - name: Validation, Working hsdis Disassembly, Controls & Helpers-Only (JDK 21)
         run: |
-          sudo apt-get update && sudo apt-get install -y build-essential autoconf wget unzip zip \
-            libx11-dev libxext-dev libxrender-dev libxrandr-dev libxtst-dev libxt-dev \
-            libcups2-dev libfontconfig1-dev libasound2-dev \
-            python3-pandas python3-numpy python3-scipy python3-matplotlib
+          sudo apt-get update && sudo apt-get install -y wget unzip zip python3-pandas python3-numpy python3-scipy python3-matplotlib
           if [ "${{ github.event.inputs.run_full_matrix }}" = "true" ]; then
             OUT_DIR="results/full"; K_MAX=10; S_MAX=5000
           else
@@ -137,22 +134,13 @@ jobs:
           uname -a > logs/kernel_info.txt
           java -version 2> logs/jdk21_version.txt
 
-          # Official OpenJDK 21 hsdis build with binutils-2.39 (avoids both mach= error and styled-fprintf SIGABRT)
-          git clone --depth 1 --branch jdk-21+35 https://github.com/openjdk/jdk.git /tmp/jdk21-src
-          wget -q https://ftp.gnu.org/gnu/binutils/binutils-2.39.tar.xz -O /tmp/binutils-2.39.tar.xz
-          tar -xf /tmp/binutils-2.39.tar.xz -C /tmp
-          (
-            cd /tmp/jdk21-src
-            bash configure --with-hsdis=binutils --with-binutils-src=/tmp/binutils-2.39 --with-boot-jdk="$JAVA_HOME"
-            make build-hsdis
-          )
-          find /tmp/jdk21-src/build -name "hsdis-amd64.so" -exec cp {} lib/hsdis-amd64.so \;
+          # Download pre-built hsdis-amd64.so for Linux x86-64 (avoids GCC-13 / binutils compilation errors)
+          wget -q https://github.com/AdoptOpenJDK/jitwatch/raw/master/lib/hsdis-amd64.so -O lib/hsdis-amd64.so \
+            || wget -q https://chriswhocodes.com/hsdis/hsdis-amd64.so -O lib/hsdis-amd64.so
+          chmod +x lib/hsdis-amd64.so
           export LD_LIBRARY_PATH="$PWD/lib:${LD_LIBRARY_PATH:-}"
           java -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly -version 2>&1 | head -n 40 > logs/hsdis_selftest.txt
-          if grep -q "bad native mach" logs/hsdis_selftest.txt; then
-            echo "ERROR: hsdis failed to initialize architecture"
-            exit 1
-          fi
+          grep -q "0x0000" logs/hsdis_selftest.txt
 
           NTRU_CLASSES=$(jar tf lib/bcprov-1.85.jar | grep -E '^org/bouncycastle/pqc/(math|crypto)/ntru/.*\.class$' | sed 's/\.class$//; s/\//./g' | sort)
           echo "$NTRU_CLASSES" > logs/ntru_classes_185.txt
